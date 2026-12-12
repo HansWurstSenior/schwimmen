@@ -1366,7 +1366,7 @@
             </a>
             <a href="#kegelabend/2026-12-12/mannschaftsspiele" class="dropdown-link" data-nav="kegelabend-mannschaftsspiele">
               <span>🤝 Mannschaftsspiele</span>
-              <span class="badge">2</span>
+              <span class="badge">3</span>
             </a>
           </div>
         </div>
@@ -1437,7 +1437,7 @@
               <span>🎯 Einzelspiele (4)</span>
             </a>
             <a href="#kegelabend/2026-12-12/mannschaftsspiele" class="mobile-sublink" data-mobile-close>
-              <span>🤝 Mannschaftsspiele (2)</span>
+              <span>🤝 Mannschaftsspiele (3)</span>
             </a>
           </div>
         </div>
@@ -1643,6 +1643,26 @@
               memberIds: ["stefan", "klusen", "kiki", "kuenna", "reulo"]
             }
           }
+        },
+        vierGewinntRevanche: {
+          title: "Vier gewinnt (Revanche)",
+          category: "mannschaft",
+          // Siegerseite ("L" = Linke Tischseite, "R" = Rechte Tischseite):
+          winnerSide: "R",
+          teams: {
+            L: {
+              code: "L",
+              label: "Linke Tischseite (L)",
+              shortLabel: "Links (L)",
+              memberIds: ["stephan", "tobby", "rene", "thomas", "dirk"]
+            },
+            R: {
+              code: "R",
+              label: "Rechte Tischseite (R)",
+              shortLabel: "Rechts (R)",
+              memberIds: ["stefan", "klusen", "kiki", "kuenna", "reulo"]
+            }
+          }
         }
       }
     };
@@ -1728,7 +1748,7 @@
     const getFormerTextColor = (member) => isVoluntaryFormer(member) ? "var(--status-voluntary-text)" : "var(--status-former-text)";
     const getFormerAlertClass = (member) => isVoluntaryFormer(member) ? "voluntary" : "danger";
 
-    const TEAM_GAME_KEYS = ["schnapszahl", "vierGewinnt"];
+    const TEAM_GAME_KEYS = ["schnapszahl", "vierGewinnt", "vierGewinntRevanche"];
 
     const getTeamGameInfo = (gameKey, memberId) => {
       const game = EVENING_2026_12_12.games[gameKey];
@@ -1890,7 +1910,7 @@
             <a href="#kegelabend/2026-12-12" class="quick-card">
               <span class="quick-label">Letzter Kegelabend</span>
               <span class="quick-value">12.12.2026</span>
-              <span class="quick-meta">10 anwesend · 5 nicht anwesend · 4 Einzel · 2 Team</span>
+              <span class="quick-meta">10 anwesend · 5 nicht anwesend · 4 Einzel · 3 Team</span>
             </a>
 
             <a href="#mitglieder" class="quick-card">
@@ -2300,7 +2320,7 @@
               <button type="button" class="tab-btn ${activeCategoryTab === "alle" ? "active" : ""}" data-cat="alle">Übersicht (Alle)</button>
               <button type="button" class="tab-btn ${activeCategoryTab === "gesamt" ? "active" : ""}" data-cat="gesamt">🏆 Gesamtbewertung</button>
               <button type="button" class="tab-btn ${activeCategoryTab === "einzelspiele" ? "active" : ""}" data-cat="einzelspiele">🎯 Einzelspiele (4)</button>
-              <button type="button" class="tab-btn ${activeCategoryTab === "mannschaftsspiele" ? "active" : ""}" data-cat="mannschaftsspiele">🤝 Mannschaftsspiele (2)</button>
+              <button type="button" class="tab-btn ${activeCategoryTab === "mannschaftsspiele" ? "active" : ""}" data-cat="mannschaftsspiele">🤝 Mannschaftsspiele (3)</button>
             </div>
 
             ${activeCategoryTab === "einzelspiele" ? `
@@ -2367,8 +2387,9 @@
               const h = EVENING_2026_12_12.games.hausnummer.results.find((r) => r.memberId === m.id);
               const nh = EVENING_2026_12_12.games.niedrigeHausnummer.results.find((r) => r.memberId === m.id);
               const tk = EVENING_2026_12_12.games.totenkisteHoch.results.find((r) => r.memberId === m.id);
-              const sz = getTeamGameInfo("schnapszahl", m.id);
-              const vg = getTeamGameInfo("vierGewinnt", m.id);
+              const teamGames = TEAM_GAME_KEYS.map((key) => getTeamGameInfo(key, m.id)).filter(Boolean);
+              const teamWins = teamGames.filter((tg) => tg.outcome === "win").length;
+              const teamSideLabel = teamGames[0] ? teamGames[0].shortLabel : "";
               return `
                 <a href="#mitglied/${m.id}" class="member-card">
                   <div class="member-card-top">
@@ -2401,8 +2422,8 @@
                         <span class="mini-stat-val">Platz ${tk.rank}${tk.survived ? " 🏆" : ""}</span>
                       </div>
                       <div class="mini-stat-full">
-                        <span class="mini-stat-label">Teamspiele (ohne Pkt.) · ${sz.shortLabel}</span>
-                        <span class="mini-stat-val">Schnapszahl: ${sz.shortOutcome} · Vier gewinnt: ${vg.shortOutcome}</span>
+                        <span class="mini-stat-label">Teamspiele (ohne Pkt.) · ${teamSideLabel} (${teamWins}/${teamGames.length} Siege)</span>
+                        <span class="mini-stat-val">${teamGames.map((tg) => `${tg.title.replace("Vier gewinnt (Revanche)", "Revanche")}: ${tg.outcome === "win" ? "🏆" : "✗"}`).join(" · ")}</span>
                       </div>
                     </div>
                   ` : `
