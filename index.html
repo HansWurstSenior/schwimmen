@@ -1626,8 +1626,18 @@
           category: "einzel",
           pointsTable: KEGLER_DES_ABENDS_POINTS,
           pointsLabel: "15–8–6–4–2",
-          // Sobald das Ergebnis vorliegt, hier die Platzierungen eintragen:
-          results: []
+          results: [
+            { rank: 1, memberId: "kiki",    score: 69 },
+            { rank: 2, memberId: "klusen",  score: 67 },
+            { rank: 3, memberId: "thomas",  score: 64 },
+            { rank: 4, memberId: "stefan",  score: 63 },
+            { rank: 4, memberId: "rene",    score: 63 },
+            { rank: 5, memberId: "kuenna",  score: 59 },
+            { rank: 6, memberId: "reulo",   score: 58 },
+            { rank: 7, memberId: "tobby",   score: 56 },
+            { rank: 8, memberId: "stephan", score: 55 },
+            { rank: 9, memberId: "dirk",    score: 53 }
+          ]
         },
 
         // ---- Kategorie: Mannschaftsspiele (gehen NICHT in die Gesamtbewertung ein) ----
@@ -1989,8 +1999,8 @@
 
               <a href="#kegelabend/2026-12-12/einzelspiele" class="quick-card">
                 <span class="quick-label">Kegler des Abends (10 in die Vollen)</span>
-                <span class="quick-value">⏳ Ausstehend</span>
-                <span class="quick-meta">Sonderwertung: 15–8–6–4–2 Punkte</span>
+                <span class="quick-value">🥇 Kiki</span>
+                <span class="quick-meta">69 Holz · +15 Pkt.</span>
               </a>
             </div>
           </div>
@@ -2483,6 +2493,7 @@
               const h = EVENING_2026_12_12.games.hausnummer.results.find((r) => r.memberId === m.id);
               const nh = EVENING_2026_12_12.games.niedrigeHausnummer.results.find((r) => r.memberId === m.id);
               const tk = EVENING_2026_12_12.games.totenkisteHoch.results.find((r) => r.memberId === m.id);
+              const kda = EVENING_2026_12_12.games.keglerDesAbends.results.find((r) => r.memberId === m.id);
               const teamGames = TEAM_GAME_KEYS.map((key) => getTeamGameInfo(key, m.id)).filter(Boolean);
               const teamWins = teamGames.filter((tg) => tg.outcome === "win").length;
               const teamSideLabel = teamGames[0] ? teamGames[0].shortLabel : "";
@@ -2516,6 +2527,10 @@
                       <div>
                         <span class="mini-stat-label">Totenkiste (hoch)</span>
                         <span class="mini-stat-val">Platz ${tk.rank}${tk.survived ? " 🏆" : ""}</span>
+                      </div>
+                      <div class="mini-stat-full">
+                        <span class="mini-stat-label">Kegler des Abends (10 i. d. Vollen)</span>
+                        <span class="mini-stat-val">${kda.score} Holz (${kda.rank}. · +${getPointsForRank(kda.rank, "keglerDesAbends")} Pkt.)</span>
                       </div>
                       <div class="mini-stat-full">
                         <span class="mini-stat-label">Teamspiele (ohne Pkt.) · ${teamSideLabel} (${teamWins}/${teamGames.length} Siege)</span>
@@ -2575,6 +2590,7 @@
       const h = EVENING_2026_12_12.games.hausnummer.results.find((r) => r.memberId === member.id);
       const nh = EVENING_2026_12_12.games.niedrigeHausnummer.results.find((r) => r.memberId === member.id);
       const tk = EVENING_2026_12_12.games.totenkisteHoch.results.find((r) => r.memberId === member.id);
+      const kda = EVENING_2026_12_12.games.keglerDesAbends.results.find((r) => r.memberId === member.id);
       const teamResults = TEAM_GAME_KEYS.map((key) => getTeamGameInfo(key, member.id)).filter(Boolean);
 
       return `
@@ -2738,6 +2754,23 @@
                     <div class="result-metric">
                       <span>Status</span>
                       <strong>${tk.survived ? "🏆 Überlebt" : "⚰️ Ausgeschieden"}</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="result-box">
+                  <div class="result-box-header">
+                    <h3>Kegler des Abends (10 in die Vollen)</h3>
+                    ${formatPointsBadge(getPointsForRank(kda.rank, "keglerDesAbends"))}
+                  </div>
+                  <div class="result-box-grid">
+                    <div class="result-metric">
+                      <span>Platzierung</span>
+                      <strong class="accent">${formatRank(kda.rank)}</strong>
+                    </div>
+                    <div class="result-metric">
+                      <span>Ergebnis</span>
+                      <strong class="accent">${kda.score} Holz</strong>
                     </div>
                   </div>
                 </div>
