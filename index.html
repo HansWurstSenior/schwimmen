@@ -1362,7 +1362,7 @@
             </a>
             <a href="#kegelabend/2026-12-12/einzelspiele" class="dropdown-link" data-nav="kegelabend-einzelspiele">
               <span>🎯 Einzelspiele</span>
-              <span class="badge">4</span>
+              <span class="badge">5</span>
             </a>
             <a href="#kegelabend/2026-12-12/mannschaftsspiele" class="dropdown-link" data-nav="kegelabend-mannschaftsspiele">
               <span>🤝 Mannschaftsspiele</span>
@@ -1434,7 +1434,7 @@
               <span>🏆 Gesamtbewertung</span>
             </a>
             <a href="#kegelabend/2026-12-12/einzelspiele" class="mobile-sublink" data-mobile-close>
-              <span>🎯 Einzelspiele (4)</span>
+              <span>🎯 Einzelspiele (5)</span>
             </a>
             <a href="#kegelabend/2026-12-12/mannschaftsspiele" class="mobile-sublink" data-mobile-close>
               <span>🤝 Mannschaftsspiele (3)</span>
@@ -1453,6 +1453,7 @@
         </div>
 
         <a href="#satzung" class="mobile-link" data-mobile-close>Satzung</a>
+        <a href="#impressum" class="mobile-link" data-mobile-close>Impressum</a>
       </div>
     </nav>
   </header>
@@ -1462,8 +1463,8 @@
 
   <!-- ======================== FOOTER ======================== -->
   <footer class="site-footer">
-    <strong>Kegelclub Die 10 Gebote</strong> · Gut Holz!
-    <small>Einfach zu pflegen: Alle Mitglieder, Ergebnisse und Satzungspunkte können direkt im Datenbereich dieser <code>index.html</code> angepasst werden.</small>
+    <strong>Kegelclub Die 10 Gebote</strong> · Gut Holz! · <a href="#impressum" style="color:var(--accent); text-decoration:underline;">Impressum</a>
+    <small>Einfach zu pflegen: Alle Mitglieder, Ergebnisse, Satzungspunkte und Impressumsdaten können direkt im Datenbereich dieser <code>index.html</code> angepasst werden.</small>
   </footer>
 
   <!-- ======================== DATEN & LOGIK ======================== -->
@@ -1477,6 +1478,23 @@
       3: 6,
       4: 4,
       5: 2
+    };
+
+    const KEGLER_DES_ABENDS_POINTS = {
+      1: 15,
+      2: 8,
+      3: 6,
+      4: 4,
+      5: 2
+    };
+
+    const IMPRESSUM_DATA = {
+      clubName: "Kegelclub Die 10 Gebote",
+      responsibleName: "[Vor- und Nachname eintragen]",
+      street: "[Straße und Hausnummer]",
+      city: "[PLZ Ort]",
+      email: "[kontakt@beispiel.de]",
+      note: "Dies ist eine rein private, nicht-kommerzielle Homepage unseres Kegelclubs „Die 10 Gebote“."
     };
 
     const MEMBERS = [
@@ -1602,6 +1620,15 @@
             { rank: 10, memberId: "reulo",   survived: false, statusLabel: "Ausgeschieden" }
           ]
         },
+        keglerDesAbends: {
+          title: "Kegler des Abends (10 in die Vollen)",
+          shortTitle: "Kegler d. A.",
+          category: "einzel",
+          pointsTable: KEGLER_DES_ABENDS_POINTS,
+          pointsLabel: "15–8–6–4–2",
+          // Sobald das Ergebnis vorliegt, hier die Platzierungen eintragen:
+          results: []
+        },
 
         // ---- Kategorie: Mannschaftsspiele (gehen NICHT in die Gesamtbewertung ein) ----
         schnapszahl: {
@@ -1688,14 +1715,17 @@
 
     const getMemberById = (id) => MEMBERS.find((m) => m.id === id);
 
-    const getPointsForRank = (rank) => SINGLE_GAME_POINTS[rank] || 0;
+    const getPointsForRank = (rank, gameKey = null) => {
+      const table = (gameKey && EVENING_2026_12_12.games[gameKey]?.pointsTable) || SINGLE_GAME_POINTS;
+      return table[rank] || 0;
+    };
 
     const formatPointsBadge = (pts) =>
       pts > 0
         ? `<span class="pts-pill">+${pts}</span>`
         : `<span class="pts-zero">0</span>`;
 
-    const SINGLE_GAME_KEYS = ["vollen", "hausnummer", "niedrigeHausnummer", "totenkisteHoch"];
+    const SINGLE_GAME_KEYS = ["vollen", "hausnummer", "niedrigeHausnummer", "totenkisteHoch", "keglerDesAbends"];
 
     function computeEveningStandings() {
       const presentMembers = activeMembers.filter((m) => m.present20261212);
@@ -1706,7 +1736,7 @@
 
         SINGLE_GAME_KEYS.forEach((key) => {
           const entry = EVENING_2026_12_12.games[key].results.find((r) => r.memberId === member.id);
-          const pts = entry ? getPointsForRank(entry.rank) : 0;
+          const pts = entry ? getPointsForRank(entry.rank, key) : 0;
           breakdown[key] = pts;
           totalPoints += pts;
         });
@@ -1904,13 +1934,13 @@
             <a href="#kegelabend/2026-12-12/gesamt" class="quick-card featured">
               <span class="quick-label">🏆 Gesamtbewertung · 12.12.2026</span>
               <span class="quick-value">🥇 ${leader.name} (${leader.totalPoints} Pkt.)</span>
-              <span class="quick-meta">Wertung aus 4 Einzelspielen (10–8–6–4–2) →</span>
+              <span class="quick-meta">Wertung aus Einzelspielen (Finale: 15–8–6–4–2) →</span>
             </a>
 
             <a href="#kegelabend/2026-12-12" class="quick-card">
               <span class="quick-label">Letzter Kegelabend</span>
               <span class="quick-value">12.12.2026</span>
-              <span class="quick-meta">10 anwesend · 5 nicht anwesend · 4 Einzel · 3 Team</span>
+              <span class="quick-meta">10 anwesend · 5 nicht anwesend · 5 Einzel · 3 Team</span>
             </a>
 
             <a href="#mitglieder" class="quick-card">
@@ -1956,6 +1986,12 @@
                 <span class="quick-value">🥇 Thomas</span>
                 <span class="quick-meta">Überlebt · +10 Pkt.</span>
               </a>
+
+              <a href="#kegelabend/2026-12-12/einzelspiele" class="quick-card">
+                <span class="quick-label">Kegler des Abends (10 in die Vollen)</span>
+                <span class="quick-value">⏳ Ausstehend</span>
+                <span class="quick-meta">Sonderwertung: 15–8–6–4–2 Punkte</span>
+              </a>
             </div>
           </div>
 
@@ -1981,7 +2017,7 @@
               <p class="quick-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Nur Einzelspiele fließen in die Wertung ein</p>
             </div>
             <div class="header-badges">
-              <span class="badge badge-accent">4 Einzelspiele</span>
+              <span class="badge badge-accent">5 Einzelspiele</span>
               <span class="badge badge-team">Mannschaftsspiele ausgeschlossen</span>
             </div>
           </div>
@@ -1993,6 +2029,7 @@
             <span class="badge">3. = 6 Pkt.</span>
             <span class="badge">4. = 4 Pkt.</span>
             <span class="badge">5. = 2 Pkt.</span>
+            <span class="badge badge-accent">Finale (Kegler d. A.): 1. = 15 Pkt.</span>
           </div>
 
           <div class="table-wrap">
@@ -2005,6 +2042,7 @@
                   <th class="num">Hohe HN</th>
                   <th class="num">Niedr. HN</th>
                   <th class="num">Totenkiste</th>
+                  <th class="num">Kegler d. A.</th>
                   <th class="num">Gesamtpunkte</th>
                 </tr>
               </thead>
@@ -2019,6 +2057,7 @@
                     <td class="num">${formatPointsBadge(row.breakdown.hausnummer)}</td>
                     <td class="num">${formatPointsBadge(row.breakdown.niedrigeHausnummer)}</td>
                     <td class="num">${formatPointsBadge(row.breakdown.totenkisteHoch)}</td>
+                    <td class="num">${EVENING_2026_12_12.games.keglerDesAbends.results.length ? formatPointsBadge(row.breakdown.keglerDesAbends) : `<span class="pts-zero">⏳</span>`}</td>
                     <td class="num score-highlight">${row.totalPoints} Pkt.</td>
                   </tr>
                 `).join("")}
@@ -2223,6 +2262,61 @@
       `;
     }
 
+
+    function renderKeglerDesAbendsTable() {
+      const { title, results, pointsLabel } = EVENING_2026_12_12.games.keglerDesAbends;
+      return `
+        <article class="card">
+          <div class="table-card-header">
+            <div>
+              <h2>${title}</h2>
+              <p class="quick-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Abschlussspiel (15 Punkte für den Sieger)</p>
+            </div>
+            <div class="header-badges">
+              <span class="badge badge-accent">🎯 Einzelspiel</span>
+              <span class="badge badge-accent">Punkte: ${pointsLabel}</span>
+              ${results.length === 0 ? `<span class="badge">⏳ Ergebnis folgt</span>` : ""}
+            </div>
+          </div>
+          ${results.length > 0 ? `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Platz</th>
+                    <th>Name</th>
+                    <th class="num">Ergebnis</th>
+                    <th class="num">Punkte</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${results.map((r) => {
+                    const member = getMemberById(r.memberId);
+                    const pts = getPointsForRank(r.rank, "keglerDesAbends");
+                    return `
+                      <tr class="${r.rank <= 3 ? "podium-row" : ""}">
+                        <td class="rank-cell">${formatRank(r.rank)}</td>
+                        <td>
+                          <a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a>
+                        </td>
+                        <td class="num score-highlight">${r.total ?? r.score}</td>
+                        <td class="num">${formatPointsBadge(pts)}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          ` : `
+            <div class="alert-box" style="margin-top:0;">
+              <strong>⏳ Ergebnis noch ausstehend</strong><br />
+              <span style="color:var(--text-secondary);">Das Abschlussspiel „Kegler des Abends (10 in die Vollen)“ ist vorbereitet. Sobald das Ergebnis eingetragen ist, wird die Gesamtbewertung automatisch mit dem Punkteschlüssel <strong>15–8–6–4–2</strong> aktualisiert.</span>
+            </div>
+          `}
+        </article>
+      `;
+    }
+
     function renderTeamGameTable(gameKey) {
       const { title, winnerSide, teams } = EVENING_2026_12_12.games[gameKey];
       const orderedSides = winnerSide === "R" ? ["R", "L"] : ["L", "R"];
@@ -2319,7 +2413,7 @@
             <div class="tabs" role="tablist" aria-label="Kategorien filtern">
               <button type="button" class="tab-btn ${activeCategoryTab === "alle" ? "active" : ""}" data-cat="alle">Übersicht (Alle)</button>
               <button type="button" class="tab-btn ${activeCategoryTab === "gesamt" ? "active" : ""}" data-cat="gesamt">🏆 Gesamtbewertung</button>
-              <button type="button" class="tab-btn ${activeCategoryTab === "einzelspiele" ? "active" : ""}" data-cat="einzelspiele">🎯 Einzelspiele (4)</button>
+              <button type="button" class="tab-btn ${activeCategoryTab === "einzelspiele" ? "active" : ""}" data-cat="einzelspiele">🎯 Einzelspiele (5)</button>
               <button type="button" class="tab-btn ${activeCategoryTab === "mannschaftsspiele" ? "active" : ""}" data-cat="mannschaftsspiele">🤝 Mannschaftsspiele (3)</button>
             </div>
 
@@ -2330,6 +2424,7 @@
                 <button type="button" class="sub-tab-btn ${activeSingleGameFilter === "hausnummer" ? "active" : ""}" data-single="hausnummer">Hohe Hausnummer</button>
                 <button type="button" class="sub-tab-btn ${activeSingleGameFilter === "niedrigeHausnummer" ? "active" : ""}" data-single="niedrigeHausnummer">Niedrige Hausnummer</button>
                 <button type="button" class="sub-tab-btn ${activeSingleGameFilter === "totenkisteHoch" ? "active" : ""}" data-single="totenkisteHoch">Totenkiste (hoch)</button>
+                <button type="button" class="sub-tab-btn ${activeSingleGameFilter === "keglerDesAbends" ? "active" : ""}" data-single="keglerDesAbends">Kegler des Abends</button>
               </div>
             ` : ""}
           </div>
@@ -2348,6 +2443,7 @@
               ${showSingleGame("hausnummer") ? renderHausnummerTable() : ""}
               ${showSingleGame("niedrigeHausnummer") ? renderNiedrigeHausnummerTable() : ""}
               ${showSingleGame("totenkisteHoch") ? renderTotenkisteHochTable() : ""}
+              ${showSingleGame("keglerDesAbends") ? renderKeglerDesAbendsTable() : ""}
             ` : ""}
 
             ${showTeams ? `
@@ -2711,6 +2807,62 @@
       `;
     }
 
+
+    function renderImpressum() {
+      return `
+        <section class="view-section">
+          <div class="section-header">
+            <span class="eyebrow">ℹ️ Rechtliches</span>
+            <h1>Impressum</h1>
+            <p class="lead">
+              Angaben für die private Club-Homepage von <strong>${IMPRESSUM_DATA.clubName}</strong>.
+            </p>
+          </div>
+
+          <div class="notice-box">
+            <strong>Hinweis:</strong> ${IMPRESSUM_DATA.note} Die Platzhalter können direkt im Objekt <code>IMPRESSUM_DATA</code> in der <code>index.html</code> ausgefüllt werden.
+          </div>
+
+          <div class="profile-grid">
+            <article class="card">
+              <h2>Verantwortlich für den Inhalt</h2>
+              <div class="profile-meta-list">
+                <div class="meta-row">
+                  <span class="meta-key">Kegelclub</span>
+                  <span class="meta-val">${IMPRESSUM_DATA.clubName}</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-key">Ansprechpartner</span>
+                  <span class="meta-val">${IMPRESSUM_DATA.responsibleName}</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-key">Anschrift</span>
+                  <span class="meta-val">${IMPRESSUM_DATA.street}, ${IMPRESSUM_DATA.city}</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-key">E-Mail</span>
+                  <span class="meta-val">${IMPRESSUM_DATA.email}</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <h2>Hinweise & Datenschutz</h2>
+              <p style="color:var(--text-secondary); margin-top:0.75rem; font-size:0.94rem;">
+                Diese Website ist eine rein private, nicht-kommerzielle Informationsseite für die Mitglieder des Kegelclubs <strong>${IMPRESSUM_DATA.clubName}</strong>.
+              </p>
+              <p style="color:var(--text-secondary); margin-top:0.75rem; font-size:0.94rem;">
+                <strong>Datenschutz:</strong> Diese Seite verwendet keine Tracking-Cookies, keine externen Analysedienste und überträgt keine personenbezogenen Daten an Dritte. Lediglich die gewählte Darstellungsoption (Hell-/Dunkel-Modus) wird lokal im Browser (<code>localStorage</code>) gespeichert.
+              </p>
+              <p style="color:var(--text-secondary); margin-top:0.75rem; font-size:0.94rem;">
+                <strong>Haftung für Inhalte:</strong> Alle Spielergebnisse und Clubdaten werden nach bestem Wissen gepflegt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte wird jedoch keine Gewähr übernommen.
+              </p>
+            </article>
+          </div>
+        </section>
+      `;
+    }
+
     /* ==========================================================================
        5. Routing (Hash-basiertes Single-Page-Routing)
        ========================================================================== */
@@ -2764,6 +2916,8 @@
         root.innerHTML = renderMemberProfile(memberId);
       } else if (rawHash === "satzung") {
         root.innerHTML = renderSatzung();
+      } else if (rawHash === "impressum") {
+        root.innerHTML = renderImpressum();
       } else {
         root.innerHTML = renderHome();
       }

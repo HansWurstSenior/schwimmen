@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Impressum</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 2rem 1rem;
+    }
+    main {
+      max-width: 650px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.8rem;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 0.5rem;
+    }
+    h2 {
+      font-size: 1.1rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+    p {
+      margin-top: 0;
+    }
+    a {
+      color: #0056b3;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 2rem;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Impressum</h1>
+
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <p>
+      Klaus Plenz<br>
+      Maria-Mönch-Tegeder-Str. 22<br>
+      49809 Lingen
+    </p>
+
+    <h2>Kontakt</h2>
+    <p>
+      Telefon: <span id="tel-kontakt">0151 [Bindestrich] 465 24 926</span><br>
+      E-Mail: <span id="mail-kontakt">klaus.plenz [at] gmail.com</span>
+    </p>
+
+    <a href="index.html" class="back-link">&larr; Zurück zur Startseite</a>
+  </main>
+
+  <script>
+    (function() {
+      // Telefonnummer zusammensetzen
+      var telTeile = ["0151", "465", "249", "26"];
+      var telAnzeige = telTeile[0] + "-" + telTeile[1] + telTeile[2] + telTeile[3];
+      var telLink = "+49" + telTeile[0].substring(1) + telTeile[1] + telTeile[2] + telTeile[3];
+      var telEl = document.getElementById("tel-kontakt");
+      if (telEl) {
+        telEl.innerHTML = '<a href="tel:' + telLink + '">' + telAnzeige + '</a>';
+      }
+
+      // E-Mail-Adresse zusammensetzen
+      var name = "klaus.plenz";
+      var domain = "gmail.com";
+      var mailEl = document.getElementById("mail-kontakt");
+      if (mailEl) {
+        mailEl.innerHTML = '<a href="mailto:' + name + '@' + domain + '">' + name + '@' + domain + '</a>';
+      }
+    })();
+  </script>
+</body>
+</html>
