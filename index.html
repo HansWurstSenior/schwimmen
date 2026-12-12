@@ -9,13 +9,13 @@
        Design Tokens & Themes (Standard: Dunkles Anthrazit mit warmem Gold)
        ========================================================================== */
     :root {
-      --bg-body: #0f1217;
-      --bg-surface: #171c24;
-      --bg-surface-elevated: #1f2631;
+      --bg-body: #0e1116;
+      --bg-surface: #161b22;
+      --bg-surface-elevated: #1e2530;
       --bg-surface-hover: #252e3c;
-      --bg-header: rgba(15, 18, 23, 0.88);
+      --bg-header: rgba(14, 17, 22, 0.9);
       --border-color: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(245, 158, 11, 0.35);
+      --border-strong: rgba(245, 158, 11, 0.38);
 
       --text-primary: #f3f4f6;
       --text-secondary: #9ca3af;
@@ -26,12 +26,23 @@
       --accent-soft: rgba(245, 158, 11, 0.14);
       --accent-text: #111827;
 
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --status-active-bg: rgba(16, 185, 129, 0.15);
+      --status-active-text: #34d399;
+      --status-active-border: rgba(16, 185, 129, 0.35);
+
+      --status-former-bg: rgba(239, 68, 68, 0.15);
+      --status-former-text: #f87171;
+      --status-former-border: rgba(239, 68, 68, 0.38);
+
+      --status-absent-bg: rgba(156, 163, 175, 0.14);
+      --status-absent-text: #d1d5db;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.4);
       --radius-sm: 0.5rem;
       --radius-md: 0.875rem;
       --radius-lg: 1.25rem;
-      --max-width: 1120px;
+      --max-width: 1140px;
       --transition: 0.2s ease;
     }
 
@@ -39,8 +50,8 @@
       --bg-body: #f5f3ef;
       --bg-surface: #ffffff;
       --bg-surface-elevated: #faf8f5;
-      --bg-surface-hover: #f0ece4;
-      --bg-header: rgba(255, 255, 255, 0.9);
+      --bg-surface-hover: #f1ede5;
+      --bg-header: rgba(255, 255, 255, 0.92);
       --border-color: rgba(17, 24, 39, 0.1);
       --border-strong: rgba(180, 83, 9, 0.35);
 
@@ -52,6 +63,17 @@
       --accent-hover: #92400e;
       --accent-soft: rgba(180, 83, 9, 0.1);
       --accent-text: #ffffff;
+
+      --status-active-bg: rgba(5, 150, 105, 0.12);
+      --status-active-text: #047857;
+      --status-active-border: rgba(5, 150, 105, 0.3);
+
+      --status-former-bg: rgba(220, 38, 38, 0.1);
+      --status-former-text: #b91c1c;
+      --status-former-border: rgba(220, 38, 38, 0.3);
+
+      --status-absent-bg: rgba(113, 113, 122, 0.12);
+      --status-absent-text: #52525b;
 
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
       --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.08);
@@ -71,7 +93,7 @@
     }
 
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-body);
       color: var(--text-primary);
       line-height: 1.6;
@@ -128,8 +150,8 @@
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       background: var(--accent-soft);
       border: 1px solid var(--border-strong);
@@ -142,9 +164,9 @@
     .brand-sub {
       display: block;
       font-size: 0.72rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-secondary);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       margin-top: -2px;
     }
@@ -189,21 +211,21 @@
     }
 
     .nav-item:hover .chevron,
-    .nav-item.open .chevron {
+    .nav-item:focus-within .chevron {
       transform: rotate(180deg);
     }
 
     /* Dropdown Menu */
     .dropdown-menu {
       position: absolute;
-      top: calc(100% + 0.4rem);
+      top: calc(100% + 0.45rem);
       left: 0;
-      min-width: 210px;
+      min-width: 220px;
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-md);
-      padding: 0.45rem;
+      padding: 0.55rem;
       opacity: 0;
       visibility: hidden;
       transform: translateY(6px);
@@ -211,41 +233,49 @@
       z-index: 120;
     }
 
-    .dropdown-menu.members-grid {
-      min-width: 290px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.2rem;
-    }
-
-    .dropdown-menu .dropdown-header {
-      grid-column: 1 / -1;
-      padding: 0.45rem 0.7rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      border-bottom: 1px solid var(--border-color);
-      margin-bottom: 0.25rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .dropdown-menu.members-dropdown {
+      left: auto;
+      right: 0;
+      min-width: 390px;
+      max-height: 75vh;
+      overflow-y: auto;
     }
 
     .nav-item:hover .dropdown-menu,
-    .nav-item:focus-within .dropdown-menu,
-    .nav-item.open .dropdown-menu {
+    .nav-item:focus-within .dropdown-menu {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
+    }
+
+    .dropdown-section-title {
+      padding: 0.45rem 0.65rem 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      margin-top: 0.4rem;
+    }
+
+    .dropdown-section-title:first-child {
+      border-top: none;
+      margin-top: 0;
+    }
+
+    .dropdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.2rem;
     }
 
     .dropdown-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.5rem 0.75rem;
+      gap: 0.5rem;
+      padding: 0.48rem 0.7rem;
       border-radius: var(--radius-sm);
       font-size: 0.9rem;
       color: var(--text-secondary);
@@ -256,6 +286,24 @@
     .dropdown-link.active {
       background: var(--accent-soft);
       color: var(--accent);
+    }
+
+    .dropdown-link.overview-link {
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--bg-surface-elevated);
+      margin-bottom: 0.3rem;
+    }
+
+    .dropdown-link.overview-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .dropdown-link.former-link:hover,
+    .dropdown-link.former-link.active {
+      background: var(--status-former-bg);
+      color: var(--status-former-text);
     }
 
     /* Header Actions */
@@ -293,6 +341,8 @@
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-color);
       padding: 1rem 1.25rem 1.5rem;
+      max-height: 82vh;
+      overflow-y: auto;
     }
 
     .mobile-nav.open {
@@ -302,7 +352,7 @@
     .mobile-nav-list {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.4rem;
     }
 
     .mobile-link,
@@ -319,15 +369,10 @@
       background: var(--bg-surface-elevated);
     }
 
-    .mobile-link.active {
-      color: var(--accent);
-      border: 1px solid var(--border-strong);
-    }
-
     .mobile-submenu {
       display: none;
-      padding: 0.4rem 0 0.4rem 0.75rem;
-      gap: 0.3rem;
+      padding: 0.45rem 0 0.45rem 0.5rem;
+      gap: 0.35rem;
       flex-direction: column;
     }
 
@@ -335,33 +380,39 @@
       display: flex;
     }
 
-    .mobile-submenu.members-cols {
-      display: none;
+    .mobile-members-grid {
+      display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 0.35rem;
-      padding: 0.5rem 0 0.5rem 0.5rem;
-    }
-
-    .mobile-submenu.members-cols.open {
-      display: grid;
     }
 
     .mobile-sublink {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       padding: 0.55rem 0.75rem;
       border-radius: var(--radius-sm);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-secondary);
       background: var(--bg-body);
     }
 
-    .mobile-sublink:hover,
-    .mobile-sublink.active {
+    .mobile-sublink:hover {
       color: var(--accent);
       background: var(--accent-soft);
     }
 
+    .mobile-sub-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 0.35rem 0.25rem 0.1rem;
+    }
+
     /* ==========================================================================
-       Main Layout & Common Components
+       Main Layout & Reusable UI
        ========================================================================== */
     main {
       flex: 1;
@@ -372,7 +423,7 @@
     }
 
     .view-section {
-      animation: fadeIn 0.25s ease;
+      animation: fadeIn 0.22s ease;
     }
 
     @keyframes fadeIn {
@@ -392,7 +443,7 @@
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -407,21 +458,21 @@
     }
 
     h2 {
-      font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+      font-size: clamp(1.25rem, 2.5vw, 1.6rem);
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
     h3 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
     }
 
     .lead {
       color: var(--text-secondary);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       margin-top: 0.5rem;
-      max-width: 65ch;
+      max-width: 68ch;
     }
 
     .btn {
@@ -429,10 +480,10 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 0.75rem 1.35rem;
+      padding: 0.72rem 1.3rem;
       border-radius: var(--radius-sm);
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       transition: transform var(--transition), background var(--transition), border-color var(--transition);
     }
 
@@ -468,77 +519,173 @@
       box-shadow: var(--shadow-sm);
     }
 
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--bg-surface-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .badge-active {
+      background: var(--status-active-bg);
+      color: var(--status-active-text);
+      border-color: var(--status-active-border);
+    }
+
+    .badge-former {
+      background: var(--status-former-bg);
+      color: var(--status-former-text);
+      border-color: var(--status-former-border);
+    }
+
+    .badge-absent {
+      background: var(--status-absent-bg);
+      color: var(--status-absent-text);
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--border-strong);
+    }
+
     /* ==========================================================================
-       Hero & Stats (Startseite)
+       Startseite (Hero & Quick-Cards)
        ========================================================================== */
     .hero {
-      position: relative;
-      overflow: hidden;
       background: radial-gradient(circle at top right, var(--accent-soft), transparent 55%), var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: clamp(2rem, 5vw, 3.75rem) clamp(1.5rem, 4vw, 3rem);
-      margin-bottom: 2rem;
+      padding: clamp(1.85rem, 5vw, 3.5rem) clamp(1.4rem, 4vw, 2.75rem);
+      margin-bottom: 1.75rem;
       box-shadow: var(--shadow-md);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .hero-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .hero-stat-pill strong {
+      color: var(--accent);
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-top: 1.75rem;
+      gap: 0.8rem;
+      margin-top: 1.6rem;
     }
 
-    .stats-grid {
+    .quick-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.15rem;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.1rem;
     }
 
-    .stat-card {
+    .quick-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
       padding: 1.35rem;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      transition: border-color var(--transition), transform var(--transition);
+      gap: 0.4rem;
+      transition: transform var(--transition), border-color var(--transition);
     }
 
-    .stat-card.clickable:hover {
+    .quick-card:hover {
+      transform: translateY(-3px);
       border-color: var(--border-strong);
-      transform: translateY(-2px);
-      cursor: pointer;
     }
 
-    .stat-label {
-      font-size: 0.82rem;
-      font-weight: 600;
+    .quick-label {
+      font-size: 0.78rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-secondary);
     }
 
-    .stat-value {
-      font-size: 1.65rem;
+    .quick-value {
+      font-size: 1.45rem;
       font-weight: 800;
       color: var(--accent);
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
-    .stat-meta {
+    .quick-meta {
       font-size: 0.9rem;
       color: var(--text-secondary);
     }
 
     /* ==========================================================================
-       Kegelabende & Tabellen
+       Kegelabend & Tabellen
        ========================================================================== */
+    .attendance-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .absent-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .absent-chip {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .absent-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
     .tabs {
       display: inline-flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.35rem;
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
       padding: 0.35rem;
@@ -580,18 +727,6 @@
       margin-bottom: 1rem;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      background: var(--bg-surface-elevated);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-color);
-    }
-
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -614,10 +749,10 @@
 
     th {
       background: var(--bg-surface-elevated);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--text-secondary);
     }
 
@@ -629,6 +764,10 @@
       background: var(--bg-surface-hover);
     }
 
+    tbody tr.podium-row {
+      background: rgba(245, 158, 11, 0.04);
+    }
+
     .num {
       text-align: center;
       font-variant-numeric: tabular-nums;
@@ -636,7 +775,7 @@
 
     .rank-cell {
       font-weight: 700;
-      width: 85px;
+      width: 90px;
     }
 
     .score-highlight {
@@ -647,9 +786,6 @@
     .member-table-link {
       font-weight: 600;
       color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
       transition: color var(--transition);
     }
 
@@ -668,10 +804,21 @@
     /* ==========================================================================
        Mitglieder Übersicht & Profil
        ========================================================================== */
+    .group-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 2rem 0 1rem;
+    }
+
+    .group-heading:first-of-type {
+      margin-top: 0;
+    }
+
     .members-cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1.1rem;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 1.05rem;
     }
 
     .member-card {
@@ -690,6 +837,10 @@
       border-color: var(--border-strong);
     }
 
+    .member-card.former-card {
+      border-color: var(--status-former-border);
+    }
+
     .member-card-top {
       display: flex;
       align-items: center;
@@ -704,30 +855,36 @@
       border: 1px solid var(--border-strong);
       color: var(--accent);
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1rem;
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
 
+    .avatar.former-avatar {
+      background: var(--status-former-bg);
+      border-color: var(--status-former-border);
+      color: var(--status-former-text);
+    }
+
     .avatar-lg {
       width: 72px;
       height: 72px;
-      font-size: 1.6rem;
+      font-size: 1.55rem;
     }
 
     .mini-stats {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
       padding-top: 0.75rem;
       border-top: 1px solid var(--border-color);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
     }
 
     .mini-stat-label {
       color: var(--text-muted);
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       display: block;
     }
 
@@ -745,33 +902,9 @@
       margin-bottom: 1.5rem;
     }
 
-    .member-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-
-    .pill {
-      padding: 0.35rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      color: var(--text-secondary);
-      transition: all var(--transition);
-    }
-
-    .pill:hover,
-    .pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-text);
-    }
-
     .profile-grid {
       display: grid;
-      grid-template-columns: 1fr 1.25fr;
+      grid-template-columns: 1fr 1.3fr;
       gap: 1.5rem;
     }
 
@@ -797,7 +930,6 @@
 
     .meta-key {
       color: var(--text-secondary);
-      font-weight: 500;
     }
 
     .meta-val {
@@ -815,7 +947,7 @@
 
     .result-box-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
       gap: 0.75rem;
       margin-top: 0.85rem;
     }
@@ -830,22 +962,35 @@
 
     .result-metric span {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-secondary);
       margin-bottom: 0.2rem;
     }
 
     .result-metric strong {
       font-size: 1.15rem;
-      color: var(--text-primary);
     }
 
     .result-metric strong.accent {
       color: var(--accent);
     }
 
+    .alert-box {
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-top: 1rem;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-elevated);
+    }
+
+    .alert-box.danger {
+      background: var(--status-former-bg);
+      border-color: var(--status-former-border);
+      color: var(--status-former-text);
+    }
+
     /* ==========================================================================
-       Satzung
+       Satzung (Die 10 Gebote)
        ========================================================================== */
     .notice-box {
       background: var(--accent-soft);
@@ -854,22 +999,31 @@
       padding: 1rem 1.25rem;
       margin-bottom: 1.5rem;
       font-size: 0.93rem;
-      color: var(--text-primary);
     }
 
-    .satzung-list {
+    .satzung-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .satzung-item {
       display: flex;
       flex-direction: column;
-      gap: 1.1rem;
+      gap: 0.45rem;
     }
 
-    .satzung-item h3 {
+    .satzung-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--accent);
-      margin-bottom: 0.5rem;
     }
 
     .satzung-item p {
       color: var(--text-secondary);
+      font-size: 0.94rem;
     }
 
     /* ==========================================================================
@@ -881,11 +1035,18 @@
       padding: 1.5rem 1.25rem;
       text-align: center;
       color: var(--text-secondary);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+    }
+
+    .site-footer small {
+      display: block;
+      margin-top: 0.3rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
     }
 
     /* ==========================================================================
-       Responsive Breakpoints
+       Responsive
        ========================================================================== */
     @media (max-width: 860px) {
       .desktop-nav {
@@ -926,15 +1087,15 @@
         </div>
 
         <div class="nav-item">
-          <a href="#kegelabende" class="nav-link" data-nav="kegelabende">
+          <a href="#kegelabend/2026-12-12" class="nav-link" data-nav="kegelabende">
             Kegelabende
             <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </a>
           <div class="dropdown-menu">
-            <div class="dropdown-header">Termine</div>
+            <div class="dropdown-section-title">Termine</div>
             <a href="#kegelabend/2026-12-12" class="dropdown-link" data-nav="kegelabend-2026-12-12">
               <span>12.12.2026</span>
-              <span class="badge">Aktuell</span>
+              <span class="badge badge-accent">Aktuell</span>
             </a>
           </div>
         </div>
@@ -944,8 +1105,8 @@
             Mitglieder
             <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </a>
-          <div class="dropdown-menu members-grid" id="desktop-members-dropdown">
-            <!-- Wird dynamisch mit allen 10 Mitgliedern befüllt -->
+          <div class="dropdown-menu members-dropdown" id="desktop-members-dropdown">
+            <!-- Dynamisch befüllt -->
           </div>
         </div>
 
@@ -954,7 +1115,7 @@
         </div>
       </nav>
 
-      <!-- Theme Switch & Mobile Burger -->
+      <!-- Theme Switch & Mobile Menu Button -->
       <div class="header-actions">
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Hell-/Dunkel-Modus umschalten" title="Hell-/Dunkel-Modus umschalten">
           <svg id="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -994,17 +1155,20 @@
             <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <div class="mobile-submenu" id="mob-kegelabende">
-            <a href="#kegelabend/2026-12-12" class="mobile-sublink" data-mobile-close>12.12.2026 (Aktuell)</a>
+            <a href="#kegelabend/2026-12-12" class="mobile-sublink" data-mobile-close>
+              <span>12.12.2026</span>
+              <span class="badge badge-accent">Aktuell</span>
+            </a>
           </div>
         </div>
 
         <div>
           <button type="button" class="mobile-accordion-btn" data-accordion="mob-mitglieder">
-            <span>Mitglieder (10)</span>
+            <span>Mitglieder (15 Aktiv · 1 Ehemalig)</span>
             <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
-          <div class="mobile-submenu members-cols" id="mob-mitglieder">
-            <!-- Wird dynamisch befüllt -->
+          <div class="mobile-submenu" id="mob-mitglieder">
+            <!-- Dynamisch befüllt -->
           </div>
         </div>
 
@@ -1018,34 +1182,52 @@
 
   <!-- ======================== FOOTER ======================== -->
   <footer class="site-footer">
-    © 2026 Kegelclub Die 10 Gebote · Gut Holz!
+    <strong>Kegelclub Die 10 Gebote</strong> · Gut Holz!
+    <small>Einfach zu pflegen: Alle Mitglieder, Ergebnisse und Satzungspunkte können direkt im Datenbereich dieser <code>index.html</code> angepasst werden.</small>
   </footer>
 
-  <!-- ======================== DATEN & ANWENDUNGSLOGIK ======================== -->
+  <!-- ======================== DATEN & LOGIK ======================== -->
   <script>
     /* ==========================================================================
-       1. Vereinsdaten (Hier können Mitglieder-Infos & weitere Abende gepflegt werden)
+       1. Vereinsdaten (Hier können Mitglieder & neue Kegelabende gepflegt werden)
        ========================================================================== */
     const MEMBERS = [
-      { id: "dirk",    name: "Dirk",    nickname: "Noch offen", motto: "Gut Holz!", strength: "Konstante Serie", since: "Gründungsmitglied" },
-      { id: "kiki",    name: "Kiki",    nickname: "Noch offen", motto: "Gut Holz!", strength: "Starker Auftakt", since: "Gründungsmitglied" },
-      { id: "klusen",  name: "Klusen",  nickname: "Noch offen", motto: "Gut Holz!", strength: "Hohe Hausnummer", since: "Gründungsmitglied" },
-      { id: "kuenna",  name: "Künna",   nickname: "Noch offen", motto: "Gut Holz!", strength: "Nervenstark",     since: "Gründungsmitglied" },
-      { id: "rene",    name: "Rene",    nickname: "Noch offen", motto: "Gut Holz!", strength: "Präziser Wurf",   since: "Gründungsmitglied" },
-      { id: "reulo",   name: "Reulo",   nickname: "Noch offen", motto: "Gut Holz!", strength: "Aufholjagd",      since: "Gründungsmitglied" },
-      { id: "stefan",  name: "Stefan",  nickname: "Noch offen", motto: "Gut Holz!", strength: "10 in die Vollen", since: "Gründungsmitglied" },
-      { id: "stephan", name: "Stephan", nickname: "Noch offen", motto: "Gut Holz!", strength: "Starker Endspurt", since: "Gründungsmitglied" },
-      { id: "thomas",  name: "Thomas",  nickname: "Noch offen", motto: "Gut Holz!", strength: "Hausnummer-Ass",  since: "Gründungsmitglied" },
-      { id: "tobby",   name: "Tobby",   nickname: "Noch offen", motto: "Gut Holz!", strength: "Steigerung in DG 2", since: "Gründungsmitglied" }
+      // Aktive Mitglieder (alphabetisch sortiert, 15 Personen)
+      { id: "daniel",       name: "Daniel",       status: "active", motto: "Gut Holz!", present20261212: false },
+      { id: "dirk",         name: "Dirk",         status: "active", motto: "Gut Holz!", present20261212: true },
+      { id: "florian",      name: "Florian",      status: "active", motto: "Gut Holz!", present20261212: false },
+      { id: "kiki",         name: "Kiki",         status: "active", motto: "Gut Holz!", present20261212: true },
+      { id: "klusen",       name: "Klusen",       status: "active", motto: "Gut Holz!", present20261212: true },
+      { id: "kuenna",       name: "Künna",        status: "active", motto: "Gut Holz!", present20261212: true },
+      { id: "peter-punker", name: "Peter Punker", status: "active", motto: "Gut Holz!", present20261212: false },
+      { id: "rainer",       name: "Rainer",       status: "active", motto: "Gut Holz!", present20261212: false },
+      { id: "rene",         name: "Rene",         status: "active", motto: "Gut Holz!", present20261212: true },
+      { id: "reulo",        name: "Reulo",        status: "active", motto: "Gut Holz!", present20261212: true },
+      { id: "stefan",       name: "Stefan",       status: "active", motto: "Gut Holz!", present20261212: true },
+      { id: "stephan",      name: "Stephan",      status: "active", motto: "Gut Holz!", present20261212: true },
+      { id: "telki",        name: "Telki",        status: "active", motto: "Gut Holz!", present20261212: false },
+      { id: "thomas",       name: "Thomas",       status: "active", motto: "Gut Holz!", present20261212: true },
+      { id: "tobby",        name: "Tobby",        status: "active", motto: "Gut Holz!", present20261212: true },
+
+      // Ehemalige Mitglieder (1 Person)
+      {
+        id: "eddy",
+        name: "Eddy",
+        status: "former",
+        statusNote: "Rausgeschmissen",
+        formerReason: "Aus dem Kegelclub rausgeschmissen worden.",
+        present20261212: false
+      }
     ];
 
     const EVENING_2026_12_12 = {
       id: "2026-12-12",
       dateLabel: "12.12.2026",
+      absentIds: ["peter-punker", "rainer", "daniel", "florian", "telki"],
       games: {
         vollen: {
           title: "10 in die Vollen",
-          footnote: "*Bei Reulo war der zweite Durchgang auf der Tafel verdeckt und ergibt sich rechnerisch aus dem Gesamtergebnis von 45.",
+          footnote: "*Bei Reulo war der 2. Durchgang auf der Tafel verdeckt und wurde aus dem Gesamtergebnis (45) berechnet.",
           results: [
             { rank: 1,  memberId: "stefan",  d1: 31, d2: "33",    total: 64 },
             { rank: 2,  memberId: "stephan", d1: 29, d2: "33",    total: 62 },
@@ -1062,27 +1244,64 @@
         hausnummer: {
           title: "Hohe Hausnummer",
           results: [
-            { rank: 1,  memberId: "klusen",  score: 898 },
-            { rank: 2,  memberId: "stefan",  score: 866 },
-            { rank: 3,  memberId: "thomas",  score: 776 },
-            { rank: 4,  memberId: "reulo",   score: 775 },
-            { rank: 5,  memberId: "kuenna",  score: 667 },
-            { rank: 6,  memberId: "dirk",    score: 666 },
-            { rank: 7,  memberId: "tobby",   score: 585 },
-            { rank: 8,  memberId: "rene",    score: 573 },
+            { rank: 1,  memberId: "rene",    score: 973 },
+            { rank: 2,  memberId: "klusen",  score: 898 },
+            { rank: 3,  memberId: "stefan",  score: 866 },
+            { rank: 4,  memberId: "thomas",  score: 776 },
+            { rank: 5,  memberId: "reulo",   score: 775 },
+            { rank: 6,  memberId: "kuenna",  score: 667 },
+            { rank: 7,  memberId: "dirk",    score: 666 },
+            { rank: 8,  memberId: "tobby",   score: 585 },
             { rank: 9,  memberId: "kiki",    score: 476 },
             { rank: 10, memberId: "stephan", score: 475 }
+          ]
+        },
+        niedrigeHausnummer: {
+          title: "Niedrige Hausnummer",
+          results: [
+            { rank: 1,  memberId: "reulo",   score: "045" },
+            { rank: 2,  memberId: "kuenna",  score: "057" },
+            { rank: 3,  memberId: "kiki",    score: "111" },
+            { rank: 4,  memberId: "rene",    score: "195" },
+            { rank: 5,  memberId: "thomas",  score: "487" },
+            { rank: 6,  memberId: "dirk",    score: "546" },
+            { rank: 7,  memberId: "tobby",   score: "637" },
+            { rank: 8,  memberId: "stefan",  score: "657" },
+            { rank: 9,  memberId: "stephan", score: "672" },
+            { rank: 10, memberId: "klusen",  score: "929" }
           ]
         }
       }
     };
 
+    const TEN_COMMANDMENTS = [
+      { nr: "§ 1 · 1. Gebot", title: "Du sollst regelmäßig kegeln", text: "Die Kegelabende sind heilig. Wer verhindert ist, meldet sich rechtzeitig ab – sonst freut sich die Clubkasse." },
+      { nr: "§ 2 · 2. Gebot", title: "Du sollst pünktlich auf der Bahn erscheinen", text: "Akademisches Viertel gilt nicht auf der Kegelbahn. Zuspätkommer zahlen eine kleine Spende in die Kasse." },
+      { nr: "§ 3 · 3. Gebot", title: "Du sollst keinen Pudel ohne Strafe werfen", text: "Jede Kugel, die die Rinne küsst, stärkt die Gemeinschaftskasse. Wer einen Kranz oder Alle Neune wirft, darf sich feiern lassen." },
+      { nr: "§ 4 · 4. Gebot", title: "Du sollst das Glas nicht verdursten lassen", text: "Auf der Bahn herrscht eine klare Getränkeordnung. Wer die Runde vergisst, übernimmt automatisch die nächste." },
+      { nr: "§ 5 · 5. Gebot", title: "Du sollst die Ergebnisse ehrlich anschreiben", text: "Was auf der Tafel steht, zählt. Bei verdeckten Zahlen (z. B. durch das Bier-Logo) entscheidet die Mathematik." },
+      { nr: "§ 6 · 6. Gebot", title: "Du sollst die Clubkasse ehren", text: "Beiträge und Strafgelder werden gewissenhaft vom Kassenwart verwaltet und dienen gemeinsamen Kegeltouren oder Feiern." },
+      { nr: "§ 7 · 7. Gebot", title: "Du sollst den Tagessieger anerkennen", text: "Ob „10 in die Vollen“ oder „Hohe Hausnummer“: Dem Sieger gebührt Respekt – bis zum nächsten Kegelabend." },
+      { nr: "§ 8 · 8. Gebot", title: "Du sollst Kameradschaft pflegen", text: "Sticheleien gehören zum Kegeln wie das Holz zur Bahn, aber am Ende des Abends stoßen alle gemeinsam an." },
+      { nr: "§ 9 · 9. Gebot", title: "Du sollst dich nicht rauswerfen lassen", text: "Wer dauerhaft gegen den Geist der 10 Gebote verstößt, kann per Mehrheitsbeschluss aus dem Club ausgeschlossen werden." },
+      { nr: "§ 10 · 10. Gebot", title: "Gut Holz über alles", text: "Im Zweifel gilt immer das oberste Prinzip: Spaß am Spiel, faire Würfe und ein gelungener Abend unter Freunden." }
+    ];
+
     /* ==========================================================================
        2. Hilfsfunktionen
        ========================================================================== */
+    const activeMembers = MEMBERS.filter((m) => m.status === "active");
+    const formerMembers = MEMBERS.filter((m) => m.status === "former");
+
     const getMemberById = (id) => MEMBERS.find((m) => m.id === id);
 
-    const getInitials = (name) => name.slice(0, 2).toUpperCase();
+    const getInitials = (name) => {
+      const parts = name.trim().split(/\s+/);
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+      }
+      return name.slice(0, 2).toUpperCase();
+    };
 
     const formatRank = (rank) => {
       if (rank === 1) return "🥇 1.";
@@ -1101,20 +1320,47 @@
       const mobileSubmenu = document.getElementById("mob-mitglieder");
 
       desktopDropdown.innerHTML = `
-        <div class="dropdown-header">
-          <span>Alle 10 Mitglieder</span>
-          <a href="#mitglieder" style="color:var(--accent); text-transform:none; font-size:0.78rem;">Übersicht →</a>
+        <a href="#mitglieder" class="dropdown-link overview-link" data-nav="mitglieder-overview">
+          <span>Alle Mitglieder (Übersicht)</span>
+          <span>→</span>
+        </a>
+        <div class="dropdown-section-title">Aktive Mitglieder (${activeMembers.length})</div>
+        <div class="dropdown-grid">
+          ${activeMembers.map((m) => `
+            <a href="#mitglied/${m.id}" class="dropdown-link" data-nav="mitglied-${m.id}">${m.name}</a>
+          `).join("")}
         </div>
-        ${MEMBERS.map((m) => `
-          <a href="#mitglied/${m.id}" class="dropdown-link" data-nav="mitglied-${m.id}">${m.name}</a>
-        `).join("")}
+        <div class="dropdown-section-title">Ehemalige (${formerMembers.length})</div>
+        <div>
+          ${formerMembers.map((m) => `
+            <a href="#mitglied/${m.id}" class="dropdown-link former-link" data-nav="mitglied-${m.id}">
+              <span>${m.name}</span>
+              <span class="badge badge-former">${m.statusNote}</span>
+            </a>
+          `).join("")}
+        </div>
       `;
 
       mobileSubmenu.innerHTML = `
-        <a href="#mitglieder" class="mobile-sublink" style="grid-column:1/-1; font-weight:700;" data-mobile-close>Alle Mitglieder (Übersicht)</a>
-        ${MEMBERS.map((m) => `
-          <a href="#mitglied/${m.id}" class="mobile-sublink" data-mobile-close>${m.name}</a>
-        `).join("")}
+        <a href="#mitglieder" class="mobile-sublink" style="font-weight:700;" data-mobile-close>
+          <span>Alle Mitglieder (Übersicht)</span>
+          <span>→</span>
+        </a>
+        <div class="mobile-sub-label">Aktive Mitglieder (${activeMembers.length})</div>
+        <div class="mobile-members-grid">
+          ${activeMembers.map((m) => `
+            <a href="#mitglied/${m.id}" class="mobile-sublink" data-mobile-close>${m.name}</a>
+          `).join("")}
+        </div>
+        <div class="mobile-sub-label">Ehemalige (${formerMembers.length})</div>
+        <div>
+          ${formerMembers.map((m) => `
+            <a href="#mitglied/${m.id}" class="mobile-sublink" data-mobile-close>
+              <span>${m.name}</span>
+              <span class="badge badge-former">${m.statusNote}</span>
+            </a>
+          `).join("")}
+        </div>
       `;
     }
 
@@ -1129,37 +1375,57 @@
             <h1>Die 10 Gebote</h1>
             <p class="lead">
               Willkommen auf der offiziellen Clubseite von <strong>Die 10 Gebote</strong>.
-              Hier findest du alle Ergebnisse unserer Kegelabende, die persönlichen Profile unserer 10 Mitglieder sowie unsere Vereinssatzung.
+              Hier findest du alle Ergebnisse unserer Kegelabende, die Profile unserer aktiven und ehemaligen Mitglieder sowie unsere 10 Club-Gebote.
             </p>
+
+            <div class="hero-stats">
+              <span class="hero-stat-pill"><strong>${activeMembers.length}</strong> aktive Kegler</span>
+              <span class="hero-stat-pill"><strong>${formerMembers.length}</strong> ehemaliger</span>
+              <span class="hero-stat-pill">Letzter Kegelabend: <strong>${EVENING_2026_12_12.dateLabel}</strong></span>
+            </div>
+
             <div class="hero-actions">
-              <a href="#kegelabend/2026-12-12" class="btn btn-primary">Letzter Kegelabend (12.12.2026) →</a>
-              <a href="#mitglieder" class="btn btn-secondary">Alle 10 Mitglieder</a>
+              <a href="#kegelabend/2026-12-12" class="btn btn-primary">Kegelabend 12.12.2026 →</a>
+              <a href="#mitglieder" class="btn btn-secondary">Mitgliederliste</a>
+              <a href="#satzung" class="btn btn-secondary">Satzung</a>
             </div>
           </div>
 
-          <div class="stats-grid">
-            <a href="#kegelabend/2026-12-12" class="stat-card clickable">
-              <span class="stat-label">Letzter Kegelabend</span>
-              <span class="stat-value">12.12.2026</span>
-              <span class="stat-meta">2 Wertungsspiele eingetragen</span>
+          <div class="quick-grid">
+            <a href="#kegelabend/2026-12-12" class="quick-card">
+              <span class="quick-label">Letzter Kegelabend</span>
+              <span class="quick-value">12.12.2026</span>
+              <span class="quick-meta">10 anwesend · 5 nicht anwesend · 3 Spiele</span>
             </a>
 
-            <a href="#mitglied/stefan" class="stat-card clickable">
-              <span class="stat-label">Sieger „10 in die Vollen“</span>
-              <span class="stat-value">🥇 Stefan</span>
-              <span class="stat-meta">64 Holz (31 + 33)</span>
+            <a href="#mitglied/stefan" class="quick-card">
+              <span class="quick-label">Sieger „10 in die Vollen“</span>
+              <span class="quick-value">🥇 Stefan</span>
+              <span class="quick-meta">64 Holz (Durchgang 1: 31 · DG 2: 33)</span>
             </a>
 
-            <a href="#mitglied/klusen" class="stat-card clickable">
-              <span class="stat-label">Sieger „Hohe Hausnummer“</span>
-              <span class="stat-value">🥇 Klusen</span>
-              <span class="stat-meta">898 Punkte</span>
+            <a href="#mitglied/rene" class="quick-card">
+              <span class="quick-label">Sieger „Hohe Hausnummer“</span>
+              <span class="quick-value">🥇 Rene</span>
+              <span class="quick-meta">973 Punkte · Platz 1</span>
             </a>
 
-            <a href="#mitglieder" class="stat-card clickable">
-              <span class="stat-label">Aktive Mitglieder</span>
-              <span class="stat-value">10</span>
-              <span class="stat-meta">Vollzählig am 12.12.2026</span>
+            <a href="#mitglied/reulo" class="quick-card">
+              <span class="quick-label">Sieger „Niedrige Hausnummer“</span>
+              <span class="quick-value">🥇 Reulo</span>
+              <span class="quick-meta">045 Punkte · Platz 1</span>
+            </a>
+
+            <a href="#mitglieder" class="quick-card">
+              <span class="quick-label">Mitglieder</span>
+              <span class="quick-value">15 Aktiv · 1 Ehemalig</span>
+              <span class="quick-meta">Alle Profile & Einzelergebnisse ansehen →</span>
+            </a>
+
+            <a href="#satzung" class="quick-card">
+              <span class="quick-label">Regelwerk</span>
+              <span class="quick-value">Die 10 Gebote</span>
+              <span class="quick-meta">Satzung, Pudel-Kasse & Getränkeordnung →</span>
             </a>
           </div>
         </section>
@@ -1173,7 +1439,7 @@
           <div class="table-card-header">
             <div>
               <h2>${title}</h2>
-              <p class="stat-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Klick auf einen Namen öffnet das Profil</p>
+              <p class="quick-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Klick auf einen Namen öffnet das Profil</p>
             </div>
             <span class="badge">2 Durchgänge</span>
           </div>
@@ -1192,7 +1458,7 @@
                 ${results.map((r) => {
                   const member = getMemberById(r.memberId);
                   return `
-                    <tr>
+                    <tr class="${r.rank <= 3 ? "podium-row" : ""}">
                       <td class="rank-cell">${formatRank(r.rank)}</td>
                       <td>
                         <a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a>
@@ -1218,7 +1484,7 @@
           <div class="table-card-header">
             <div>
               <h2>${title}</h2>
-              <p class="stat-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Klick auf einen Namen öffnet das Profil</p>
+              <p class="quick-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Klick auf einen Namen öffnet das Profil</p>
             </div>
             <span class="badge">Endstand</span>
           </div>
@@ -1235,7 +1501,47 @@
                 ${results.map((r) => {
                   const member = getMemberById(r.memberId);
                   return `
-                    <tr>
+                    <tr class="${r.rank <= 3 ? "podium-row" : ""}">
+                      <td class="rank-cell">${formatRank(r.rank)}</td>
+                      <td>
+                        <a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a>
+                      </td>
+                      <td class="num score-highlight">${r.score}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderNiedrigeHausnummerTable() {
+      const { title, results } = EVENING_2026_12_12.games.niedrigeHausnummer;
+      return `
+        <article class="card">
+          <div class="table-card-header">
+            <div>
+              <h2>${title}</h2>
+              <p class="quick-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Klick auf einen Namen öffnet das Profil</p>
+            </div>
+            <span class="badge">Niedrigste gewinnt</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platz</th>
+                  <th>Name</th>
+                  <th class="num">Ergebnis</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${results.map((r) => {
+                  const member = getMemberById(r.memberId);
+                  return `
+                    <tr class="${r.rank <= 3 ? "podium-row" : ""}">
                       <td class="rank-cell">${formatRank(r.rank)}</td>
                       <td>
                         <a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a>
@@ -1252,25 +1558,43 @@
     }
 
     function renderKegelabend() {
+      const absentMembers = EVENING_2026_12_12.absentIds.map(getMemberById);
       return `
         <section class="view-section">
           <div class="section-header">
             <span class="eyebrow">📅 Kegelabend · ${EVENING_2026_12_12.dateLabel}</span>
             <h1>Ergebnisse vom ${EVENING_2026_12_12.dateLabel}</h1>
             <p class="lead">
-              Alle Wertungen unseres Kegelabends in der Übersicht. Wähle oben ein Spiel oder sieh dir beide Tabellen direkt untereinander an.
+              Alle Wertungen und die Anwesenheitsübersicht unseres Kegelabends.
             </p>
           </div>
 
+          <div class="attendance-banner">
+            <div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+                <span class="badge badge-active">10 anwesend</span>
+                <span class="badge badge-absent">Nicht anwesend (5)</span>
+              </div>
+              <div class="absent-list">
+                <span style="font-size:0.88rem; color:var(--text-secondary); margin-right:0.2rem;">Nicht anwesend (5):</span>
+                ${absentMembers.map((m) => `
+                  <a href="#mitglied/${m.id}" class="absent-chip">${m.name}</a>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
           <div class="tabs" role="tablist" aria-label="Spiele filtern">
-            <button type="button" class="tab-btn ${activeGameTab === "alle" ? "active" : ""}" data-tab="alle">Beide Spiele</button>
+            <button type="button" class="tab-btn ${activeGameTab === "alle" ? "active" : ""}" data-tab="alle">Alle Spiele</button>
             <button type="button" class="tab-btn ${activeGameTab === "vollen" ? "active" : ""}" data-tab="vollen">10 in die Vollen</button>
             <button type="button" class="tab-btn ${activeGameTab === "hausnummer" ? "active" : ""}" data-tab="hausnummer">Hohe Hausnummer</button>
+            <button type="button" class="tab-btn ${activeGameTab === "niedrigeHausnummer" ? "active" : ""}" data-tab="niedrigeHausnummer">Niedrige Hausnummer</button>
           </div>
 
           <div class="results-stack">
             ${activeGameTab === "alle" || activeGameTab === "vollen" ? renderVollenTable() : ""}
             ${activeGameTab === "alle" || activeGameTab === "hausnummer" ? renderHausnummerTable() : ""}
+            ${activeGameTab === "alle" || activeGameTab === "niedrigeHausnummer" ? renderNiedrigeHausnummerTable() : ""}
           </div>
         </section>
       `;
@@ -1281,38 +1605,82 @@
         <section class="view-section">
           <div class="section-header">
             <span class="eyebrow">👥 Mannschaft</span>
-            <h1>Unsere 10 Mitglieder</h1>
+            <h1>Mitglieder</h1>
             <p class="lead">
-              Wähle ein Mitglied aus, um das persönliche Profil sowie die Einzelergebnisse vom 12.12.2026 anzusehen.
+              Übersicht aller aktiven und ehemaligen Mitglieder von <strong>Die 10 Gebote</strong>. Klicke auf eine Karte für das vollständige Profil.
             </p>
           </div>
 
+          <div class="group-heading">
+            <h2>Aktive Mitglieder (${activeMembers.length})</h2>
+            <span class="badge badge-active">Aktiv</span>
+          </div>
+
           <div class="members-cards-grid">
-            ${MEMBERS.map((m) => {
+            ${activeMembers.map((m) => {
               const v = EVENING_2026_12_12.games.vollen.results.find((r) => r.memberId === m.id);
               const h = EVENING_2026_12_12.games.hausnummer.results.find((r) => r.memberId === m.id);
+              const n = EVENING_2026_12_12.games.niedrigeHausnummer.results.find((r) => r.memberId === m.id);
               return `
                 <a href="#mitglied/${m.id}" class="member-card">
                   <div class="member-card-top">
                     <div class="avatar">${getInitials(m.name)}</div>
                     <div>
                       <h3>${m.name}</h3>
-                      <span class="stat-meta">Profil ansehen →</span>
+                      <span class="badge badge-active" style="margin-top:0.2rem;">Aktiv</span>
                     </div>
                   </div>
-                  <div class="mini-stats">
-                    <div>
-                      <span class="mini-stat-label">10 in die Vollen</span>
-                      <span class="mini-stat-val">${v.total} Holz (${v.rank}.)</span>
+                  ${m.present20261212 ? `
+                    <div class="mini-stats">
+                      <div>
+                        <span class="mini-stat-label">Vollen</span>
+                        <span class="mini-stat-val">${v.total} (${v.rank}.)</span>
+                      </div>
+                      <div>
+                        <span class="mini-stat-label">Hohe HN</span>
+                        <span class="mini-stat-val">${h.score} (${h.rank}.)</span>
+                      </div>
+                      <div>
+                        <span class="mini-stat-label">Niedr. HN</span>
+                        <span class="mini-stat-val">${n.score} (${n.rank}.)</span>
+                      </div>
                     </div>
-                    <div>
-                      <span class="mini-stat-label">Hohe Hausnummer</span>
-                      <span class="mini-stat-val">${h.score} (${h.rank}.)</span>
+                  ` : `
+                    <div class="mini-stats" style="grid-template-columns:1fr;">
+                      <div>
+                        <span class="mini-stat-label">Kegelabend 12.12.2026</span>
+                        <span class="mini-stat-val" style="color:var(--text-secondary);">Nicht anwesend</span>
+                      </div>
                     </div>
-                  </div>
+                  `}
                 </a>
               `;
             }).join("")}
+          </div>
+
+          <div class="group-heading">
+            <h2>Ehemalige Mitglieder (${formerMembers.length})</h2>
+            <span class="badge badge-former">Ehemalig</span>
+          </div>
+
+          <div class="members-cards-grid">
+            ${formerMembers.map((m) => `
+              <a href="#mitglied/${m.id}" class="member-card former-card">
+                <div class="member-card-top">
+                  <div class="avatar former-avatar">${getInitials(m.name)}</div>
+                  <div>
+                    <h3>${m.name}</h3>
+                    <span class="badge badge-former" style="margin-top:0.2rem;">Ehemalig – Rausgeschmissen</span>
+                  </div>
+                </div>
+                <div class="mini-stats" style="grid-template-columns:1fr;">
+                  <div>
+                    <span class="mini-stat-label">Vermerk</span>
+                    <span class="mini-stat-val" style="color:var(--status-former-text);">${m.formerReason}</span>
+                  </div>
+                </div>
+              </a>
+            `).join("")}
           </div>
         </section>
       `;
@@ -1324,94 +1692,129 @@
         return renderMembersOverview();
       }
 
+      const isFormer = member.status === "former";
       const v = EVENING_2026_12_12.games.vollen.results.find((r) => r.memberId === member.id);
       const h = EVENING_2026_12_12.games.hausnummer.results.find((r) => r.memberId === member.id);
+      const n = EVENING_2026_12_12.games.niedrigeHausnummer.results.find((r) => r.memberId === member.id);
 
       return `
         <section class="view-section">
           <div class="profile-toolbar">
             <a href="#mitglieder" class="btn btn-secondary">← Alle Mitglieder</a>
-            <div class="member-pills" aria-label="Schnellauswahl Mitglieder">
-              ${MEMBERS.map((m) => `
-                <a href="#mitglied/${m.id}" class="pill ${m.id === member.id ? "active" : ""}">${m.name}</a>
-              `).join("")}
-            </div>
+            <a href="#kegelabend/2026-12-12" class="btn btn-secondary">Kegelabend 12.12.2026 →</a>
           </div>
 
           <div class="profile-grid">
-            <!-- Steckbrief (Platzhalter einfach im MEMBERS-Array im HTML anpassbar) -->
+            <!-- Steckbrief -->
             <div class="card">
               <div class="member-card-top">
-                <div class="avatar avatar-lg">${getInitials(member.name)}</div>
+                <div class="avatar avatar-lg ${isFormer ? "former-avatar" : ""}">${getInitials(member.name)}</div>
                 <div>
-                  <span class="eyebrow" style="margin-bottom:0.35rem;">Mitglied</span>
+                  <span class="badge ${isFormer ? "badge-former" : "badge-active"}" style="margin-bottom:0.45rem;">
+                    ${isFormer ? "Ehemalig – Rausgeschmissen" : "Aktiv"}
+                  </span>
                   <h1>${member.name}</h1>
                 </div>
               </div>
 
               <div class="profile-meta-list">
                 <div class="meta-row">
-                  <span class="meta-key">Spitzname</span>
-                  <span class="meta-val">${member.nickname}</span>
+                  <span class="meta-key">Mitgliedsstatus</span>
+                  <span class="meta-val">${isFormer ? "Ehemaliges Mitglied" : "Aktives Mitglied"}</span>
                 </div>
                 <div class="meta-row">
-                  <span class="meta-key">Kegel-Motto</span>
-                  <span class="meta-val">„${member.motto}“</span>
+                  <span class="meta-key">Kegelclub</span>
+                  <span class="meta-val">Die 10 Gebote</span>
                 </div>
-                <div class="meta-row">
-                  <span class="meta-key">Stärke</span>
-                  <span class="meta-val">${member.strength}</span>
-                </div>
-                <div class="meta-row">
-                  <span class="meta-key">Dabei seit</span>
-                  <span class="meta-val">${member.since}</span>
-                </div>
+                ${!isFormer ? `
+                  <div class="meta-row">
+                    <span class="meta-key">Kegel-Motto</span>
+                    <span class="meta-val">„${member.motto}“</span>
+                  </div>
+                  <div class="meta-row">
+                    <span class="meta-key">Anwesenheit 12.12.2026</span>
+                    <span class="meta-val">${member.present20261212 ? "Anwesend" : "Nicht anwesend"}</span>
+                  </div>
+                ` : `
+                  <div class="meta-row">
+                    <span class="meta-key">Grund</span>
+                    <span class="meta-val" style="color:var(--status-former-text);">Rausgeschmissen</span>
+                  </div>
+                `}
               </div>
             </div>
 
-            <!-- Persönliche Ergebnisse vom 12.12.2026 -->
+            <!-- Ergebnisse / Status -->
             <div class="card">
               <div class="table-card-header" style="margin-bottom:0.25rem;">
-                <h2>Ergebnisse am 12.12.2026</h2>
-                <a href="#kegelabend/2026-12-12" class="badge">Zur Gesamttabelle →</a>
+                <h2>${isFormer ? "Club-Historie" : "Ergebnisse am 12.12.2026"}</h2>
+                ${!isFormer ? `<a href="#kegelabend/2026-12-12" class="badge">Zur Gesamttabelle →</a>` : ""}
               </div>
 
-              <div class="result-box">
-                <h3>10 in die Vollen</h3>
-                <div class="result-box-grid">
-                  <div class="result-metric">
-                    <span>Platzierung</span>
-                    <strong class="accent">${formatRank(v.rank)}</strong>
-                  </div>
-                  <div class="result-metric">
-                    <span>Durchgang 1</span>
-                    <strong>${v.d1}</strong>
-                  </div>
-                  <div class="result-metric">
-                    <span>Durchgang 2</span>
-                    <strong>${v.d2}</strong>
-                  </div>
-                  <div class="result-metric">
-                    <span>Gesamt</span>
-                    <strong class="accent">${v.total}</strong>
-                  </div>
+              ${isFormer ? `
+                <div class="alert-box danger">
+                  <strong>Ehemaliges Mitglied:</strong><br />
+                  ${member.formerReason} Es liegen keine aktiven Ergebnisse vor.
                 </div>
-                ${member.id === "reulo" ? `<p class="footnote">${EVENING_2026_12_12.games.vollen.footnote}</p>` : ""}
-              </div>
+              ` : member.present20261212 ? `
+                <div class="result-box">
+                  <h3>10 in die Vollen</h3>
+                  <div class="result-box-grid">
+                    <div class="result-metric">
+                      <span>Platzierung</span>
+                      <strong class="accent">${formatRank(v.rank)}</strong>
+                    </div>
+                    <div class="result-metric">
+                      <span>Durchgang 1</span>
+                      <strong>${v.d1}</strong>
+                    </div>
+                    <div class="result-metric">
+                      <span>Durchgang 2</span>
+                      <strong>${v.d2}</strong>
+                    </div>
+                    <div class="result-metric">
+                      <span>Gesamt</span>
+                      <strong class="accent">${v.total}</strong>
+                    </div>
+                  </div>
+                  ${member.id === "reulo" ? `<p class="footnote">${EVENING_2026_12_12.games.vollen.footnote}</p>` : ""}
+                </div>
 
-              <div class="result-box">
-                <h3>Hohe Hausnummer</h3>
-                <div class="result-box-grid">
-                  <div class="result-metric">
-                    <span>Platzierung</span>
-                    <strong class="accent">${formatRank(h.rank)}</strong>
-                  </div>
-                  <div class="result-metric">
-                    <span>Ergebnis</span>
-                    <strong class="accent">${h.score}</strong>
+                <div class="result-box">
+                  <h3>Hohe Hausnummer</h3>
+                  <div class="result-box-grid">
+                    <div class="result-metric">
+                      <span>Platzierung</span>
+                      <strong class="accent">${formatRank(h.rank)}</strong>
+                    </div>
+                    <div class="result-metric">
+                      <span>Ergebnis</span>
+                      <strong class="accent">${h.score}</strong>
+                    </div>
                   </div>
                 </div>
-              </div>
+
+                <div class="result-box">
+                  <h3>Niedrige Hausnummer</h3>
+                  <div class="result-box-grid">
+                    <div class="result-metric">
+                      <span>Platzierung</span>
+                      <strong class="accent">${formatRank(n.rank)}</strong>
+                    </div>
+                    <div class="result-metric">
+                      <span>Ergebnis</span>
+                      <strong class="accent">${n.score}</strong>
+                    </div>
+                  </div>
+                </div>
+              ` : `
+                <div class="alert-box">
+                  <span class="badge badge-absent" style="margin-bottom:0.6rem;">Nicht anwesend</span>
+                  <p style="color:var(--text-secondary);">
+                    <strong>${member.name}</strong> war am Kegelabend vom <strong>12.12.2026</strong> nicht anwesend. Daher sind für diesen Termin keine Spielergebnisse eingetragen.
+                  </p>
+                </div>
+              `}
             </div>
           </div>
         </section>
@@ -1425,56 +1828,29 @@
             <span class="eyebrow">📜 Regelwerk</span>
             <h1>Satzung · Die 10 Gebote</h1>
             <p class="lead">
-              Grundlagen für ein faires Spiel, gute Stimmung auf der Bahn und eine volle Clubkasse.
+              Unsere 10 verbindlichen Gebote für faires Kegeln, gute Stimmung auf der Bahn und eine gesunde Clubkasse.
             </p>
           </div>
 
           <div class="notice-box">
-            <strong>Hinweis:</strong> Die folgenden Paragraphen dienen als Vorlage und können jederzeit direkt im HTML-Code nach den Wünschen von <em>Die 10 Gebote</em> angepasst oder erweitert werden.
+            <strong>Hinweis:</strong> Diese Satzungsvorlage kann jederzeit direkt im Array <code>TEN_COMMANDMENTS</code> in der <code>index.html</code> angepasst werden.
           </div>
 
-          <div class="satzung-list">
-            <article class="card satzung-item">
-              <h3>§ 1 Name und Zweck</h3>
-              <p>
-                Der Kegelclub trägt den Namen „Die 10 Gebote“. Zweck des Clubs ist die Pflege des Kegelsports, der regelmäßige sportliche Wettkampf sowie die Förderung der Kameradschaft und Geselligkeit.
-              </p>
-            </article>
-
-            <article class="card satzung-item">
-              <h3>§ 2 Mitgliedschaft</h3>
-              <p>
-                Der Club besteht aus seinen aktiven Mitgliedern (aktuell 10 Personen). Über die Aufnahme neuer Mitglieder entscheidet die Gemeinschaft in offener Abstimmung. Jedes Mitglied verpflichtet sich zu fairem Verhalten und pünktlichem Erscheinen.
-              </p>
-            </article>
-
-            <article class="card satzung-item">
-              <h3>§ 3 Kegelabende</h3>
-              <p>
-                Die Kegelabende finden in regelmäßigen Abständen nach gemeinsamer Terminabsprache statt. Gespielt werden die vereinbarten Wertungsspiele (z. B. „10 in die Vollen“ und „Hohe Hausnummer“). Alle Ergebnisse werden festgehalten und auf der Clubseite dokumentiert.
-              </p>
-            </article>
-
-            <article class="card satzung-item">
-              <h3>§ 4 Kasse und Strafen</h3>
-              <p>
-                Zur Finanzierung gemeinsamer Aktivitäten (z. B. Kegeltour oder Jahresabschluss) wird eine Clubkasse geführt. Beiträge sowie eventuelle Strafgelder (z. B. für Pudel, unentschuldigtes Fehlen oder zu spätes Erscheinen) werden vom Kassenwart verwaltet.
-              </p>
-            </article>
-
-            <article class="card satzung-item">
-              <h3>§ 5 Schlussbestimmungen</h3>
-              <p>
-                Änderungen dieser Satzung bedürfen der einfachen Mehrheit der anwesenden Mitglieder an einem regulären Kegelabend. Im Zweifel gilt stets das oberste Gebot: Gut Holz und ein kühles Getränk!
-              </p>
-            </article>
+          <div class="satzung-grid">
+            ${TEN_COMMANDMENTS.map((item) => `
+              <article class="card satzung-item">
+                <span class="satzung-num">${item.nr}</span>
+                <h3>${item.title}</h3>
+                <p>${item.text}</p>
+              </article>
+            `).join("")}
           </div>
         </section>
       `;
     }
 
     /* ==========================================================================
-       5. Routing (Single-Page Navigation mit URL-Hash)
+       5. Routing (Hash-basiertes Single-Page-Routing)
        ========================================================================== */
     function updateActiveNav(route) {
       document.querySelectorAll("[data-nav]").forEach((el) => el.classList.remove("active"));
@@ -1486,7 +1862,9 @@
         document.querySelector('[data-nav="kegelabend-2026-12-12"]')?.classList.add("active");
       } else if (route === "mitglieder" || route.startsWith("mitglied/")) {
         document.querySelector('[data-nav="mitglieder"]')?.classList.add("active");
-        if (route.startsWith("mitglied/")) {
+        if (route === "mitglieder") {
+          document.querySelector('[data-nav="mitglieder-overview"]')?.classList.add("active");
+        } else {
           const id = route.split("/")[1];
           document.querySelector(`[data-nav="mitglied-${id}"]`)?.classList.add("active");
         }
@@ -1519,7 +1897,7 @@
     }
 
     /* ==========================================================================
-       6. Interaktionen (Tabs, Theme-Toggle, Mobile-Menü)
+       6. Theme-Toggle, Mobile-Menü & Tab-Filter
        ========================================================================== */
     function initTheme() {
       const html = document.documentElement;
@@ -1574,7 +1952,6 @@
       });
     }
 
-    // Event-Delegation für Spiel-Tabs auf der Kegelabend-Seite
     document.getElementById("app-root").addEventListener("click", (e) => {
       const tabBtn = e.target.closest("[data-tab]");
       if (tabBtn) {
@@ -1583,7 +1960,6 @@
       }
     });
 
-    // Initialisierung
     window.addEventListener("hashchange", renderRoute);
     window.addEventListener("DOMContentLoaded", () => {
       populateMemberMenus();
