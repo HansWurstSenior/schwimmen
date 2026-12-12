@@ -34,6 +34,10 @@
       --status-former-text: #f87171;
       --status-former-border: rgba(239, 68, 68, 0.38);
 
+      --status-voluntary-bg: rgba(148, 163, 184, 0.16);
+      --status-voluntary-text: #cbd5e1;
+      --status-voluntary-border: rgba(148, 163, 184, 0.35);
+
       --status-absent-bg: rgba(156, 163, 175, 0.14);
       --status-absent-text: #d1d5db;
 
@@ -71,6 +75,10 @@
       --status-former-bg: rgba(220, 38, 38, 0.1);
       --status-former-text: #b91c1c;
       --status-former-border: rgba(220, 38, 38, 0.3);
+
+      --status-voluntary-bg: rgba(100, 116, 139, 0.12);
+      --status-voluntary-text: #475569;
+      --status-voluntary-border: rgba(100, 116, 139, 0.3);
 
       --status-absent-bg: rgba(113, 113, 122, 0.12);
       --status-absent-text: #52525b;
@@ -304,6 +312,12 @@
     .dropdown-link.former-link.active {
       background: var(--status-former-bg);
       color: var(--status-former-text);
+    }
+
+    .dropdown-link.voluntary-link:hover,
+    .dropdown-link.voluntary-link.active {
+      background: var(--status-voluntary-bg);
+      color: var(--status-voluntary-text);
     }
 
     /* Header Actions */
@@ -544,6 +558,12 @@
       background: var(--status-former-bg);
       color: var(--status-former-text);
       border-color: var(--status-former-border);
+    }
+
+    .badge-voluntary {
+      background: var(--status-voluntary-bg);
+      color: var(--status-voluntary-text);
+      border-color: var(--status-voluntary-border);
     }
 
     .badge-absent {
@@ -817,7 +837,7 @@
 
     .members-cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
       gap: 1.05rem;
     }
 
@@ -839,6 +859,10 @@
 
     .member-card.former-card {
       border-color: var(--status-former-border);
+    }
+
+    .member-card.voluntary-card {
+      border-color: var(--status-voluntary-border);
     }
 
     .member-card-top {
@@ -867,6 +891,12 @@
       color: var(--status-former-text);
     }
 
+    .avatar.voluntary-avatar {
+      background: var(--status-voluntary-bg);
+      border-color: var(--status-voluntary-border);
+      color: var(--status-voluntary-text);
+    }
+
     .avatar-lg {
       width: 72px;
       height: 72px;
@@ -875,16 +905,16 @@
 
     .mini-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.45rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
       padding-top: 0.75rem;
       border-top: 1px solid var(--border-color);
-      font-size: 0.8rem;
+      font-size: 0.85rem;
     }
 
     .mini-stat-label {
       color: var(--text-muted);
-      font-size: 0.7rem;
+      font-size: 0.74rem;
       display: block;
     }
 
@@ -987,6 +1017,12 @@
       background: var(--status-former-bg);
       border-color: var(--status-former-border);
       color: var(--status-former-text);
+    }
+
+    .alert-box.voluntary {
+      background: var(--status-voluntary-bg);
+      border-color: var(--status-voluntary-border);
+      color: var(--status-voluntary-text);
     }
 
     /* ==========================================================================
@@ -1164,7 +1200,7 @@
 
         <div>
           <button type="button" class="mobile-accordion-btn" data-accordion="mob-mitglieder">
-            <span>Mitglieder (15 Aktiv · 1 Ehemalig)</span>
+            <span id="mobile-members-label">Mitglieder (15 Aktiv · 3 Ehemalige)</span>
             <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <div class="mobile-submenu" id="mob-mitglieder">
@@ -1209,13 +1245,32 @@
       { id: "thomas",       name: "Thomas",       status: "active", motto: "Gut Holz!", present20261212: true },
       { id: "tobby",        name: "Tobby",        status: "active", motto: "Gut Holz!", present20261212: true },
 
-      // Ehemalige Mitglieder (1 Person)
+      // Ehemalige Mitglieder (alphabetisch sortiert, 3 Personen)
       {
         id: "eddy",
         name: "Eddy",
         status: "former",
+        formerType: "expelled",
         statusNote: "Rausgeschmissen",
         formerReason: "Aus dem Kegelclub rausgeschmissen worden.",
+        present20261212: false
+      },
+      {
+        id: "fango",
+        name: "Fango",
+        status: "former",
+        formerType: "voluntary",
+        statusNote: "Freiwillig verlassen",
+        formerReason: "Hat den Kegelclub freiwillig verlassen.",
+        present20261212: false
+      },
+      {
+        id: "krause",
+        name: "Krause",
+        status: "former",
+        formerType: "voluntary",
+        statusNote: "Freiwillig verlassen",
+        formerReason: "Hat den Kegelclub freiwillig verlassen.",
         present20261212: false
       }
     ];
@@ -1270,6 +1325,21 @@
             { rank: 9,  memberId: "stephan", score: "672" },
             { rank: 10, memberId: "klusen",  score: "929" }
           ]
+        },
+        totenkisteHoch: {
+          title: "Totenkiste (hoch)",
+          results: [
+            { rank: 1,  memberId: "thomas",  survived: true,  statusLabel: "Überlebt (Sieger)" },
+            { rank: 2,  memberId: "stefan",  survived: false, statusLabel: "Ausgeschieden" },
+            { rank: 3,  memberId: "stephan", survived: false, statusLabel: "Ausgeschieden" },
+            { rank: 4,  memberId: "dirk",    survived: false, statusLabel: "Ausgeschieden" },
+            { rank: 5,  memberId: "kuenna",  survived: false, statusLabel: "Ausgeschieden" },
+            { rank: 6,  memberId: "rene",    survived: false, statusLabel: "Ausgeschieden" },
+            { rank: 7,  memberId: "kiki",    survived: false, statusLabel: "Ausgeschieden" },
+            { rank: 8,  memberId: "klusen",  survived: false, statusLabel: "Ausgeschieden" },
+            { rank: 9,  memberId: "tobby",   survived: false, statusLabel: "Ausgeschieden" },
+            { rank: 10, memberId: "reulo",   survived: false, statusLabel: "Ausgeschieden" }
+          ]
         }
       }
     };
@@ -1281,7 +1351,7 @@
       { nr: "§ 4 · 4. Gebot", title: "Du sollst das Glas nicht verdursten lassen", text: "Auf der Bahn herrscht eine klare Getränkeordnung. Wer die Runde vergisst, übernimmt automatisch die nächste." },
       { nr: "§ 5 · 5. Gebot", title: "Du sollst die Ergebnisse ehrlich anschreiben", text: "Was auf der Tafel steht, zählt. Bei verdeckten Zahlen (z. B. durch das Bier-Logo) entscheidet die Mathematik." },
       { nr: "§ 6 · 6. Gebot", title: "Du sollst die Clubkasse ehren", text: "Beiträge und Strafgelder werden gewissenhaft vom Kassenwart verwaltet und dienen gemeinsamen Kegeltouren oder Feiern." },
-      { nr: "§ 7 · 7. Gebot", title: "Du sollst den Tagessieger anerkennen", text: "Ob „10 in die Vollen“ oder „Hohe Hausnummer“: Dem Sieger gebührt Respekt – bis zum nächsten Kegelabend." },
+      { nr: "§ 7 · 7. Gebot", title: "Du sollst den Tagessieger anerkennen", text: "Ob „10 in die Vollen“, „Hausnummer“ oder „Totenkiste“: Dem Sieger gebührt Respekt – bis zum nächsten Kegelabend." },
       { nr: "§ 8 · 8. Gebot", title: "Du sollst Kameradschaft pflegen", text: "Sticheleien gehören zum Kegeln wie das Holz zur Bahn, aber am Ende des Abends stoßen alle gemeinsam an." },
       { nr: "§ 9 · 9. Gebot", title: "Du sollst dich nicht rauswerfen lassen", text: "Wer dauerhaft gegen den Geist der 10 Gebote verstößt, kann per Mehrheitsbeschluss aus dem Club ausgeschlossen werden." },
       { nr: "§ 10 · 10. Gebot", title: "Gut Holz über alles", text: "Im Zweifel gilt immer das oberste Prinzip: Spaß am Spiel, faire Würfe und ein gelungener Abend unter Freunden." }
@@ -1294,6 +1364,15 @@
     const formerMembers = MEMBERS.filter((m) => m.status === "former");
 
     const getMemberById = (id) => MEMBERS.find((m) => m.id === id);
+
+    const isVoluntaryFormer = (member) => member.status === "former" && member.formerType === "voluntary";
+
+    const getFormerBadgeClass = (member) => isVoluntaryFormer(member) ? "badge-voluntary" : "badge-former";
+    const getFormerCardClass = (member) => isVoluntaryFormer(member) ? "voluntary-card" : "former-card";
+    const getFormerAvatarClass = (member) => isVoluntaryFormer(member) ? "voluntary-avatar" : "former-avatar";
+    const getFormerLinkClass = (member) => isVoluntaryFormer(member) ? "voluntary-link" : "former-link";
+    const getFormerTextColor = (member) => isVoluntaryFormer(member) ? "var(--status-voluntary-text)" : "var(--status-former-text)";
+    const getFormerAlertClass = (member) => isVoluntaryFormer(member) ? "voluntary" : "danger";
 
     const getInitials = (name) => {
       const parts = name.trim().split(/\s+/);
@@ -1318,6 +1397,11 @@
     function populateMemberMenus() {
       const desktopDropdown = document.getElementById("desktop-members-dropdown");
       const mobileSubmenu = document.getElementById("mob-mitglieder");
+      const mobileLabel = document.getElementById("mobile-members-label");
+
+      if (mobileLabel) {
+        mobileLabel.textContent = `Mitglieder (${activeMembers.length} Aktiv · ${formerMembers.length} Ehemalige)`;
+      }
 
       desktopDropdown.innerHTML = `
         <a href="#mitglieder" class="dropdown-link overview-link" data-nav="mitglieder-overview">
@@ -1333,9 +1417,9 @@
         <div class="dropdown-section-title">Ehemalige (${formerMembers.length})</div>
         <div>
           ${formerMembers.map((m) => `
-            <a href="#mitglied/${m.id}" class="dropdown-link former-link" data-nav="mitglied-${m.id}">
+            <a href="#mitglied/${m.id}" class="dropdown-link ${getFormerLinkClass(m)}" data-nav="mitglied-${m.id}">
               <span>${m.name}</span>
-              <span class="badge badge-former">${m.statusNote}</span>
+              <span class="badge ${getFormerBadgeClass(m)}">${m.statusNote}</span>
             </a>
           `).join("")}
         </div>
@@ -1357,7 +1441,7 @@
           ${formerMembers.map((m) => `
             <a href="#mitglied/${m.id}" class="mobile-sublink" data-mobile-close>
               <span>${m.name}</span>
-              <span class="badge badge-former">${m.statusNote}</span>
+              <span class="badge ${getFormerBadgeClass(m)}">${m.statusNote}</span>
             </a>
           `).join("")}
         </div>
@@ -1380,7 +1464,7 @@
 
             <div class="hero-stats">
               <span class="hero-stat-pill"><strong>${activeMembers.length}</strong> aktive Kegler</span>
-              <span class="hero-stat-pill"><strong>${formerMembers.length}</strong> ehemaliger</span>
+              <span class="hero-stat-pill"><strong>${formerMembers.length}</strong> Ehemalige</span>
               <span class="hero-stat-pill">Letzter Kegelabend: <strong>${EVENING_2026_12_12.dateLabel}</strong></span>
             </div>
 
@@ -1395,7 +1479,7 @@
             <a href="#kegelabend/2026-12-12" class="quick-card">
               <span class="quick-label">Letzter Kegelabend</span>
               <span class="quick-value">12.12.2026</span>
-              <span class="quick-meta">10 anwesend · 5 nicht anwesend · 3 Spiele</span>
+              <span class="quick-meta">10 anwesend · 5 nicht anwesend · 4 Spiele</span>
             </a>
 
             <a href="#mitglied/stefan" class="quick-card">
@@ -1416,9 +1500,15 @@
               <span class="quick-meta">045 Punkte · Platz 1</span>
             </a>
 
+            <a href="#mitglied/thomas" class="quick-card">
+              <span class="quick-label">Sieger „Totenkiste (hoch)“</span>
+              <span class="quick-value">🥇 Thomas</span>
+              <span class="quick-meta">Überlebt · Platz 1</span>
+            </a>
+
             <a href="#mitglieder" class="quick-card">
               <span class="quick-label">Mitglieder</span>
-              <span class="quick-value">15 Aktiv · 1 Ehemalig</span>
+              <span class="quick-value">${activeMembers.length} Aktiv · ${formerMembers.length} Ehemalige</span>
               <span class="quick-meta">Alle Profile & Einzelergebnisse ansehen →</span>
             </a>
 
@@ -1484,7 +1574,7 @@
           <div class="table-card-header">
             <div>
               <h2>${title}</h2>
-              <p class="quick-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Klick auf einen Namen öffnet das Profil</p>
+              <p class="quick-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Größte Zahl gewinnt</p>
             </div>
             <span class="badge">Endstand</span>
           </div>
@@ -1524,9 +1614,9 @@
           <div class="table-card-header">
             <div>
               <h2>${title}</h2>
-              <p class="quick-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Klick auf einen Namen öffnet das Profil</p>
+              <p class="quick-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Kleinste Zahl gewinnt (sortiert von klein nach groß)</p>
             </div>
-            <span class="badge">Niedrigste gewinnt</span>
+            <span class="badge">Endstand</span>
           </div>
           <div class="table-wrap">
             <table>
@@ -1547,6 +1637,50 @@
                         <a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a>
                       </td>
                       <td class="num score-highlight">${r.score}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderTotenkisteHochTable() {
+      const { title, results } = EVENING_2026_12_12.games.totenkisteHoch;
+      return `
+        <article class="card">
+          <div class="table-card-header">
+            <div>
+              <h2>${title}</h2>
+              <p class="quick-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Platzierung nach Ausscheiden (Sargkegeln)</p>
+            </div>
+            <span class="badge">Endstand</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platz</th>
+                  <th>Name</th>
+                  <th class="num">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${results.map((r) => {
+                  const member = getMemberById(r.memberId);
+                  return `
+                    <tr class="${r.rank <= 3 ? "podium-row" : ""}">
+                      <td class="rank-cell">${formatRank(r.rank)}</td>
+                      <td>
+                        <a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a>
+                      </td>
+                      <td class="num">
+                        <span class="badge ${r.survived ? "badge-active" : "badge-absent"}">
+                          ${r.survived ? "🏆 " + r.statusLabel : "⚰️ " + r.statusLabel}
+                        </span>
+                      </td>
                     </tr>
                   `;
                 }).join("")}
@@ -1585,16 +1719,18 @@
           </div>
 
           <div class="tabs" role="tablist" aria-label="Spiele filtern">
-            <button type="button" class="tab-btn ${activeGameTab === "alle" ? "active" : ""}" data-tab="alle">Alle Spiele</button>
+            <button type="button" class="tab-btn ${activeGameTab === "alle" ? "active" : ""}" data-tab="alle">Alle Spiele (4)</button>
             <button type="button" class="tab-btn ${activeGameTab === "vollen" ? "active" : ""}" data-tab="vollen">10 in die Vollen</button>
             <button type="button" class="tab-btn ${activeGameTab === "hausnummer" ? "active" : ""}" data-tab="hausnummer">Hohe Hausnummer</button>
             <button type="button" class="tab-btn ${activeGameTab === "niedrigeHausnummer" ? "active" : ""}" data-tab="niedrigeHausnummer">Niedrige Hausnummer</button>
+            <button type="button" class="tab-btn ${activeGameTab === "totenkisteHoch" ? "active" : ""}" data-tab="totenkisteHoch">Totenkiste (hoch)</button>
           </div>
 
           <div class="results-stack">
             ${activeGameTab === "alle" || activeGameTab === "vollen" ? renderVollenTable() : ""}
             ${activeGameTab === "alle" || activeGameTab === "hausnummer" ? renderHausnummerTable() : ""}
             ${activeGameTab === "alle" || activeGameTab === "niedrigeHausnummer" ? renderNiedrigeHausnummerTable() : ""}
+            ${activeGameTab === "alle" || activeGameTab === "totenkisteHoch" ? renderTotenkisteHochTable() : ""}
           </div>
         </section>
       `;
@@ -1620,7 +1756,8 @@
             ${activeMembers.map((m) => {
               const v = EVENING_2026_12_12.games.vollen.results.find((r) => r.memberId === m.id);
               const h = EVENING_2026_12_12.games.hausnummer.results.find((r) => r.memberId === m.id);
-              const n = EVENING_2026_12_12.games.niedrigeHausnummer.results.find((r) => r.memberId === m.id);
+              const nh = EVENING_2026_12_12.games.niedrigeHausnummer.results.find((r) => r.memberId === m.id);
+              const tk = EVENING_2026_12_12.games.totenkisteHoch.results.find((r) => r.memberId === m.id);
               return `
                 <a href="#mitglied/${m.id}" class="member-card">
                   <div class="member-card-top">
@@ -1633,16 +1770,20 @@
                   ${m.present20261212 ? `
                     <div class="mini-stats">
                       <div>
-                        <span class="mini-stat-label">Vollen</span>
-                        <span class="mini-stat-val">${v.total} (${v.rank}.)</span>
+                        <span class="mini-stat-label">10 in die Vollen</span>
+                        <span class="mini-stat-val">${v.total} Holz (${v.rank}.)</span>
                       </div>
                       <div>
-                        <span class="mini-stat-label">Hohe HN</span>
+                        <span class="mini-stat-label">Hohe Hausnummer</span>
                         <span class="mini-stat-val">${h.score} (${h.rank}.)</span>
                       </div>
                       <div>
-                        <span class="mini-stat-label">Niedr. HN</span>
-                        <span class="mini-stat-val">${n.score} (${n.rank}.)</span>
+                        <span class="mini-stat-label">Niedr. Hausnummer</span>
+                        <span class="mini-stat-val">${nh.score} (${nh.rank}.)</span>
+                      </div>
+                      <div>
+                        <span class="mini-stat-label">Totenkiste (hoch)</span>
+                        <span class="mini-stat-val">Platz ${tk.rank}${tk.survived ? " 🏆" : ""}</span>
                       </div>
                     </div>
                   ` : `
@@ -1660,23 +1801,23 @@
 
           <div class="group-heading">
             <h2>Ehemalige Mitglieder (${formerMembers.length})</h2>
-            <span class="badge badge-former">Ehemalig</span>
+            <span class="badge badge-voluntary">Ehemalig</span>
           </div>
 
           <div class="members-cards-grid">
             ${formerMembers.map((m) => `
-              <a href="#mitglied/${m.id}" class="member-card former-card">
+              <a href="#mitglied/${m.id}" class="member-card ${getFormerCardClass(m)}">
                 <div class="member-card-top">
-                  <div class="avatar former-avatar">${getInitials(m.name)}</div>
+                  <div class="avatar ${getFormerAvatarClass(m)}">${getInitials(m.name)}</div>
                   <div>
                     <h3>${m.name}</h3>
-                    <span class="badge badge-former" style="margin-top:0.2rem;">Ehemalig – Rausgeschmissen</span>
+                    <span class="badge ${getFormerBadgeClass(m)}" style="margin-top:0.2rem;">Ehemalig – ${m.statusNote}</span>
                   </div>
                 </div>
                 <div class="mini-stats" style="grid-template-columns:1fr;">
                   <div>
                     <span class="mini-stat-label">Vermerk</span>
-                    <span class="mini-stat-val" style="color:var(--status-former-text);">${m.formerReason}</span>
+                    <span class="mini-stat-val" style="color:${getFormerTextColor(m)};">${m.formerReason}</span>
                   </div>
                 </div>
               </a>
@@ -1695,7 +1836,8 @@
       const isFormer = member.status === "former";
       const v = EVENING_2026_12_12.games.vollen.results.find((r) => r.memberId === member.id);
       const h = EVENING_2026_12_12.games.hausnummer.results.find((r) => r.memberId === member.id);
-      const n = EVENING_2026_12_12.games.niedrigeHausnummer.results.find((r) => r.memberId === member.id);
+      const nh = EVENING_2026_12_12.games.niedrigeHausnummer.results.find((r) => r.memberId === member.id);
+      const tk = EVENING_2026_12_12.games.totenkisteHoch.results.find((r) => r.memberId === member.id);
 
       return `
         <section class="view-section">
@@ -1708,10 +1850,10 @@
             <!-- Steckbrief -->
             <div class="card">
               <div class="member-card-top">
-                <div class="avatar avatar-lg ${isFormer ? "former-avatar" : ""}">${getInitials(member.name)}</div>
+                <div class="avatar avatar-lg ${isFormer ? getFormerAvatarClass(member) : ""}">${getInitials(member.name)}</div>
                 <div>
-                  <span class="badge ${isFormer ? "badge-former" : "badge-active"}" style="margin-bottom:0.45rem;">
-                    ${isFormer ? "Ehemalig – Rausgeschmissen" : "Aktiv"}
+                  <span class="badge ${isFormer ? getFormerBadgeClass(member) : "badge-active"}" style="margin-bottom:0.45rem;">
+                    ${isFormer ? `Ehemalig – ${member.statusNote}` : "Aktiv"}
                   </span>
                   <h1>${member.name}</h1>
                 </div>
@@ -1738,7 +1880,7 @@
                 ` : `
                   <div class="meta-row">
                     <span class="meta-key">Grund</span>
-                    <span class="meta-val" style="color:var(--status-former-text);">Rausgeschmissen</span>
+                    <span class="meta-val" style="color:${getFormerTextColor(member)};">${member.statusNote}</span>
                   </div>
                 `}
               </div>
@@ -1752,7 +1894,7 @@
               </div>
 
               ${isFormer ? `
-                <div class="alert-box danger">
+                <div class="alert-box ${getFormerAlertClass(member)}">
                   <strong>Ehemaliges Mitglied:</strong><br />
                   ${member.formerReason} Es liegen keine aktiven Ergebnisse vor.
                 </div>
@@ -1799,11 +1941,25 @@
                   <div class="result-box-grid">
                     <div class="result-metric">
                       <span>Platzierung</span>
-                      <strong class="accent">${formatRank(n.rank)}</strong>
+                      <strong class="accent">${formatRank(nh.rank)}</strong>
                     </div>
                     <div class="result-metric">
                       <span>Ergebnis</span>
-                      <strong class="accent">${n.score}</strong>
+                      <strong class="accent">${nh.score}</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="result-box">
+                  <h3>Totenkiste (hoch)</h3>
+                  <div class="result-box-grid">
+                    <div class="result-metric">
+                      <span>Platzierung</span>
+                      <strong class="accent">${formatRank(tk.rank)}</strong>
+                    </div>
+                    <div class="result-metric">
+                      <span>Status</span>
+                      <strong>${tk.survived ? "🏆 Überlebt" : "⚰️ Ausgeschieden"}</strong>
                     </div>
                   </div>
                 </div>
