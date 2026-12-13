@@ -1,0 +1,116 @@
+[
+  {
+    "id": "daniel",
+    "name": "Daniel",
+    "status": "active",
+    "motto": "Gut Holz!"
+  },
+  {
+    "id": "dirk",
+    "name": "Dirk",
+    "status": "active",
+    "motto": "Gut Holz!"
+  },
+  {
+    "id": "florian",
+    "name": "Florian",
+    "status": "active",
+    "motto": "Gut Holz!"
+  },
+  {
+    "id": "kiki",
+    "name": "Kiki",
+    "status": "active",
+    "motto": "Gut Holz!"
+  },
+  {
+    "id": "klusen",
+    "name": "Klusen",
+    "status": "active",
+    "motto": "Gut Holz!"
+  },
+  {
+    "id": "kuenna",
+    "name": "Künna",
+    "status": "active",
+    "motto": "Gut Holz!"
+  },
+  {
+    "id": "peter-punker",
+    "name": "Peter Punker",
+    "status": "active",
+    "motto": "Gut Holz!"
+  },
+  {
+    "id": "rainer",
+    "name": "Rainer",
+    "status": "active",
+    "motto": "Gut Holz!"
+  },
+  {
+    "id": "rene",
+    "name": "Rene",
+    "status": "active",
+    "motto": "Gut Holz!"
+  },
+  {
+    "id": "reulo",
+    "name": "Reulo",
+    "status": "active",
+    "motto": "Gut Holz!"
+  },
+  {
+    "id": "stefan",
+    "name": "Stefan",
+    "status": "active",
+    "motto": "Gut Holz!"
+  },
+  {
+    "id": "stephan",
+    "name": "Stephan",
+    "status": "active",
+    "motto": "Gut Holz!"
+  },
+  {
+    "id": "telki",
+    "name": "Telki",
+    "status": "active",
+    "motto": "Gut Holz!"
+  },
+  {
+    "id": "thomas",
+    "name": "Thomas",
+    "status": "active",
+    "motto": "Gut Holz!"
+  },
+  {
+    "id": "tobby",
+    "name": "Tobby",
+    "status": "active",
+    "motto": "Gut Holz!"
+  },
+  {
+    "id": "eddy",
+    "name": "Eddy",
+    "status": "former",
+    "formerType": "expelled",
+    "statusNote": "Rausgeschmissen",
+    "formerReason": "Aus dem Kegelclub rausgeschmissen worden."
+  },
+  {
+    "id": "fango",
+    "name": "Fango",
+    "status": "former",
+    "formerType": "voluntary",
+    "statusNote": "Freiwillig verlassen",
+    "formerReason": "Hat den Kegelclub freiwillig verlassen."
+  },
+  {
+    "id": "krause",
+    "name": "Krause",
+    "status": "former",
+    "formerType": "voluntary",
+    "statusNote": "Freiwillig verlassen",
+    "formerReason": "Hat den Kegelclub freiwillig verlassen."
+  }
+]
