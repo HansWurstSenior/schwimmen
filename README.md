@@ -11,6 +11,7 @@ Statische Homepage für GitHub Pages mit getrennter Datenstruktur (`data/`).
 └── data/
     ├── index.json                  # Liste aller Kegelabende + Standard-Punkteschlüssel
     ├── members.json                # Aktive & ehemalige Mitglieder
+    ├── sprichwoerter.json          # Verdrehte Sprichwörter (Menü: Sonstiges)
     └── 20261212/
         ├── abend.json              # Datum, Abwesende & Reihenfolge der Spieldateien
         ├── 01_10-in-die-vollen.json

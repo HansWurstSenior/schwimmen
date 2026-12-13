@@ -1287,6 +1287,102 @@
       font-size: 0.94rem;
     }
 
+
+    /* ==========================================================================
+       Sonstiges: Verdrehte Sprichwörter
+       ========================================================================== */
+    .proverbs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .search-input-wrap {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.72rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 0.95rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .random-proverb-box {
+      background: radial-gradient(circle at top right, var(--accent-soft), transparent 65%), var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .random-proverb-text {
+      font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 0.45rem;
+      line-height: 1.4;
+    }
+
+    .proverbs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .proverb-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .proverb-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .proverb-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      min-width: 34px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proverb-text {
+      font-size: 0.97rem;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
     /* ==========================================================================
        Footer
        ========================================================================== */
@@ -1367,6 +1463,20 @@
         </div>
 
         <div class="nav-item">
+          <a href="#sonstiges/sprichwoerter" class="nav-link" data-nav="sonstiges">
+            Sonstiges
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown-menu">
+            <div class="dropdown-section-title">Sonstiges</div>
+            <a href="#sonstiges/sprichwoerter" class="dropdown-link" data-nav="sonstiges-sprichwoerter">
+              <span>💬 Verdrehte Sprichwörter</span>
+              <span class="badge" id="desktop-proverbs-count">–</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-item">
           <a href="#satzung" class="nav-link" data-nav="satzung">Satzung</a>
         </div>
       </nav>
@@ -1425,6 +1535,19 @@
           </div>
         </div>
 
+        <div>
+          <button type="button" class="mobile-accordion-btn" data-accordion="mob-sonstiges">
+            <span>Sonstiges</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="mobile-submenu" id="mob-sonstiges">
+            <a href="#sonstiges/sprichwoerter" class="mobile-sublink" data-mobile-close>
+              <span>💬 Verdrehte Sprichwörter</span>
+              <span class="badge" id="mobile-proverbs-count">–</span>
+            </a>
+          </div>
+        </div>
+
         <a href="#satzung" class="mobile-link" data-mobile-close>Satzung</a>
         <a href="impressum.html" class="mobile-link" data-mobile-close>Impressum</a>
       </div>
@@ -1474,7 +1597,12 @@
       eveningsById: {},
       activeEveningId: null,
       activeCategoryTab: "alle",     // "alle" | "gesamt" | "einzelspiele" | "mannschaftsspiele"
-      activeSingleGameFilter: "alle" // "alle" | <game.id>
+      activeSingleGameFilter: "alle", // "alle" | <game.id>
+      sprichwoerterTitle: "Verdrehte Sprichwörter",
+      sprichwoerterDescription: "Gesammelte Stilblüten und verdrehte Weisheiten für den Kegelclub.",
+      sprichwoerter: [],
+      sprichwortQuery: "",
+      randomSprichwortIndex: null
     };
 
     /* ==========================================================================
@@ -1489,10 +1617,22 @@
     }
 
     async function loadAllData() {
-      const [indexData, membersData] = await Promise.all([
+      const [indexData, membersData, proverbsData] = await Promise.all([
         fetchJson("data/index.json"),
-        fetchJson("data/members.json")
+        fetchJson("data/members.json"),
+        fetchJson("data/sprichwoerter.json").catch(() => ({ items: [] }))
       ]);
+
+      if (Array.isArray(proverbsData)) {
+        STATE.sprichwoerter = proverbsData;
+      } else if (proverbsData && Array.isArray(proverbsData.items)) {
+        STATE.sprichwoerter = proverbsData.items;
+        if (proverbsData.title) STATE.sprichwoerterTitle = proverbsData.title;
+        if (proverbsData.description) STATE.sprichwoerterDescription = proverbsData.description;
+      }
+      if (STATE.sprichwoerter.length > 0 && STATE.randomSprichwortIndex === null) {
+        STATE.randomSprichwortIndex = Math.floor(Math.random() * STATE.sprichwoerter.length);
+      }
 
       if (indexData.defaultPointsTable) {
         STATE.defaultPointsTable = indexData.defaultPointsTable;
@@ -1782,6 +1922,11 @@
       if (mobileLabel) {
         mobileLabel.textContent = `Mitglieder (${STATE.activeMembers.length} Aktiv · ${STATE.formerMembers.length} Ehemalige)`;
       }
+
+      const desktopProverbsCount = document.getElementById("desktop-proverbs-count");
+      const mobileProverbsCount = document.getElementById("mobile-proverbs-count");
+      if (desktopProverbsCount) desktopProverbsCount.textContent = String(STATE.sprichwoerter.length);
+      if (mobileProverbsCount) mobileProverbsCount.textContent = String(STATE.sprichwoerter.length);
 
       desktopMembers.innerHTML = `
         <a href="#mitglieder" class="dropdown-link overview-link" data-nav="mitglieder-overview">
@@ -2579,6 +2724,91 @@
       `;
     }
 
+
+    const escapeHtml = (str) =>
+      String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    function renderSprichwoerterListHtml() {
+      const q = STATE.sprichwortQuery.trim().toLowerCase();
+      const entries = STATE.sprichwoerter
+        .map((text, idx) => ({ num: idx + 1, text }))
+        .filter((item) => !q || item.text.toLowerCase().includes(q));
+
+      if (entries.length === 0) {
+        return `
+          <div class="alert-box" style="margin-top:0;">
+            <strong>Keine Treffer</strong><br />
+            <span style="color:var(--text-secondary);">Für „${escapeHtml(STATE.sprichwortQuery)}“ wurde kein Sprichwort gefunden.</span>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="proverbs-grid">
+          ${entries.map((item) => `
+            <article class="proverb-card">
+              <span class="proverb-num">${item.num}</span>
+              <p class="proverb-text">${escapeHtml(item.text)}</p>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderSprichwoerter() {
+      const total = STATE.sprichwoerter.length;
+      const randomIdx = STATE.randomSprichwortIndex ?? 0;
+      const randomQuote = total > 0 ? STATE.sprichwoerter[randomIdx % total] : "";
+      const q = STATE.sprichwortQuery.trim().toLowerCase();
+      const filteredCount = q
+        ? STATE.sprichwoerter.filter((t) => t.toLowerCase().includes(q)).length
+        : total;
+
+      return `
+        <section class="view-section">
+          <div class="section-header">
+            <span class="eyebrow">💬 Sonstiges</span>
+            <h1>${escapeHtml(STATE.sprichwoerterTitle)}</h1>
+            <p class="lead">${escapeHtml(STATE.sprichwoerterDescription)}</p>
+          </div>
+
+          ${total > 0 ? `
+            <div class="random-proverb-box" id="random-proverb-box">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+                <span class="badge badge-accent">🎲 Spruch des Moments (#${(randomIdx % total) + 1})</span>
+                <button type="button" class="btn btn-secondary" id="random-proverb-btn" style="padding:0.45rem 0.9rem; font-size:0.86rem;">
+                  🎲 Nächster Zufallsspruch
+                </button>
+              </div>
+              <p class="random-proverb-text" id="random-proverb-text">„${escapeHtml(randomQuote)}“</p>
+            </div>
+          ` : ""}
+
+          <div class="proverbs-toolbar">
+            <div class="search-input-wrap">
+              <input
+                type="search"
+                id="proverb-search-input"
+                class="search-input"
+                placeholder="Sprichwörter durchsuchen …"
+                value="${escapeHtml(STATE.sprichwortQuery)}"
+                aria-label="Verdrehte Sprichwörter durchsuchen"
+              />
+            </div>
+            <span class="badge" id="proverb-count-badge">${filteredCount} von ${total} Einträgen</span>
+          </div>
+
+          <div id="proverbs-list-container">
+            ${renderSprichwoerterListHtml()}
+          </div>
+        </section>
+      `;
+    }
+
     function renderSatzung() {
       return `
         <section class="view-section">
@@ -2653,6 +2883,9 @@
           const id = route.split("/")[1];
           document.querySelector(`[data-nav="mitglied-${id}"]`)?.classList.add("active");
         }
+      } else if (route === "sonstiges" || route.startsWith("sonstiges/")) {
+        document.querySelector('[data-nav="sonstiges"]')?.classList.add("active");
+        document.querySelector('[data-nav="sonstiges-sprichwoerter"]')?.classList.add("active");
       } else if (route === "satzung") {
         document.querySelector('[data-nav="satzung"]')?.classList.add("active");
       }
@@ -2682,6 +2915,8 @@
       } else if (rawHash.startsWith("mitglied/")) {
         const memberId = rawHash.split("/")[1];
         root.innerHTML = renderMemberProfile(memberId);
+      } else if (rawHash === "sonstiges" || rawHash === "sonstiges/sprichwoerter") {
+        root.innerHTML = renderSprichwoerter();
       } else if (rawHash === "satzung") {
         root.innerHTML = renderSatzung();
       } else {
@@ -2770,6 +3005,44 @@
       if (singleBtn) {
         STATE.activeSingleGameFilter = singleBtn.getAttribute("data-single");
         document.getElementById("app-root").innerHTML = renderKegelabend(STATE.activeEveningId);
+        return;
+      }
+
+      if (e.target.closest("#random-proverb-btn") && STATE.sprichwoerter.length > 0) {
+        const total = STATE.sprichwoerter.length;
+        let next = Math.floor(Math.random() * total);
+        if (total > 1 && next === STATE.randomSprichwortIndex) {
+          next = (next + 1) % total;
+        }
+        STATE.randomSprichwortIndex = next;
+        const box = document.getElementById("random-proverb-box");
+        if (box) {
+          const badge = box.querySelector(".badge");
+          const textEl = document.getElementById("random-proverb-text");
+          if (badge) badge.textContent = `🎲 Spruch des Moments (#${next + 1})`;
+          if (textEl) textEl.textContent = `„${STATE.sprichwoerter[next]}“`;
+        }
+        return;
+      }
+
+      if (e.target.id === "proverb-search-input") {
+        e.target.select();
+      }
+    });
+
+    document.getElementById("app-root").addEventListener("input", (e) => {
+      if (e.target.id === "proverb-search-input") {
+        STATE.sprichwortQuery = e.target.value;
+        const container = document.getElementById("proverbs-list-container");
+        const countBadge = document.getElementById("proverb-count-badge");
+        if (container) container.innerHTML = renderSprichwoerterListHtml();
+        if (countBadge) {
+          const q = STATE.sprichwortQuery.trim().toLowerCase();
+          const filteredCount = q
+            ? STATE.sprichwoerter.filter((t) => t.toLowerCase().includes(q)).length
+            : STATE.sprichwoerter.length;
+          countBadge.textContent = `${filteredCount} von ${STATE.sprichwoerter.length} Einträgen`;
+        }
       }
     });
 
