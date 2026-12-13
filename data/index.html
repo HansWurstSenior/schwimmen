@@ -1,0 +1,3064 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Die 10 Gebote · Kegelclub</title>
+  <style>
+    /* ==========================================================================
+       Design Tokens & Themes (Standard: Dunkles Anthrazit mit warmem Gold)
+       ========================================================================== */
+    :root {
+      --bg-body: #0e1116;
+      --bg-surface: #161b22;
+      --bg-surface-elevated: #1e2530;
+      --bg-surface-hover: #252e3c;
+      --bg-header: rgba(14, 17, 22, 0.9);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(245, 158, 11, 0.38);
+
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-text: #111827;
+
+      --status-active-bg: rgba(16, 185, 129, 0.15);
+      --status-active-text: #34d399;
+      --status-active-border: rgba(16, 185, 129, 0.35);
+
+      --status-former-bg: rgba(239, 68, 68, 0.15);
+      --status-former-text: #f87171;
+      --status-former-border: rgba(239, 68, 68, 0.38);
+
+      --status-voluntary-bg: rgba(148, 163, 184, 0.16);
+      --status-voluntary-text: #cbd5e1;
+      --status-voluntary-border: rgba(148, 163, 184, 0.35);
+
+      --status-team-bg: rgba(59, 130, 246, 0.14);
+      --status-team-text: #60a5fa;
+      --status-team-border: rgba(59, 130, 246, 0.35);
+
+      --status-absent-bg: rgba(156, 163, 175, 0.14);
+      --status-absent-text: #d1d5db;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.4);
+      --radius-sm: 0.5rem;
+      --radius-md: 0.875rem;
+      --radius-lg: 1.25rem;
+      --max-width: 1140px;
+      --transition: 0.2s ease;
+    }
+
+    [data-theme="light"] {
+      --bg-body: #f5f3ef;
+      --bg-surface: #ffffff;
+      --bg-surface-elevated: #faf8f5;
+      --bg-surface-hover: #f1ede5;
+      --bg-header: rgba(255, 255, 255, 0.92);
+      --border-color: rgba(17, 24, 39, 0.1);
+      --border-strong: rgba(180, 83, 9, 0.35);
+
+      --text-primary: #18181b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+
+      --accent: #b45309;
+      --accent-hover: #92400e;
+      --accent-soft: rgba(180, 83, 9, 0.1);
+      --accent-text: #ffffff;
+
+      --status-active-bg: rgba(5, 150, 105, 0.12);
+      --status-active-text: #047857;
+      --status-active-border: rgba(5, 150, 105, 0.3);
+
+      --status-former-bg: rgba(220, 38, 38, 0.1);
+      --status-former-text: #b91c1c;
+      --status-former-border: rgba(220, 38, 38, 0.3);
+
+      --status-voluntary-bg: rgba(100, 116, 139, 0.12);
+      --status-voluntary-text: #475569;
+      --status-voluntary-border: rgba(100, 116, 139, 0.3);
+
+      --status-team-bg: rgba(37, 99, 235, 0.1);
+      --status-team-text: #1d4ed8;
+      --status-team-border: rgba(37, 99, 235, 0.3);
+
+      --status-absent-bg: rgba(113, 113, 122, 0.12);
+      --status-absent-text: #52525b;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ==========================================================================
+       Reset & Base
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--bg-surface-elevated);
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    /* ==========================================================================
+       Header & Navigation
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: -2px;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+      background: var(--bg-surface-elevated);
+    }
+
+    .nav-link.active {
+      color: var(--accent);
+    }
+
+    .chevron {
+      width: 14px;
+      height: 14px;
+      transition: transform var(--transition);
+    }
+
+    .nav-item:hover .chevron,
+    .nav-item:focus-within .chevron {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 0.45rem);
+      left: 0;
+      min-width: 250px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 0.55rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+      z-index: 120;
+    }
+
+    .dropdown-menu.members-dropdown {
+      left: auto;
+      right: 0;
+      min-width: 390px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .nav-item:hover .dropdown-menu,
+    .nav-item:focus-within .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-section-title {
+      padding: 0.45rem 0.65rem 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      margin-top: 0.4rem;
+    }
+
+    .dropdown-section-title:first-child {
+      border-top: none;
+      margin-top: 0;
+    }
+
+    .dropdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.2rem;
+    }
+
+    .dropdown-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.48rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .dropdown-link:hover,
+    .dropdown-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .dropdown-link.overview-link {
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--bg-surface-elevated);
+      margin-bottom: 0.3rem;
+    }
+
+    .dropdown-link.overview-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .dropdown-link.former-link:hover,
+    .dropdown-link.former-link.active {
+      background: var(--status-former-bg);
+      color: var(--status-former-text);
+    }
+
+    .dropdown-link.voluntary-link:hover,
+    .dropdown-link.voluntary-link.active {
+      background: var(--status-voluntary-bg);
+      color: var(--status-voluntary-text);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      display: grid;
+      place-items: center;
+      color: var(--text-primary);
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+      background: var(--bg-surface-elevated);
+    }
+
+    .mobile-toggle {
+      display: none;
+    }
+
+    .mobile-nav {
+      display: none;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 1.25rem 1.5rem;
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .mobile-link,
+    .mobile-accordion-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-primary);
+      background: var(--bg-surface-elevated);
+    }
+
+    .mobile-submenu {
+      display: none;
+      padding: 0.45rem 0 0.45rem 0.5rem;
+      gap: 0.35rem;
+      flex-direction: column;
+    }
+
+    .mobile-submenu.open {
+      display: flex;
+    }
+
+    .mobile-members-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.35rem;
+    }
+
+    .mobile-sublink {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      background: var(--bg-body);
+    }
+
+    .mobile-sublink:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .mobile-sub-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 0.35rem 0.25rem 0.1rem;
+    }
+
+    /* ==========================================================================
+       Main Layout & Reusable UI
+       ========================================================================== */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    .view-section {
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    h2 {
+      font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .lead {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      margin-top: 0.5rem;
+      max-width: 68ch;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.3rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card.highlight-card {
+      border-color: var(--border-strong);
+      background: radial-gradient(circle at top right, var(--accent-soft), transparent 60%), var(--bg-surface);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--bg-surface-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .badge-active {
+      background: var(--status-active-bg);
+      color: var(--status-active-text);
+      border-color: var(--status-active-border);
+    }
+
+    .badge-former {
+      background: var(--status-former-bg);
+      color: var(--status-former-text);
+      border-color: var(--status-former-border);
+    }
+
+    .badge-voluntary {
+      background: var(--status-voluntary-bg);
+      color: var(--status-voluntary-text);
+      border-color: var(--status-voluntary-border);
+    }
+
+    .badge-team {
+      background: var(--status-team-bg);
+      color: var(--status-team-text);
+      border-color: var(--status-team-border);
+    }
+
+    .badge-absent {
+      background: var(--status-absent-bg);
+      color: var(--status-absent-text);
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--border-strong);
+    }
+
+    /* ==========================================================================
+       Startseite (Hero & Kategorisierte Quick-Cards)
+       ========================================================================== */
+    .hero {
+      background: radial-gradient(circle at top right, var(--accent-soft), transparent 55%), var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.85rem, 5vw, 3.5rem) clamp(1.4rem, 4vw, 2.75rem);
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .hero-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .hero-stat-pill strong {
+      color: var(--accent);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.6rem;
+    }
+
+    .home-block {
+      margin-top: 1.85rem;
+    }
+
+    .home-block-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .quick-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .quick-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .quick-card.featured {
+      border-color: var(--border-strong);
+      background: radial-gradient(circle at top right, var(--accent-soft), transparent 65%), var(--bg-surface);
+    }
+
+    .quick-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .quick-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.25;
+    }
+
+    .quick-meta {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       Kegelabend, Kategorien & Tabellen
+       ========================================================================== */
+    .attendance-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .absent-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .absent-chip {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .absent-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 0.35rem;
+      border-radius: var(--radius-md);
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tab-btn {
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .tab-btn:not(.active):hover {
+      background: var(--bg-surface-elevated);
+      color: var(--text-primary);
+    }
+
+    .sub-tab-btn {
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      transition: all var(--transition);
+    }
+
+    .sub-tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    .sub-tab-btn:not(.active):hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .category-divider {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.35rem 0 0.25rem;
+      border-bottom: 1px solid var(--border-color);
+      margin-top: 0.5rem;
+    }
+
+    .category-divider h2 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .results-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .table-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .header-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--bg-surface-elevated);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    tbody tr.podium-row {
+      background: rgba(245, 158, 11, 0.04);
+    }
+
+    .num {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rank-cell {
+      font-weight: 700;
+      width: 90px;
+    }
+
+    .score-highlight {
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .pts-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+    }
+
+    .pts-zero {
+      color: var(--text-muted);
+    }
+
+    .member-table-link {
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: color var(--transition);
+    }
+
+    .member-table-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .footnote {
+      margin-top: 0.9rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    .points-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .team-match-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .team-panel {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .team-panel.team-winner {
+      border-color: var(--status-active-border);
+      background: linear-gradient(180deg, var(--status-active-bg), var(--bg-surface-elevated) 45%);
+    }
+
+    .team-panel.team-loser {
+      opacity: 0.88;
+    }
+
+    .team-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .team-player-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .team-player-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+    }
+
+    /* ==========================================================================
+       Mitglieder Übersicht & Profil
+       ========================================================================== */
+    .group-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 2rem 0 1rem;
+    }
+
+    .group-heading:first-of-type {
+      margin-top: 0;
+    }
+
+    .members-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 1.05rem;
+    }
+
+    .member-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .member-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .member-card.former-card {
+      border-color: var(--status-former-border);
+    }
+
+    .member-card.voluntary-card {
+      border-color: var(--status-voluntary-border);
+    }
+
+    .member-card-top {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .avatar.former-avatar {
+      background: var(--status-former-bg);
+      border-color: var(--status-former-border);
+      color: var(--status-former-text);
+    }
+
+    .avatar.voluntary-avatar {
+      background: var(--status-voluntary-bg);
+      border-color: var(--status-voluntary-border);
+      color: var(--status-voluntary-text);
+    }
+
+    .avatar-lg {
+      width: 72px;
+      height: 72px;
+      font-size: 1.55rem;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.85rem;
+    }
+
+    .mini-stat-full {
+      grid-column: 1 / -1;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .mini-stat-top-highlight {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 0.2rem;
+    }
+
+    .mini-stat-label {
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      display: block;
+    }
+
+    .mini-stat-val {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .profile-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 1.5rem;
+    }
+
+    .profile-meta-list {
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.94rem;
+    }
+
+    .meta-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .meta-key {
+      color: var(--text-secondary);
+    }
+
+    .meta-val {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .profile-category-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 1.35rem;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .result-box {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      margin-top: 0.85rem;
+    }
+
+    .result-box.overall-box {
+      border-color: var(--border-strong);
+      background: radial-gradient(circle at top right, var(--accent-soft), transparent 70%), var(--bg-surface-elevated);
+    }
+
+    .result-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .result-box-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .result-metric {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem;
+      text-align: center;
+    }
+
+    .result-metric span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.2rem;
+    }
+
+    .result-metric strong {
+      font-size: 1.15rem;
+    }
+
+    .result-metric strong.accent {
+      color: var(--accent);
+    }
+
+    .alert-box {
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-top: 1rem;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-elevated);
+    }
+
+    .alert-box.danger {
+      background: var(--status-former-bg);
+      border-color: var(--status-former-border);
+      color: var(--status-former-text);
+    }
+
+    .alert-box.voluntary {
+      background: var(--status-voluntary-bg);
+      border-color: var(--status-voluntary-border);
+      color: var(--status-voluntary-text);
+    }
+
+    /* ==========================================================================
+       Satzung (Die 10 Gebote)
+       ========================================================================== */
+    .notice-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.93rem;
+    }
+
+    .satzung-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .satzung-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .satzung-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .satzung-item p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+
+    /* ==========================================================================
+       Sonstiges: Verdrehte Sprichwörter
+       ========================================================================== */
+    .proverbs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .search-input-wrap {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.72rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 0.95rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .random-proverb-box {
+      background: radial-gradient(circle at top right, var(--accent-soft), transparent 65%), var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .random-proverb-text {
+      font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 0.45rem;
+      line-height: 1.4;
+    }
+
+    .proverbs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .proverb-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .proverb-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .proverb-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      min-width: 34px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proverb-text {
+      font-size: 0.97rem;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    .site-footer small {
+      display: block;
+      margin-top: 0.3rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* ==========================================================================
+       Responsive
+       ========================================================================== */
+    @media (max-width: 860px) {
+      .desktop-nav {
+        display: none;
+      }
+      .mobile-toggle {
+        display: grid;
+      }
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================== HEADER & NAVIGATION ======================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#startseite" class="brand" aria-label="Startseite Die 10 Gebote">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="4.5" r="2.2"></circle>
+            <path d="M10.2 8.2c-.3 1.5-2.2 3.6-2.2 6.8 0 2.5 1.1 5 2 6h4c.9-1 2-3.5 2-6 0-3.2-1.9-5.3-2.2-6.8"></path>
+            <line x1="9.2" y1="11.5" x2="14.8" y2="11.5"></line>
+          </svg>
+        </span>
+        <span>
+          Die 10 Gebote
+          <span class="brand-sub">Kegelclub · Gut Holz!</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Hauptnavigation">
+        <div class="nav-item">
+          <a href="#startseite" class="nav-link" data-nav="startseite">Startseite</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="#kegelabende" class="nav-link" data-nav="kegelabende" id="desktop-evenings-trigger">
+            Kegelabende
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown-menu" id="desktop-evenings-dropdown">
+            <!-- Dynamisch befüllt aus data/index.json -->
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#mitglieder" class="nav-link" data-nav="mitglieder">
+            Mitglieder
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown-menu members-dropdown" id="desktop-members-dropdown">
+            <!-- Dynamisch befüllt aus data/members.json -->
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#sonstiges/sprichwoerter" class="nav-link" data-nav="sonstiges">
+            Sonstiges
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown-menu">
+            <div class="dropdown-section-title">Sonstiges</div>
+            <a href="#sonstiges/sprichwoerter" class="dropdown-link" data-nav="sonstiges-sprichwoerter">
+              <span>💬 Verdrehte Sprichwörter</span>
+              <span class="badge" id="desktop-proverbs-count">–</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#satzung" class="nav-link" data-nav="satzung">Satzung</a>
+        </div>
+      </nav>
+
+      <!-- Theme Switch & Mobile Menu Button -->
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Hell-/Dunkel-Modus umschalten" title="Hell-/Dunkel-Modus umschalten">
+          <svg id="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-toggle" id="mobile-menu-btn" aria-label="Menü öffnen" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav-list">
+        <a href="#startseite" class="mobile-link" data-mobile-close>Startseite</a>
+
+        <div>
+          <button type="button" class="mobile-accordion-btn" data-accordion="mob-kegelabende">
+            <span>Kegelabende</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="mobile-submenu" id="mob-kegelabende">
+            <!-- Dynamisch befüllt -->
+          </div>
+        </div>
+
+        <div>
+          <button type="button" class="mobile-accordion-btn" data-accordion="mob-mitglieder">
+            <span id="mobile-members-label">Mitglieder</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="mobile-submenu" id="mob-mitglieder">
+            <!-- Dynamisch befüllt -->
+          </div>
+        </div>
+
+        <div>
+          <button type="button" class="mobile-accordion-btn" data-accordion="mob-sonstiges">
+            <span>Sonstiges</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="mobile-submenu" id="mob-sonstiges">
+            <a href="#sonstiges/sprichwoerter" class="mobile-sublink" data-mobile-close>
+              <span>💬 Verdrehte Sprichwörter</span>
+              <span class="badge" id="mobile-proverbs-count">–</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="#satzung" class="mobile-link" data-mobile-close>Satzung</a>
+        <a href="impressum.html" class="mobile-link" data-mobile-close>Impressum</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ======================== HAUPTINHALT ======================== -->
+  <main id="app-root" aria-live="polite">
+    <div class="card" style="text-align:center; padding:2.5rem;">
+      <p style="color:var(--text-secondary);">🎳 Lade Kegelergebnisse aus <code>data/</code> …</p>
+    </div>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="site-footer">
+    <strong>Kegelclub Die 10 Gebote</strong> · Gut Holz! · <a href="impressum.html" style="color:var(--accent); text-decoration:underline;">Impressum</a>
+    <small>Datengetrieben: Mitglieder und Kegelabende werden automatisch aus den JSON-Dateien im Ordner <code>data/</code> geladen.</small>
+  </footer>
+
+  <!-- ======================== LOGIK & DATENLADER ======================== -->
+  <script>
+    /* ==========================================================================
+       1. Statische Club-Angaben (Satzung)
+       ========================================================================== */
+    const TEN_COMMANDMENTS = [
+      { nr: "§ 1 · 1. Gebot", title: "Du sollst regelmäßig kegeln", text: "Die Kegelabende sind heilig. Wer verhindert ist, meldet sich rechtzeitig ab – sonst freut sich die Clubkasse." },
+      { nr: "§ 2 · 2. Gebot", title: "Du sollst pünktlich auf der Bahn erscheinen", text: "Akademisches Viertel gilt nicht auf der Kegelbahn. Zuspätkommer zahlen eine kleine Spende in die Kasse." },
+      { nr: "§ 3 · 3. Gebot", title: "Du sollst keinen Pudel ohne Strafe werfen", text: "Jede Kugel, die die Rinne küsst, stärkt die Gemeinschaftskasse. Wer einen Kranz oder Alle Neune wirft, darf sich feiern lassen." },
+      { nr: "§ 4 · 4. Gebot", title: "Du sollst das Glas nicht verdursten lassen", text: "Auf der Bahn herrscht eine klare Getränkeordnung. Wer die Runde vergisst, übernimmt automatisch die nächste." },
+      { nr: "§ 5 · 5. Gebot", title: "Du sollst die Ergebnisse ehrlich anschreiben", text: "Was auf der Tafel steht, zählt. Bei verdeckten Zahlen (z. B. durch das Bier-Logo) entscheidet die Mathematik." },
+      { nr: "§ 6 · 6. Gebot", title: "Du sollst die Clubkasse ehren", text: "Beiträge und Strafgelder werden gewissenhaft vom Kassenwart verwaltet und dienen gemeinsamen Kegeltouren oder Feiern." },
+      { nr: "§ 7 · 7. Gebot", title: "Du sollst den Tagessieger anerkennen", text: "In jedem Einzelspiel gibt es Punkte für die Gesamtwertung (10–8–6–4–2, Finale 15–8–6–4–2). Mannschaftsspiele laufen außer Konkurrenz für die Ehre." },
+      { nr: "§ 8 · 8. Gebot", title: "Du sollst Kameradschaft pflegen", text: "Sticheleien gehören zum Kegeln wie das Holz zur Bahn, aber am Ende des Abends stoßen alle gemeinsam an." },
+      { nr: "§ 9 · 9. Gebot", title: "Du sollst dich nicht rauswerfen lassen", text: "Wer dauerhaft gegen den Geist der 10 Gebote verstößt, kann per Mehrheitsbeschluss aus dem Club ausgeschlossen werden." },
+      { nr: "§ 10 · 10. Gebot", title: "Gut Holz über alles", text: "Im Zweifel gilt immer das oberste Prinzip: Spaß am Spiel, faire Würfe und ein gelungener Abend unter Freunden." }
+    ];
+
+    /* ==========================================================================
+       2. Globaler App-State (wird beim Start aus data/*.json befüllt)
+       ========================================================================== */
+    const STATE = {
+      defaultPointsTable: { 1: 10, 2: 8, 3: 6, 4: 4, 5: 2 },
+      members: [],
+      activeMembers: [],
+      formerMembers: [],
+      evenings: [],          // Neuestes Datum zuerst
+      eveningsById: {},
+      activeEveningId: null,
+      activeCategoryTab: "alle",     // "alle" | "gesamt" | "einzelspiele" | "mannschaftsspiele"
+      activeSingleGameFilter: "alle", // "alle" | <game.id>
+      sprichwoerterTitle: "Verdrehte Sprichwörter",
+      sprichwoerterDescription: "Gesammelte Stilblüten und verdrehte Weisheiten für den Kegelclub.",
+      sprichwoerter: [],
+      sprichwortQuery: "",
+      randomSprichwortIndex: null
+    };
+
+    /* ==========================================================================
+       3. JSON-Daten laden & aufbereiten
+       ========================================================================== */
+    async function fetchJson(path) {
+      const response = await fetch(path, { cache: "no-cache" });
+      if (!response.ok) {
+        throw new Error(`Konnte ${path} nicht laden (HTTP ${response.status})`);
+      }
+      return response.json();
+    }
+
+    async function loadAllData() {
+      const [indexData, membersData, proverbsData] = await Promise.all([
+        fetchJson("data/index.json"),
+        fetchJson("data/members.json"),
+        fetchJson("data/sprichwoerter.json").catch(() => ({ items: [] }))
+      ]);
+
+      if (Array.isArray(proverbsData)) {
+        STATE.sprichwoerter = proverbsData;
+      } else if (proverbsData && Array.isArray(proverbsData.items)) {
+        STATE.sprichwoerter = proverbsData.items;
+        if (proverbsData.title) STATE.sprichwoerterTitle = proverbsData.title;
+        if (proverbsData.description) STATE.sprichwoerterDescription = proverbsData.description;
+      }
+      if (STATE.sprichwoerter.length > 0 && STATE.randomSprichwortIndex === null) {
+        STATE.randomSprichwortIndex = Math.floor(Math.random() * STATE.sprichwoerter.length);
+      }
+
+      if (indexData.defaultPointsTable) {
+        STATE.defaultPointsTable = indexData.defaultPointsTable;
+      }
+
+      STATE.members = membersData;
+      STATE.activeMembers = membersData.filter((m) => m.status === "active");
+      STATE.formerMembers = membersData.filter((m) => m.status === "former");
+
+      const eveningIds = [...(indexData.evenings || [])].sort().reverse();
+      const loadedEvenings = await Promise.all(
+        eveningIds.map(async (eveningId) => {
+          const abend = await fetchJson(`data/${eveningId}/abend.json`);
+          const gameFiles = abend.games || [];
+          const games = await Promise.all(
+            gameFiles.map((file) => fetchJson(`data/${eveningId}/${file}`))
+          );
+
+          const singleGames = games.filter((g) => g.category === "einzel");
+          const teamGames = games.filter((g) => g.category === "mannschaft");
+
+          // Anwesende Spieler aus Ergebnissen & Abwesenden ableiten
+          const absentSet = new Set(abend.absentIds || []);
+          const presentSet = new Set();
+          games.forEach((g) => {
+            if (g.results) {
+              g.results.forEach((r) => presentSet.add(r.memberId));
+            }
+            if (g.teams) {
+              Object.values(g.teams).forEach((t) => {
+                (t.memberIds || []).forEach((id) => presentSet.add(id));
+              });
+            }
+          });
+          if (presentSet.size === 0) {
+            STATE.activeMembers.forEach((m) => {
+              if (!absentSet.has(m.id)) presentSet.add(m.id);
+            });
+          }
+
+          const eveningObj = {
+            id: abend.id || eveningId,
+            dateLabel: abend.dateLabel || eveningId,
+            absentIds: abend.absentIds || [],
+            presentIds: Array.from(presentSet),
+            games,
+            singleGames,
+            teamGames
+          };
+
+          eveningObj.standings = computeEveningStandings(eveningObj);
+          return eveningObj;
+        })
+      );
+
+      STATE.evenings = loadedEvenings;
+      STATE.eveningsById = {};
+      loadedEvenings.forEach((ev) => {
+        STATE.eveningsById[ev.id] = ev;
+      });
+      STATE.activeEveningId = loadedEvenings[0]?.id || null;
+    }
+
+    /* ==========================================================================
+       4. Hilfsfunktionen & Gesamtbewertung
+       ========================================================================== */
+    const getMemberById = (id) => STATE.members.find((m) => m.id === id) || { id, name: id, status: "active" };
+    const getLatestEvening = () => STATE.evenings[0] || null;
+    const getEveningById = (id) => STATE.eveningsById[id] || getLatestEvening();
+
+    const getPointsForRank = (rank, game) => {
+      const table = (game && game.pointsTable) || STATE.defaultPointsTable;
+      return table[String(rank)] ?? table[rank] ?? 0;
+    };
+
+    const getPointsLabel = (game) => {
+      if (game && game.pointsLabel) return game.pointsLabel;
+      const t = (game && game.pointsTable) || STATE.defaultPointsTable;
+      return [1, 2, 3, 4, 5].map((r) => t[String(r)] ?? t[r] ?? 0).join("–");
+    };
+
+    const formatPointsBadge = (pts) =>
+      pts > 0
+        ? `<span class="pts-pill">+${pts}</span>`
+        : `<span class="pts-zero">0</span>`;
+
+    function computeEveningStandings(evening) {
+      const rows = evening.presentIds.map((memberId) => {
+        const member = getMemberById(memberId);
+        const breakdown = {};
+        let totalPoints = 0;
+
+        evening.singleGames.forEach((game) => {
+          const entry = (game.results || []).find((r) => r.memberId === memberId);
+          const pts = entry ? getPointsForRank(entry.rank, game) : 0;
+          breakdown[game.id] = pts;
+          totalPoints += pts;
+        });
+
+        return {
+          memberId,
+          name: member.name,
+          breakdown,
+          totalPoints
+        };
+      });
+
+      rows.sort((a, b) => {
+        if (b.totalPoints !== a.totalPoints) return b.totalPoints - a.totalPoints;
+        return a.name.localeCompare(b.name, "de");
+      });
+
+      let currentRank = 1;
+      rows.forEach((row, index) => {
+        if (index > 0 && row.totalPoints < rows[index - 1].totalPoints) {
+          currentRank = index + 1;
+        }
+        row.rank = currentRank;
+      });
+
+      return rows;
+    }
+
+    const getStandingByMemberId = (evening, memberId) =>
+      evening ? evening.standings.find((r) => r.memberId === memberId) : null;
+
+    const getTeamGameInfo = (game, memberId) => {
+      if (!game || !game.teams) return null;
+      const side = Object.keys(game.teams).find((key) =>
+        (game.teams[key].memberIds || []).includes(memberId)
+      );
+      if (!side) return null;
+
+      const team = game.teams[side];
+      if (!game.winnerSide) {
+        return {
+          title: game.title,
+          shortTitle: game.shortTitle || game.title,
+          side,
+          teamLabel: team.label,
+          shortLabel: team.shortLabel,
+          outcome: "pending",
+          outcomeLabel: "⏳ Läuft noch",
+          shortOutcome: "Läuft noch"
+        };
+      }
+      const won = game.winnerSide === side;
+      return {
+        title: game.title,
+        shortTitle: game.shortTitle || game.title,
+        side,
+        teamLabel: team.label,
+        shortLabel: team.shortLabel,
+        outcome: won ? "win" : "loss",
+        outcomeLabel: won ? "🏆 Sieger" : "Verlierer",
+        shortOutcome: won ? "Sieger 🏆" : "Verlierer"
+      };
+    };
+
+    const formatGameResultSummary = (game, entry) => {
+      if (!entry) return "–";
+      if (game.format === "rounds") {
+        const unit = game.unit ? ` ${game.unit}` : "";
+        return `${entry.total}${unit} (${entry.rank}.)`;
+      }
+      if (game.format === "elimination") {
+        return `Platz ${entry.rank}${entry.survived ? " 🏆" : ""}`;
+      }
+      const val = entry.score ?? entry.total ?? "–";
+      const unit = game.unit === "Holz" ? " Holz" : "";
+      return `${val}${unit} (${entry.rank}.)`;
+    };
+
+    const getSingleGameWinnerSummary = (game) => {
+      const winner = (game.results || []).find((r) => r.rank === 1);
+      if (!winner) {
+        return { value: "⏳ Ausstehend", meta: `Punkte: ${getPointsLabel(game)}` };
+      }
+      const member = getMemberById(winner.memberId);
+      const pts = getPointsForRank(1, game);
+      if (game.format === "rounds") {
+        return {
+          value: `🥇 ${member.name}`,
+          meta: `${winner.total} ${game.unit || ""} (DG 1: ${winner.d1} · DG 2: ${winner.d2}) · +${pts} Pkt.`
+        };
+      }
+      if (game.format === "elimination") {
+        return {
+          value: `🥇 ${member.name}`,
+          meta: `Überlebt · +${pts} Pkt.`
+        };
+      }
+      const unit = game.unit ? ` ${game.unit}` : "";
+      return {
+        value: `🥇 ${member.name}`,
+        meta: `${winner.score ?? winner.total}${unit} · +${pts} Pkt.`
+      };
+    };
+
+    const isVoluntaryFormer = (member) => member.status === "former" && member.formerType === "voluntary";
+    const getFormerBadgeClass = (m) => isVoluntaryFormer(m) ? "badge-voluntary" : "badge-former";
+    const getFormerCardClass = (m) => isVoluntaryFormer(m) ? "voluntary-card" : "former-card";
+    const getFormerAvatarClass = (m) => isVoluntaryFormer(m) ? "voluntary-avatar" : "former-avatar";
+    const getFormerLinkClass = (m) => isVoluntaryFormer(m) ? "voluntary-link" : "former-link";
+    const getFormerTextColor = (m) => isVoluntaryFormer(m) ? "var(--status-voluntary-text)" : "var(--status-former-text)";
+    const getFormerAlertClass = (m) => isVoluntaryFormer(m) ? "voluntary" : "danger";
+
+    const getInitials = (name) => {
+      const parts = name.trim().split(/\s+/);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return name.slice(0, 2).toUpperCase();
+    };
+
+    const formatRank = (rank) => {
+      if (rank === 1) return "🥇 1.";
+      if (rank === 2) return "🥈 2.";
+      if (rank === 3) return "🥉 3.";
+      return `${rank}.`;
+    };
+
+    /* ==========================================================================
+       5. Navigation dynamisch befüllen
+       ========================================================================== */
+    function populateMenus() {
+      const latest = getLatestEvening();
+      const desktopEvTrigger = document.getElementById("desktop-evenings-trigger");
+      const desktopEvDropdown = document.getElementById("desktop-evenings-dropdown");
+      const mobEvSubmenu = document.getElementById("mob-kegelabende");
+
+      if (latest && desktopEvTrigger) {
+        desktopEvTrigger.setAttribute("href", `#kegelabend/${latest.id}`);
+      }
+
+      const eveningLinksDesktop = STATE.evenings.map((ev, idx) => `
+        <a href="#kegelabend/${ev.id}" class="dropdown-link" data-nav="kegelabend-${ev.id}">
+          <span>${ev.dateLabel} (Alle)</span>
+          ${idx === 0 ? `<span class="badge badge-accent">Aktuell</span>` : ""}
+        </a>
+      `).join("");
+
+      const latestCategoriesDesktop = latest ? `
+        <div class="dropdown-section-title">Kategorien (${latest.dateLabel})</div>
+        <a href="#kegelabend/${latest.id}/gesamt" class="dropdown-link" data-nav="kegelabend-${latest.id}-gesamt">
+          <span>🏆 Gesamtbewertung</span>
+        </a>
+        <a href="#kegelabend/${latest.id}/einzelspiele" class="dropdown-link" data-nav="kegelabend-${latest.id}-einzelspiele">
+          <span>🎯 Einzelspiele</span>
+          <span class="badge">${latest.singleGames.length}</span>
+        </a>
+        <a href="#kegelabend/${latest.id}/mannschaftsspiele" class="dropdown-link" data-nav="kegelabend-${latest.id}-mannschaftsspiele">
+          <span>🤝 Mannschaftsspiele</span>
+          <span class="badge">${latest.teamGames.length}</span>
+        </a>
+      ` : "";
+
+      desktopEvDropdown.innerHTML = `
+        <div class="dropdown-section-title">Termine (${STATE.evenings.length})</div>
+        ${eveningLinksDesktop}
+        ${latestCategoriesDesktop}
+      `;
+
+      mobEvSubmenu.innerHTML = `
+        ${STATE.evenings.map((ev, idx) => `
+          <a href="#kegelabend/${ev.id}" class="mobile-sublink" data-mobile-close>
+            <span>${ev.dateLabel} (Alle)</span>
+            ${idx === 0 ? `<span class="badge badge-accent">Aktuell</span>` : ""}
+          </a>
+        `).join("")}
+        ${latest ? `
+          <div class="mobile-sub-label">Kategorien (${latest.dateLabel})</div>
+          <a href="#kegelabend/${latest.id}/gesamt" class="mobile-sublink" data-mobile-close>
+            <span>🏆 Gesamtbewertung</span>
+          </a>
+          <a href="#kegelabend/${latest.id}/einzelspiele" class="mobile-sublink" data-mobile-close>
+            <span>🎯 Einzelspiele (${latest.singleGames.length})</span>
+          </a>
+          <a href="#kegelabend/${latest.id}/mannschaftsspiele" class="mobile-sublink" data-mobile-close>
+            <span>🤝 Mannschaftsspiele (${latest.teamGames.length})</span>
+          </a>
+        ` : ""}
+      `;
+
+      const desktopMembers = document.getElementById("desktop-members-dropdown");
+      const mobileMembers = document.getElementById("mob-mitglieder");
+      const mobileLabel = document.getElementById("mobile-members-label");
+
+      if (mobileLabel) {
+        mobileLabel.textContent = `Mitglieder (${STATE.activeMembers.length} Aktiv · ${STATE.formerMembers.length} Ehemalige)`;
+      }
+
+      const desktopProverbsCount = document.getElementById("desktop-proverbs-count");
+      const mobileProverbsCount = document.getElementById("mobile-proverbs-count");
+      if (desktopProverbsCount) desktopProverbsCount.textContent = String(STATE.sprichwoerter.length);
+      if (mobileProverbsCount) mobileProverbsCount.textContent = String(STATE.sprichwoerter.length);
+
+      desktopMembers.innerHTML = `
+        <a href="#mitglieder" class="dropdown-link overview-link" data-nav="mitglieder-overview">
+          <span>Alle Mitglieder (Übersicht)</span>
+          <span>→</span>
+        </a>
+        <div class="dropdown-section-title">Aktive Mitglieder (${STATE.activeMembers.length})</div>
+        <div class="dropdown-grid">
+          ${STATE.activeMembers.map((m) => `
+            <a href="#mitglied/${m.id}" class="dropdown-link" data-nav="mitglied-${m.id}">${m.name}</a>
+          `).join("")}
+        </div>
+        <div class="dropdown-section-title">Ehemalige (${STATE.formerMembers.length})</div>
+        <div>
+          ${STATE.formerMembers.map((m) => `
+            <a href="#mitglied/${m.id}" class="dropdown-link ${getFormerLinkClass(m)}" data-nav="mitglied-${m.id}">
+              <span>${m.name}</span>
+              <span class="badge ${getFormerBadgeClass(m)}">${m.statusNote}</span>
+            </a>
+          `).join("")}
+        </div>
+      `;
+
+      mobileMembers.innerHTML = `
+        <a href="#mitglieder" class="mobile-sublink" style="font-weight:700;" data-mobile-close>
+          <span>Alle Mitglieder (Übersicht)</span>
+          <span>→</span>
+        </a>
+        <div class="mobile-sub-label">Aktive Mitglieder (${STATE.activeMembers.length})</div>
+        <div class="mobile-members-grid">
+          ${STATE.activeMembers.map((m) => `
+            <a href="#mitglied/${m.id}" class="mobile-sublink" data-mobile-close>${m.name}</a>
+          `).join("")}
+        </div>
+        <div class="mobile-sub-label">Ehemalige (${STATE.formerMembers.length})</div>
+        <div>
+          ${STATE.formerMembers.map((m) => `
+            <a href="#mitglied/${m.id}" class="mobile-sublink" data-mobile-close>
+              <span>${m.name}</span>
+              <span class="badge ${getFormerBadgeClass(m)}">${m.statusNote}</span>
+            </a>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       6. Views rendern
+       ========================================================================== */
+    function renderHome() {
+      const latest = getLatestEvening();
+      if (!latest) {
+        return `<div class="card"><h2>Noch keine Kegelabende eingetragen</h2></div>`;
+      }
+
+      const leader = latest.standings[0];
+
+      const singleGameCards = latest.singleGames.map((game) => {
+        const summary = getSingleGameWinnerSummary(game);
+        return `
+          <a href="#kegelabend/${latest.id}/einzelspiele" class="quick-card">
+            <span class="quick-label">${game.title}</span>
+            <span class="quick-value">${summary.value}</span>
+            <span class="quick-meta">${summary.meta}</span>
+          </a>
+        `;
+      }).join("");
+
+      const teamGameCards = latest.teamGames.map((game) => {
+        const winnerTeam = game.winnerSide && game.teams ? game.teams[game.winnerSide] : null;
+        const winnerNames = winnerTeam
+          ? winnerTeam.memberIds.map((id) => getMemberById(id).name).join(", ")
+          : "Links (L) vs. Rechts (R) · 5 gegen 5";
+        return `
+          <a href="#kegelabend/${latest.id}/mannschaftsspiele" class="quick-card">
+            <span class="quick-label">${game.title} (Team)</span>
+            <span class="quick-value">${winnerTeam ? "🏆 " + winnerTeam.shortLabel : "⏳ Läuft noch"}</span>
+            <span class="quick-meta">${winnerNames}</span>
+          </a>
+        `;
+      }).join("");
+
+      return `
+        <section class="view-section">
+          <div class="hero">
+            <span class="eyebrow">🎳 Kegelclub · Gut Holz!</span>
+            <h1>Die 10 Gebote</h1>
+            <p class="lead">
+              Willkommen auf der offiziellen Clubseite von <strong>Die 10 Gebote</strong>.
+              Hier findest du die Gesamtbewertung unserer Kegelabende, alle Einzel- und Mannschaftsspiele, die Profile unserer Mitglieder sowie unsere 10 Club-Gebote.
+            </p>
+
+            <div class="hero-stats">
+              <span class="hero-stat-pill"><strong>${STATE.activeMembers.length}</strong> aktive Kegler</span>
+              <span class="hero-stat-pill"><strong>${STATE.formerMembers.length}</strong> Ehemalige</span>
+              <span class="hero-stat-pill">Letzter Kegelabend: <strong>${latest.dateLabel}</strong></span>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#kegelabend/${latest.id}/gesamt" class="btn btn-primary">🏆 Gesamtbewertung ${latest.dateLabel} →</a>
+              <a href="#kegelabend/${latest.id}/einzelspiele" class="btn btn-secondary">🎯 Einzelspiele</a>
+              <a href="#kegelabend/${latest.id}/mannschaftsspiele" class="btn btn-secondary">🤝 Mannschaftsspiele</a>
+            </div>
+          </div>
+
+          <!-- Block 1: Gesamtbewertung & Club -->
+          <div class="quick-grid">
+            <a href="#kegelabend/${latest.id}/gesamt" class="quick-card featured">
+              <span class="quick-label">🏆 Gesamtbewertung · ${latest.dateLabel}</span>
+              <span class="quick-value">${leader ? `🥇 ${leader.name} (${leader.totalPoints} Pkt.)` : "–"}</span>
+              <span class="quick-meta">Wertung aus ${latest.singleGames.length} Einzelspielen →</span>
+            </a>
+
+            <a href="#kegelabend/${latest.id}" class="quick-card">
+              <span class="quick-label">Letzter Kegelabend</span>
+              <span class="quick-value">${latest.dateLabel}</span>
+              <span class="quick-meta">${latest.presentIds.length} anwesend · ${latest.absentIds.length} nicht anwesend · ${latest.singleGames.length} Einzel · ${latest.teamGames.length} Team</span>
+            </a>
+
+            <a href="#mitglieder" class="quick-card">
+              <span class="quick-label">Mitglieder</span>
+              <span class="quick-value">${STATE.activeMembers.length} Aktiv · ${STATE.formerMembers.length} Ehemalige</span>
+              <span class="quick-meta">Alle Profile & Einzelergebnisse ansehen →</span>
+            </a>
+
+            <a href="#satzung" class="quick-card">
+              <span class="quick-label">Regelwerk</span>
+              <span class="quick-value">Die 10 Gebote</span>
+              <span class="quick-meta">Satzung, Pudel-Kasse & Punktesystem →</span>
+            </a>
+          </div>
+
+          <!-- Block 2: Kategorie Einzelspiele -->
+          ${latest.singleGames.length ? `
+            <div class="home-block">
+              <div class="home-block-header">
+                <h2>🎯 Einzelspiele · ${latest.dateLabel}</h2>
+                <span class="badge badge-accent">Zählen für die Gesamtbewertung</span>
+              </div>
+              <div class="quick-grid">${singleGameCards}</div>
+            </div>
+          ` : ""}
+
+          <!-- Block 3: Kategorie Mannschaftsspiele -->
+          ${latest.teamGames.length ? `
+            <div class="home-block">
+              <div class="home-block-header">
+                <h2>🤝 Mannschaftsspiele · ${latest.dateLabel}</h2>
+                <span class="badge badge-team">Ohne Einfluss auf die Gesamtbewertung</span>
+              </div>
+              <div class="quick-grid">${teamGameCards}</div>
+            </div>
+          ` : ""}
+        </section>
+      `;
+    }
+
+    function renderOverallStandingsCard(evening) {
+      const specialGames = evening.singleGames.filter((g) => g.pointsTable);
+      return `
+        <article class="card highlight-card">
+          <div class="table-card-header">
+            <div>
+              <h2>🏆 Gesamtbewertung des Abends</h2>
+              <p class="quick-meta">Kegelabend vom ${evening.dateLabel} · Nur Einzelspiele fließen in die Wertung ein</p>
+            </div>
+            <div class="header-badges">
+              <span class="badge badge-accent">${evening.singleGames.length} Einzelspiele</span>
+              <span class="badge badge-team">Mannschaftsspiele ausgeschlossen</span>
+            </div>
+          </div>
+
+          <div class="points-legend">
+            <span>Standard-Punkteschlüssel:</span>
+            <span class="badge badge-accent">1. = ${STATE.defaultPointsTable["1"] ?? 10} Pkt.</span>
+            <span class="badge">2. = ${STATE.defaultPointsTable["2"] ?? 8} Pkt.</span>
+            <span class="badge">3. = ${STATE.defaultPointsTable["3"] ?? 6} Pkt.</span>
+            <span class="badge">4. = ${STATE.defaultPointsTable["4"] ?? 4} Pkt.</span>
+            <span class="badge">5. = ${STATE.defaultPointsTable["5"] ?? 2} Pkt.</span>
+            ${specialGames.map((g) => `
+              <span class="badge badge-accent">${g.shortTitle || g.title}: ${getPointsLabel(g)}</span>
+            `).join("")}
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platz</th>
+                  <th>Name</th>
+                  ${evening.singleGames.map((g) => `<th class="num">${g.shortTitle || g.title}</th>`).join("")}
+                  <th class="num">Gesamtpunkte</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${evening.standings.map((row) => `
+                  <tr class="${row.rank <= 3 ? "podium-row" : ""}">
+                    <td class="rank-cell">${formatRank(row.rank)}</td>
+                    <td>
+                      <a href="#mitglied/${row.memberId}" class="member-table-link">${row.name}</a>
+                    </td>
+                    ${evening.singleGames.map((g) => `
+                      <td class="num">${(g.results && g.results.length) ? formatPointsBadge(row.breakdown[g.id] || 0) : `<span class="pts-zero">⏳</span>`}</td>
+                    `).join("")}
+                    <td class="num score-highlight">${row.totalPoints} Pkt.</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+          <p class="footnote">Hinweis: Bei Platzgleichstand innerhalb eines Einzelspiels erhalten beide Spieler die volle Punktzahl für diesen Rang. Mannschaftsspiele werden separat geführt und gehen nicht in diese Tabelle ein.</p>
+        </article>
+      `;
+    }
+
+    function renderSingleGameCard(evening, game) {
+      const results = game.results || [];
+      const pointsLabel = getPointsLabel(game);
+
+      let tableHtml = "";
+      if (results.length === 0) {
+        tableHtml = `
+          <div class="alert-box" style="margin-top:0;">
+            <strong>⏳ Ergebnis noch ausstehend</strong><br />
+            <span style="color:var(--text-secondary);">Sobald die Ergebnisse in der JSON-Datei eingetragen sind, erscheinen sie hier automatisch.</span>
+          </div>
+        `;
+      } else if (game.format === "rounds") {
+        tableHtml = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platz</th>
+                  <th>Name</th>
+                  <th class="num">Durchgang 1</th>
+                  <th class="num">Durchgang 2</th>
+                  <th class="num">Gesamt</th>
+                  <th class="num">Punkte</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${results.map((r) => {
+                  const member = getMemberById(r.memberId);
+                  const pts = getPointsForRank(r.rank, game);
+                  return `
+                    <tr class="${r.rank <= 3 ? "podium-row" : ""}">
+                      <td class="rank-cell">${formatRank(r.rank)}</td>
+                      <td><a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a></td>
+                      <td class="num">${r.d1}</td>
+                      <td class="num">${r.d2}</td>
+                      <td class="num score-highlight">${r.total}</td>
+                      <td class="num">${formatPointsBadge(pts)}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (game.format === "elimination") {
+        tableHtml = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platz</th>
+                  <th>Name</th>
+                  <th class="num">Status</th>
+                  <th class="num">Punkte</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${results.map((r) => {
+                  const member = getMemberById(r.memberId);
+                  const pts = getPointsForRank(r.rank, game);
+                  return `
+                    <tr class="${r.rank <= 3 ? "podium-row" : ""}">
+                      <td class="rank-cell">${formatRank(r.rank)}</td>
+                      <td><a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a></td>
+                      <td class="num">
+                        <span class="badge ${r.survived ? "badge-active" : "badge-absent"}">
+                          ${r.survived ? "🏆 " + r.statusLabel : "⚰️ " + r.statusLabel}
+                        </span>
+                      </td>
+                      <td class="num">${formatPointsBadge(pts)}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        tableHtml = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platz</th>
+                  <th>Name</th>
+                  <th class="num">Ergebnis</th>
+                  <th class="num">Punkte</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${results.map((r) => {
+                  const member = getMemberById(r.memberId);
+                  const pts = getPointsForRank(r.rank, game);
+                  return `
+                    <tr class="${r.rank <= 3 ? "podium-row" : ""}">
+                      <td class="rank-cell">${formatRank(r.rank)}</td>
+                      <td><a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a></td>
+                      <td class="num score-highlight">${r.score ?? r.total}</td>
+                      <td class="num">${formatPointsBadge(pts)}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="card">
+          <div class="table-card-header">
+            <div>
+              <h2>${game.title}</h2>
+              <p class="quick-meta">Kegelabend vom ${evening.dateLabel}${game.description ? ` · ${game.description}` : ""}</p>
+            </div>
+            <div class="header-badges">
+              <span class="badge badge-accent">🎯 Einzelspiel</span>
+              <span class="badge ${game.pointsTable ? "badge-accent" : ""}">Punkte: ${pointsLabel}</span>
+            </div>
+          </div>
+          ${tableHtml}
+          ${game.footnote ? `<p class="footnote">${game.footnote}</p>` : ""}
+        </article>
+      `;
+    }
+
+    function renderTeamGameCard(evening, game) {
+      const teamKeys = Object.keys(game.teams || {});
+      const orderedSides = game.winnerSide && teamKeys.includes(game.winnerSide)
+        ? [game.winnerSide, ...teamKeys.filter((k) => k !== game.winnerSide)]
+        : teamKeys;
+
+      return `
+        <article class="card">
+          <div class="table-card-header">
+            <div>
+              <h2>${game.title}</h2>
+              <p class="quick-meta">Kegelabend vom ${evening.dateLabel}${game.description ? ` · ${game.description}` : ""}</p>
+            </div>
+            <div class="header-badges">
+              <span class="badge badge-team">🤝 Mannschaftsspiel</span>
+              <span class="badge">Ohne Gesamtpunkte</span>
+              <span class="badge ${game.winnerSide ? "badge-active" : "badge-accent"}">
+                ${game.winnerSide ? "Endstand" : "⏳ Läuft noch"}
+              </span>
+            </div>
+          </div>
+
+          <div class="team-match-grid">
+            ${orderedSides.map((sideKey) => {
+              const team = game.teams[sideKey];
+              const isWinner = game.winnerSide === sideKey;
+              const isLoser = game.winnerSide && game.winnerSide !== sideKey;
+              const panelClass = isWinner ? "team-winner" : isLoser ? "team-loser" : "";
+              const count = (team.memberIds || []).length;
+              const badgeHtml = isWinner
+                ? `<span class="badge badge-active">🏆 Sieger (${count})</span>`
+                : isLoser
+                  ? `<span class="badge badge-absent">Verlierer (${count})</span>`
+                  : `<span class="badge badge-accent">⏳ Im Spiel</span>`;
+
+              return `
+                <div class="team-panel ${panelClass}">
+                  <div class="team-panel-header">
+                    <h3>${team.label}</h3>
+                    ${badgeHtml}
+                  </div>
+                  <ul class="team-player-list">
+                    ${(team.memberIds || []).map((id) => {
+                      const member = getMemberById(id);
+                      return `
+                        <li class="team-player-item">
+                          <a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a>
+                          <span class="badge ${isWinner ? "badge-active" : "badge-absent"}">${team.code}</span>
+                        </li>
+                      `;
+                    }).join("")}
+                  </ul>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <p class="footnote">Mannschaftsspiele werden eigenständig gewertet und fließen nicht in die Gesamtbewertung des Abends ein.</p>
+        </article>
+      `;
+    }
+
+    function renderKegelabend(eveningId) {
+      const evening = getEveningById(eveningId);
+      if (!evening) {
+        return `<div class="card"><h2>Kein Kegelabend gefunden</h2></div>`;
+      }
+
+      STATE.activeEveningId = evening.id;
+      const absentMembers = evening.absentIds.map(getMemberById);
+      const showOverall = STATE.activeCategoryTab === "alle" || STATE.activeCategoryTab === "gesamt";
+      const showSingles = STATE.activeCategoryTab === "alle" || STATE.activeCategoryTab === "einzelspiele";
+      const showTeams = STATE.activeCategoryTab === "alle" || STATE.activeCategoryTab === "mannschaftsspiele";
+
+      const visibleSingleGames = evening.singleGames.filter(
+        (g) => STATE.activeSingleGameFilter === "alle" || STATE.activeSingleGameFilter === g.id
+      );
+
+      return `
+        <section class="view-section">
+          <div class="section-header">
+            <span class="eyebrow">📅 Kegelabend · ${evening.dateLabel}</span>
+            <h1>Ergebnisse vom ${evening.dateLabel}</h1>
+            <p class="lead">
+              Unterteilt in <strong>Einzelspiele</strong> (mit Punkten für die Gesamtbewertung) und <strong>Mannschaftsspiele</strong> (ohne Einfluss auf die Gesamtbewertung).
+            </p>
+          </div>
+
+          ${STATE.evenings.length > 1 ? `
+            <div class="sub-tabs" style="margin-bottom:1.15rem;">
+              ${STATE.evenings.map((ev) => `
+                <a href="#kegelabend/${ev.id}" class="sub-tab-btn ${ev.id === evening.id ? "active" : ""}">
+                  📅 ${ev.dateLabel}
+                </a>
+              `).join("")}
+            </div>
+          ` : ""}
+
+          <div class="attendance-banner">
+            <div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+                <span class="badge badge-active">${evening.presentIds.length} anwesend</span>
+                <span class="badge badge-absent">Nicht anwesend (${absentMembers.length})</span>
+              </div>
+              ${absentMembers.length ? `
+                <div class="absent-list">
+                  <span style="font-size:0.88rem; color:var(--text-secondary); margin-right:0.2rem;">Nicht anwesend (${absentMembers.length}):</span>
+                  ${absentMembers.map((m) => `
+                    <a href="#mitglied/${m.id}" class="absent-chip">${m.name}</a>
+                  `).join("")}
+                </div>
+              ` : ""}
+            </div>
+          </div>
+
+          <!-- Kategorie-Tabs -->
+          <div class="tabs-bar">
+            <div class="tabs" role="tablist" aria-label="Kategorien filtern">
+              <button type="button" class="tab-btn ${STATE.activeCategoryTab === "alle" ? "active" : ""}" data-cat="alle">Übersicht (Alle)</button>
+              <button type="button" class="tab-btn ${STATE.activeCategoryTab === "gesamt" ? "active" : ""}" data-cat="gesamt">🏆 Gesamtbewertung</button>
+              <button type="button" class="tab-btn ${STATE.activeCategoryTab === "einzelspiele" ? "active" : ""}" data-cat="einzelspiele">🎯 Einzelspiele (${evening.singleGames.length})</button>
+              <button type="button" class="tab-btn ${STATE.activeCategoryTab === "mannschaftsspiele" ? "active" : ""}" data-cat="mannschaftsspiele">🤝 Mannschaftsspiele (${evening.teamGames.length})</button>
+            </div>
+
+            ${STATE.activeCategoryTab === "einzelspiele" ? `
+              <div class="sub-tabs" role="tablist" aria-label="Einzelspiele filtern">
+                <button type="button" class="sub-tab-btn ${STATE.activeSingleGameFilter === "alle" ? "active" : ""}" data-single="alle">Alle Einzelspiele</button>
+                ${evening.singleGames.map((g) => `
+                  <button type="button" class="sub-tab-btn ${STATE.activeSingleGameFilter === g.id ? "active" : ""}" data-single="${g.id}">${g.shortTitle || g.title}</button>
+                `).join("")}
+              </div>
+            ` : ""}
+          </div>
+
+          <div class="results-stack">
+            ${showOverall ? renderOverallStandingsCard(evening) : ""}
+
+            ${showSingles && evening.singleGames.length ? `
+              ${STATE.activeCategoryTab === "alle" ? `
+                <div class="category-divider">
+                  <h2>🎯 Einzelspiele</h2>
+                  <span class="badge badge-accent">Zählen für die Gesamtbewertung</span>
+                </div>
+              ` : ""}
+              ${visibleSingleGames.map((g) => renderSingleGameCard(evening, g)).join("")}
+            ` : ""}
+
+            ${showTeams && evening.teamGames.length ? `
+              ${STATE.activeCategoryTab === "alle" ? `
+                <div class="category-divider">
+                  <h2>🤝 Mannschaftsspiele</h2>
+                  <span class="badge badge-team">Ohne Einfluss auf die Gesamtbewertung</span>
+                </div>
+              ` : ""}
+              ${evening.teamGames.map((g) => renderTeamGameCard(evening, g)).join("")}
+            ` : ""}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMembersOverview() {
+      const latest = getLatestEvening();
+
+      return `
+        <section class="view-section">
+          <div class="section-header">
+            <span class="eyebrow">👥 Mannschaft</span>
+            <h1>Mitglieder</h1>
+            <p class="lead">
+              Übersicht aller aktiven und ehemaligen Mitglieder von <strong>Die 10 Gebote</strong>. Klicke auf eine Karte für das vollständige Profil.
+            </p>
+          </div>
+
+          <div class="group-heading">
+            <h2>Aktive Mitglieder (${STATE.activeMembers.length})</h2>
+            <span class="badge badge-active">Aktiv</span>
+          </div>
+
+          <div class="members-cards-grid">
+            ${STATE.activeMembers.map((m) => {
+              const present = latest && latest.presentIds.includes(m.id);
+              const standing = latest ? getStandingByMemberId(latest, m.id) : null;
+              const teamGames = latest
+                ? latest.teamGames.map((g) => getTeamGameInfo(g, m.id)).filter(Boolean)
+                : [];
+              const teamWins = teamGames.filter((tg) => tg.outcome === "win").length;
+              const teamSideLabel = teamGames[0] ? teamGames[0].shortLabel : "";
+
+              return `
+                <a href="#mitglied/${m.id}" class="member-card">
+                  <div class="member-card-top">
+                    <div class="avatar">${getInitials(m.name)}</div>
+                    <div>
+                      <h3>${m.name}</h3>
+                      <span class="badge badge-active" style="margin-top:0.2rem;">Aktiv</span>
+                    </div>
+                  </div>
+                  ${present && standing ? `
+                    <div class="mini-stats">
+                      <div class="mini-stat-top-highlight">
+                        <span style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">Gesamt ${latest.dateLabel.slice(0, 6)}</span>
+                        <span style="font-size:0.86rem; font-weight:800; color:var(--accent);">${formatRank(standing.rank)} · ${standing.totalPoints} Pkt.</span>
+                      </div>
+                      ${latest.singleGames.map((g, idx) => {
+                        const entry = (g.results || []).find((r) => r.memberId === m.id);
+                        const isLastOdd = idx === latest.singleGames.length - 1 && latest.singleGames.length % 2 === 1;
+                        return `
+                          <div class="${isLastOdd ? "mini-stat-full" : ""}">
+                            <span class="mini-stat-label">${g.shortTitle || g.title}</span>
+                            <span class="mini-stat-val">${formatGameResultSummary(g, entry)}</span>
+                          </div>
+                        `;
+                      }).join("")}
+                      ${teamGames.length ? `
+                        <div class="mini-stat-full">
+                          <span class="mini-stat-label">Teamspiele (ohne Pkt.) · ${teamSideLabel} (${teamWins}/${teamGames.length} Siege)</span>
+                          <span class="mini-stat-val">${teamGames.map((tg) => `${tg.shortTitle}: ${tg.outcome === "win" ? "🏆" : tg.outcome === "loss" ? "✗" : "⏳"}`).join(" · ")}</span>
+                        </div>
+                      ` : ""}
+                    </div>
+                  ` : `
+                    <div class="mini-stats" style="grid-template-columns:1fr;">
+                      <div>
+                        <span class="mini-stat-label">Kegelabend ${latest ? latest.dateLabel : ""}</span>
+                        <span class="mini-stat-val" style="color:var(--text-secondary);">Nicht anwesend</span>
+                      </div>
+                    </div>
+                  `}
+                </a>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="group-heading">
+            <h2>Ehemalige Mitglieder (${STATE.formerMembers.length})</h2>
+            <span class="badge badge-voluntary">Ehemalig</span>
+          </div>
+
+          <div class="members-cards-grid">
+            ${STATE.formerMembers.map((m) => `
+              <a href="#mitglied/${m.id}" class="member-card ${getFormerCardClass(m)}">
+                <div class="member-card-top">
+                  <div class="avatar ${getFormerAvatarClass(m)}">${getInitials(m.name)}</div>
+                  <div>
+                    <h3>${m.name}</h3>
+                    <span class="badge ${getFormerBadgeClass(m)}" style="margin-top:0.2rem;">Ehemalig – ${m.statusNote}</span>
+                  </div>
+                </div>
+                <div class="mini-stats" style="grid-template-columns:1fr;">
+                  <div>
+                    <span class="mini-stat-label">Vermerk</span>
+                    <span class="mini-stat-val" style="color:${getFormerTextColor(m)};">${m.formerReason}</span>
+                  </div>
+                </div>
+              </a>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMemberEveningResults(evening, member) {
+      const present = evening.presentIds.includes(member.id);
+      if (!present) {
+        return `
+          <div class="alert-box">
+            <span class="badge badge-absent" style="margin-bottom:0.6rem;">Nicht anwesend</span>
+            <p style="color:var(--text-secondary);">
+              <strong>${member.name}</strong> war am Kegelabend vom <strong>${evening.dateLabel}</strong> nicht anwesend. Daher sind für diesen Termin keine Spielergebnisse eingetragen.
+            </p>
+          </div>
+        `;
+      }
+
+      const standing = getStandingByMemberId(evening, member.id);
+      const teamResults = evening.teamGames.map((g) => getTeamGameInfo(g, member.id)).filter(Boolean);
+
+      return `
+        <div class="result-box overall-box">
+          <div class="result-box-header">
+            <h3>🏆 Gesamtbewertung · ${evening.dateLabel}</h3>
+            <span class="badge badge-accent">Nur Einzelspiele</span>
+          </div>
+          <div class="result-box-grid">
+            <div class="result-metric">
+              <span>Gesamtplatz</span>
+              <strong class="accent">${formatRank(standing.rank)}</strong>
+            </div>
+            <div class="result-metric">
+              <span>Gesamtpunkte</span>
+              <strong class="accent">${standing.totalPoints} Pkt.</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-category-title">
+          <span>🎯 Einzelspiele</span>
+          <span class="badge badge-accent">${evening.singleGames.length} Spiele</span>
+        </div>
+
+        ${evening.singleGames.map((game) => {
+          const entry = (game.results || []).find((r) => r.memberId === member.id);
+          if (!entry) return "";
+          const pts = getPointsForRank(entry.rank, game);
+
+          let metricsHtml = "";
+          if (game.format === "rounds") {
+            metricsHtml = `
+              <div class="result-metric"><span>Platzierung</span><strong class="accent">${formatRank(entry.rank)}</strong></div>
+              <div class="result-metric"><span>Durchgang 1</span><strong>${entry.d1}</strong></div>
+              <div class="result-metric"><span>Durchgang 2</span><strong>${entry.d2}</strong></div>
+              <div class="result-metric"><span>Gesamt</span><strong class="accent">${entry.total}</strong></div>
+            `;
+          } else if (game.format === "elimination") {
+            metricsHtml = `
+              <div class="result-metric"><span>Platzierung</span><strong class="accent">${formatRank(entry.rank)}</strong></div>
+              <div class="result-metric"><span>Status</span><strong>${entry.survived ? "🏆 Überlebt" : "⚰️ Ausgeschieden"}</strong></div>
+            `;
+          } else {
+            const unit = game.unit === "Holz" ? " Holz" : "";
+            metricsHtml = `
+              <div class="result-metric"><span>Platzierung</span><strong class="accent">${formatRank(entry.rank)}</strong></div>
+              <div class="result-metric"><span>Ergebnis</span><strong class="accent">${entry.score ?? entry.total}${unit}</strong></div>
+            `;
+          }
+
+          return `
+            <div class="result-box">
+              <div class="result-box-header">
+                <h3>${game.title}</h3>
+                ${formatPointsBadge(pts)}
+              </div>
+              <div class="result-box-grid">${metricsHtml}</div>
+              ${game.footnote && String(entry.d2 || "").includes("*") ? `<p class="footnote">${game.footnote}</p>` : ""}
+            </div>
+          `;
+        }).join("")}
+
+        ${teamResults.length ? `
+          <div class="profile-category-title">
+            <span>🤝 Mannschaftsspiele</span>
+            <span class="badge badge-team">Ohne Gesamtpunkte</span>
+          </div>
+          ${teamResults.map((tg) => `
+            <div class="result-box">
+              <div class="result-box-header">
+                <h3>${tg.title}</h3>
+                <span class="badge badge-team">Teamspiel</span>
+              </div>
+              <div class="result-box-grid">
+                <div class="result-metric">
+                  <span>Mannschaft</span>
+                  <strong class="accent">${tg.teamLabel}</strong>
+                </div>
+                <div class="result-metric">
+                  <span>Ergebnis</span>
+                  <strong>${tg.outcomeLabel}</strong>
+                </div>
+              </div>
+            </div>
+          `).join("")}
+        ` : ""}
+      `;
+    }
+
+    function renderMemberProfile(memberId) {
+      const member = STATE.members.find((m) => m.id === memberId);
+      if (!member) {
+        return renderMembersOverview();
+      }
+
+      const isFormer = member.status === "former";
+      const latest = getLatestEvening();
+      const latestStanding = latest ? getStandingByMemberId(latest, member.id) : null;
+
+      return `
+        <section class="view-section">
+          <div class="profile-toolbar">
+            <a href="#mitglieder" class="btn btn-secondary">← Alle Mitglieder</a>
+            ${latest ? `<a href="#kegelabend/${latest.id}/gesamt" class="btn btn-secondary">🏆 Gesamtbewertung ${latest.dateLabel} →</a>` : ""}
+          </div>
+
+          <div class="profile-grid">
+            <!-- Steckbrief -->
+            <div class="card">
+              <div class="member-card-top">
+                <div class="avatar avatar-lg ${isFormer ? getFormerAvatarClass(member) : ""}">${getInitials(member.name)}</div>
+                <div>
+                  <span class="badge ${isFormer ? getFormerBadgeClass(member) : "badge-active"}" style="margin-bottom:0.45rem;">
+                    ${isFormer ? `Ehemalig – ${member.statusNote}` : "Aktiv"}
+                  </span>
+                  <h1>${member.name}</h1>
+                </div>
+              </div>
+
+              <div class="profile-meta-list">
+                <div class="meta-row">
+                  <span class="meta-key">Mitgliedsstatus</span>
+                  <span class="meta-val">${isFormer ? "Ehemaliges Mitglied" : "Aktives Mitglied"}</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-key">Kegelclub</span>
+                  <span class="meta-val">Die 10 Gebote</span>
+                </div>
+                ${!isFormer ? `
+                  <div class="meta-row">
+                    <span class="meta-key">Kegel-Motto</span>
+                    <span class="meta-val">„${member.motto || "Gut Holz!"}“</span>
+                  </div>
+                  ${latest ? `
+                    <div class="meta-row">
+                      <span class="meta-key">Letzter Kegelabend (${latest.dateLabel})</span>
+                      <span class="meta-val">${latest.presentIds.includes(member.id) ? "Anwesend" : "Nicht anwesend"}</span>
+                    </div>
+                  ` : ""}
+                  ${latestStanding ? `
+                    <div class="meta-row">
+                      <span class="meta-key">Gesamtbewertung ${latest.dateLabel.slice(0, 6)}</span>
+                      <span class="meta-val" style="color:var(--accent);">${formatRank(latestStanding.rank)} (${latestStanding.totalPoints} Pkt.)</span>
+                    </div>
+                  ` : ""}
+                ` : `
+                  <div class="meta-row">
+                    <span class="meta-key">Grund</span>
+                    <span class="meta-val" style="color:${getFormerTextColor(member)};">${member.statusNote}</span>
+                  </div>
+                `}
+              </div>
+            </div>
+
+            <!-- Ergebnisse / Status -->
+            <div class="results-stack">
+              ${isFormer ? `
+                <div class="card">
+                  <h2>Club-Historie</h2>
+                  <div class="alert-box ${getFormerAlertClass(member)}">
+                    <strong>Ehemaliges Mitglied:</strong><br />
+                    ${member.formerReason} Es liegen keine aktiven Ergebnisse vor.
+                  </div>
+                </div>
+              ` : STATE.evenings.map((ev) => `
+                <div class="card">
+                  <div class="table-card-header" style="margin-bottom:0.25rem;">
+                    <h2>Ergebnisse am ${ev.dateLabel}</h2>
+                    <a href="#kegelabend/${ev.id}" class="badge">Zur Gesamttabelle →</a>
+                  </div>
+                  ${renderMemberEveningResults(ev, member)}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+
+    const escapeHtml = (str) =>
+      String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    function renderSprichwoerterListHtml() {
+      const q = STATE.sprichwortQuery.trim().toLowerCase();
+      const entries = STATE.sprichwoerter
+        .map((text, idx) => ({ num: idx + 1, text }))
+        .filter((item) => !q || item.text.toLowerCase().includes(q));
+
+      if (entries.length === 0) {
+        return `
+          <div class="alert-box" style="margin-top:0;">
+            <strong>Keine Treffer</strong><br />
+            <span style="color:var(--text-secondary);">Für „${escapeHtml(STATE.sprichwortQuery)}“ wurde kein Sprichwort gefunden.</span>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="proverbs-grid">
+          ${entries.map((item) => `
+            <article class="proverb-card">
+              <span class="proverb-num">${item.num}</span>
+              <p class="proverb-text">${escapeHtml(item.text)}</p>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderSprichwoerter() {
+      const total = STATE.sprichwoerter.length;
+      const randomIdx = STATE.randomSprichwortIndex ?? 0;
+      const randomQuote = total > 0 ? STATE.sprichwoerter[randomIdx % total] : "";
+      const q = STATE.sprichwortQuery.trim().toLowerCase();
+      const filteredCount = q
+        ? STATE.sprichwoerter.filter((t) => t.toLowerCase().includes(q)).length
+        : total;
+
+      return `
+        <section class="view-section">
+          <div class="section-header">
+            <span class="eyebrow">💬 Sonstiges</span>
+            <h1>${escapeHtml(STATE.sprichwoerterTitle)}</h1>
+            <p class="lead">${escapeHtml(STATE.sprichwoerterDescription)}</p>
+          </div>
+
+          ${total > 0 ? `
+            <div class="random-proverb-box" id="random-proverb-box">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+                <span class="badge badge-accent">🎲 Spruch des Moments (#${(randomIdx % total) + 1})</span>
+                <button type="button" class="btn btn-secondary" id="random-proverb-btn" style="padding:0.45rem 0.9rem; font-size:0.86rem;">
+                  🎲 Nächster Zufallsspruch
+                </button>
+              </div>
+              <p class="random-proverb-text" id="random-proverb-text">„${escapeHtml(randomQuote)}“</p>
+            </div>
+          ` : ""}
+
+          <div class="proverbs-toolbar">
+            <div class="search-input-wrap">
+              <input
+                type="search"
+                id="proverb-search-input"
+                class="search-input"
+                placeholder="Sprichwörter durchsuchen …"
+                value="${escapeHtml(STATE.sprichwortQuery)}"
+                aria-label="Verdrehte Sprichwörter durchsuchen"
+              />
+            </div>
+            <span class="badge" id="proverb-count-badge">${filteredCount} von ${total} Einträgen</span>
+          </div>
+
+          <div id="proverbs-list-container">
+            ${renderSprichwoerterListHtml()}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSatzung() {
+      return `
+        <section class="view-section">
+          <div class="section-header">
+            <span class="eyebrow">📜 Regelwerk</span>
+            <h1>Satzung · Die 10 Gebote</h1>
+            <p class="lead">
+              Unsere 10 verbindlichen Gebote für faires Kegeln, gute Stimmung auf der Bahn und eine gesunde Clubkasse.
+            </p>
+          </div>
+
+          <div class="notice-box">
+            <strong>Hinweis:</strong> Diese Satzungsvorlage kann jederzeit direkt im Array <code>TEN_COMMANDMENTS</code> in der <code>index.html</code> angepasst werden.
+          </div>
+
+          <div class="satzung-grid">
+            ${TEN_COMMANDMENTS.map((item) => `
+              <article class="card satzung-item">
+                <span class="satzung-num">${item.nr}</span>
+                <h3>${item.title}</h3>
+                <p>${item.text}</p>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderLoadError(error) {
+      return `
+        <section class="view-section">
+          <div class="card">
+            <h2>⚠️ Daten konnten nicht geladen werden</h2>
+            <p class="lead" style="margin-top:0.65rem;">
+              Die JSON-Dateien im Ordner <code>data/</code> konnten vom Browser nicht geladen werden.
+            </p>
+            <div class="alert-box danger" style="margin-top:1rem;">
+              <strong>Fehlermeldung:</strong> ${error.message}
+            </div>
+            <div class="alert-box" style="margin-top:1rem;">
+              <strong>Hinweis zum lokalen Testen:</strong><br />
+              Auf <strong>GitHub Pages</strong> funktioniert das Laden automatisch. Wenn du die <code>index.html</code> lokal per Doppelklick (<code>file://</code>) öffnest, blockiert der Browser das Nachladen lokaler JSON-Dateien. Starte zum lokalen Testen einfach einen kleinen Webserver im Projektordner, z. B. mit <code>python -m http.server</code>, und öffne <code>http://localhost:8000</code>.
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* ==========================================================================
+       7. Routing (Hash-basiertes Single-Page-Routing)
+       ========================================================================== */
+    function updateActiveNav(route) {
+      document.querySelectorAll("[data-nav]").forEach((el) => el.classList.remove("active"));
+
+      if (route === "startseite") {
+        document.querySelector('[data-nav="startseite"]')?.classList.add("active");
+      } else if (route.startsWith("kegelabend")) {
+        document.querySelector('[data-nav="kegelabende"]')?.classList.add("active");
+        const parts = route.split("/");
+        const evId = parts[1] || STATE.activeEveningId;
+        const sub = parts[2];
+        if (sub) {
+          document.querySelector(`[data-nav="kegelabend-${evId}-${sub}"]`)?.classList.add("active");
+        } else {
+          document.querySelector(`[data-nav="kegelabend-${evId}"]`)?.classList.add("active");
+        }
+      } else if (route === "mitglieder" || route.startsWith("mitglied/")) {
+        document.querySelector('[data-nav="mitglieder"]')?.classList.add("active");
+        if (route === "mitglieder") {
+          document.querySelector('[data-nav="mitglieder-overview"]')?.classList.add("active");
+        } else {
+          const id = route.split("/")[1];
+          document.querySelector(`[data-nav="mitglied-${id}"]`)?.classList.add("active");
+        }
+      } else if (route === "sonstiges" || route.startsWith("sonstiges/")) {
+        document.querySelector('[data-nav="sonstiges"]')?.classList.add("active");
+        document.querySelector('[data-nav="sonstiges-sprichwoerter"]')?.classList.add("active");
+      } else if (route === "satzung") {
+        document.querySelector('[data-nav="satzung"]')?.classList.add("active");
+      }
+    }
+
+    function renderRoute() {
+      const root = document.getElementById("app-root");
+      const rawHash = window.location.hash.replace(/^#/, "") || "startseite";
+
+      if (rawHash === "startseite") {
+        root.innerHTML = renderHome();
+      } else if (rawHash === "kegelabende" || rawHash.startsWith("kegelabend/")) {
+        const parts = rawHash.split("/");
+        const requestedId = parts[1] || STATE.activeEveningId;
+        const sub = parts[2];
+        if (requestedId !== STATE.activeEveningId) {
+          STATE.activeSingleGameFilter = "alle";
+        }
+        if (sub === "gesamt" || sub === "einzelspiele" || sub === "mannschaftsspiele") {
+          STATE.activeCategoryTab = sub;
+        } else if (!sub) {
+          STATE.activeCategoryTab = "alle";
+        }
+        root.innerHTML = renderKegelabend(requestedId);
+      } else if (rawHash === "mitglieder") {
+        root.innerHTML = renderMembersOverview();
+      } else if (rawHash.startsWith("mitglied/")) {
+        const memberId = rawHash.split("/")[1];
+        root.innerHTML = renderMemberProfile(memberId);
+      } else if (rawHash === "sonstiges" || rawHash === "sonstiges/sprichwoerter") {
+        root.innerHTML = renderSprichwoerter();
+      } else if (rawHash === "satzung") {
+        root.innerHTML = renderSatzung();
+      } else {
+        root.innerHTML = renderHome();
+      }
+
+      updateActiveNav(rawHash);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    /* ==========================================================================
+       8. Theme-Toggle, Mobile-Menü & Filter-Events
+       ========================================================================== */
+    function initTheme() {
+      const html = document.documentElement;
+      const sunIcon = document.getElementById("theme-icon-sun");
+      const moonIcon = document.getElementById("theme-icon-moon");
+
+      const applyTheme = (theme) => {
+        html.setAttribute("data-theme", theme);
+        sunIcon.style.display = theme === "dark" ? "block" : "none";
+        moonIcon.style.display = theme === "light" ? "block" : "none";
+        try {
+          localStorage.setItem("die10gebote-theme", theme);
+        } catch (e) {}
+      };
+
+      let saved = "dark";
+      try {
+        saved = localStorage.getItem("die10gebote-theme") || "dark";
+      } catch (e) {}
+      applyTheme(saved);
+
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+      });
+    }
+
+    function initMobileMenu() {
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const mobileNav = document.getElementById("mobile-nav");
+
+      const closeMobile = () => {
+        mobileNav.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      };
+
+      menuBtn.addEventListener("click", () => {
+        const isOpen = mobileNav.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      mobileNav.addEventListener("click", (e) => {
+        const accBtn = e.target.closest("[data-accordion]");
+        if (accBtn) {
+          const targetId = accBtn.getAttribute("data-accordion");
+          document.getElementById(targetId)?.classList.toggle("open");
+          return;
+        }
+        if (e.target.closest("[data-mobile-close]")) {
+          closeMobile();
+        }
+      });
+    }
+
+    document.getElementById("app-root").addEventListener("click", (e) => {
+      const catBtn = e.target.closest("[data-cat]");
+      if (catBtn) {
+        const cat = catBtn.getAttribute("data-cat");
+        STATE.activeCategoryTab = cat;
+        if (cat !== "einzelspiele") {
+          STATE.activeSingleGameFilter = "alle";
+        }
+        const evId = STATE.activeEveningId || getLatestEvening()?.id;
+        const targetHash = cat === "alle" ? `#kegelabend/${evId}` : `#kegelabend/${evId}/${cat}`;
+        if (window.location.hash !== targetHash) {
+          history.replaceState(null, "", targetHash);
+        }
+        updateActiveNav(targetHash.replace(/^#/, ""));
+        document.getElementById("app-root").innerHTML = renderKegelabend(evId);
+        return;
+      }
+
+      const singleBtn = e.target.closest("[data-single]");
+      if (singleBtn) {
+        STATE.activeSingleGameFilter = singleBtn.getAttribute("data-single");
+        document.getElementById("app-root").innerHTML = renderKegelabend(STATE.activeEveningId);
+        return;
+      }
+
+      if (e.target.closest("#random-proverb-btn") && STATE.sprichwoerter.length > 0) {
+        const total = STATE.sprichwoerter.length;
+        let next = Math.floor(Math.random() * total);
+        if (total > 1 && next === STATE.randomSprichwortIndex) {
+          next = (next + 1) % total;
+        }
+        STATE.randomSprichwortIndex = next;
+        const box = document.getElementById("random-proverb-box");
+        if (box) {
+          const badge = box.querySelector(".badge");
+          const textEl = document.getElementById("random-proverb-text");
+          if (badge) badge.textContent = `🎲 Spruch des Moments (#${next + 1})`;
+          if (textEl) textEl.textContent = `„${STATE.sprichwoerter[next]}“`;
+        }
+        return;
+      }
+
+      if (e.target.id === "proverb-search-input") {
+        e.target.select();
+      }
+    });
+
+    document.getElementById("app-root").addEventListener("input", (e) => {
+      if (e.target.id === "proverb-search-input") {
+        STATE.sprichwortQuery = e.target.value;
+        const container = document.getElementById("proverbs-list-container");
+        const countBadge = document.getElementById("proverb-count-badge");
+        if (container) container.innerHTML = renderSprichwoerterListHtml();
+        if (countBadge) {
+          const q = STATE.sprichwortQuery.trim().toLowerCase();
+          const filteredCount = q
+            ? STATE.sprichwoerter.filter((t) => t.toLowerCase().includes(q)).length
+            : STATE.sprichwoerter.length;
+          countBadge.textContent = `${filteredCount} von ${STATE.sprichwoerter.length} Einträgen`;
+        }
+      }
+    });
+
+    window.addEventListener("hashchange", renderRoute);
+    window.addEventListener("DOMContentLoaded", async () => {
+      initTheme();
+      initMobileMenu();
+      try {
+        await loadAllData();
+        populateMenus();
+        renderRoute();
+      } catch (err) {
+        console.error(err);
+        document.getElementById("app-root").innerHTML = renderLoadError(err);
+      }
+    });
+  </script>
+</body>
+</html>
