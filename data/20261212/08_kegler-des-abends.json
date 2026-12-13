@@ -1,0 +1,69 @@
+{
+  "id": "keglerDesAbends",
+  "title": "Kegler des Abends (10 in die Vollen)",
+  "shortTitle": "Kegler d. A.",
+  "category": "einzel",
+  "format": "score",
+  "description": "Abschlussspiel (15 Punkte für den Sieger)",
+  "unit": "Holz",
+  "pointsTable": {
+    "1": 15,
+    "2": 8,
+    "3": 6,
+    "4": 4,
+    "5": 2
+  },
+  "pointsLabel": "15–8–6–4–2",
+  "results": [
+    {
+      "rank": 1,
+      "memberId": "kiki",
+      "score": 69
+    },
+    {
+      "rank": 2,
+      "memberId": "klusen",
+      "score": 67
+    },
+    {
+      "rank": 3,
+      "memberId": "thomas",
+      "score": 64
+    },
+    {
+      "rank": 4,
+      "memberId": "stefan",
+      "score": 63
+    },
+    {
+      "rank": 4,
+      "memberId": "rene",
+      "score": 63
+    },
+    {
+      "rank": 5,
+      "memberId": "kuenna",
+      "score": 59
+    },
+    {
+      "rank": 6,
+      "memberId": "reulo",
+      "score": 58
+    },
+    {
+      "rank": 7,
+      "memberId": "tobby",
+      "score": 56
+    },
+    {
+      "rank": 8,
+      "memberId": "stephan",
+      "score": 55
+    },
+    {
+      "rank": 9,
+      "memberId": "dirk",
+      "score": 53
+    }
+  ]
+}

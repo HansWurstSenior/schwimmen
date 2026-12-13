@@ -1,0 +1,70 @@
+{
+  "id": "totenkisteHoch",
+  "title": "Totenkiste (hoch)",
+  "shortTitle": "Totenkiste",
+  "category": "einzel",
+  "format": "elimination",
+  "description": "Platzierung nach Ausscheiden (Sargkegeln)",
+  "results": [
+    {
+      "rank": 1,
+      "memberId": "thomas",
+      "survived": true,
+      "statusLabel": "Überlebt (Sieger)"
+    },
+    {
+      "rank": 2,
+      "memberId": "stefan",
+      "survived": false,
+      "statusLabel": "Ausgeschieden"
+    },
+    {
+      "rank": 3,
+      "memberId": "stephan",
+      "survived": false,
+      "statusLabel": "Ausgeschieden"
+    },
+    {
+      "rank": 4,
+      "memberId": "dirk",
+      "survived": false,
+      "statusLabel": "Ausgeschieden"
+    },
+    {
+      "rank": 5,
+      "memberId": "kuenna",
+      "survived": false,
+      "statusLabel": "Ausgeschieden"
+    },
+    {
+      "rank": 6,
+      "memberId": "rene",
+      "survived": false,
+      "statusLabel": "Ausgeschieden"
+    },
+    {
+      "rank": 7,
+      "memberId": "kiki",
+      "survived": false,
+      "statusLabel": "Ausgeschieden"
+    },
+    {
+      "rank": 8,
+      "memberId": "klusen",
+      "survived": false,
+      "statusLabel": "Ausgeschieden"
+    },
+    {
+      "rank": 9,
+      "memberId": "tobby",
+      "survived": false,
+      "statusLabel": "Ausgeschieden"
+    },
+    {
+      "rank": 10,
+      "memberId": "reulo",
+      "survived": false,
+      "statusLabel": "Ausgeschieden"
+    }
+  ]
+}

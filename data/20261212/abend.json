@@ -1,1 +1,21 @@
-1
+{
+  "id": "20261212",
+  "dateLabel": "12.12.2026",
+  "absentIds": [
+    "peter-punker",
+    "rainer",
+    "daniel",
+    "florian",
+    "telki"
+  ],
+  "games": [
+    "01_10-in-die-vollen.json",
+    "02_hohe-hausnummer.json",
+    "03_niedrige-hausnummer.json",
+    "04_totenkiste-hoch.json",
+    "05_schnapszahl.json",
+    "06_vier-gewinnt.json",
+    "07_vier-gewinnt-revanche.json",
+    "08_kegler-des-abends.json"
+  ]
+}

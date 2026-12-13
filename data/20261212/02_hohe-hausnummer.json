@@ -1,0 +1,61 @@
+{
+  "id": "hausnummer",
+  "title": "Hohe Hausnummer",
+  "shortTitle": "Hohe HN",
+  "category": "einzel",
+  "format": "score",
+  "description": "Größte Zahl gewinnt",
+  "unit": "Punkte",
+  "results": [
+    {
+      "rank": 1,
+      "memberId": "rene",
+      "score": 973
+    },
+    {
+      "rank": 2,
+      "memberId": "klusen",
+      "score": 898
+    },
+    {
+      "rank": 3,
+      "memberId": "stefan",
+      "score": 866
+    },
+    {
+      "rank": 4,
+      "memberId": "thomas",
+      "score": 776
+    },
+    {
+      "rank": 5,
+      "memberId": "reulo",
+      "score": 775
+    },
+    {
+      "rank": 6,
+      "memberId": "kuenna",
+      "score": 667
+    },
+    {
+      "rank": 7,
+      "memberId": "dirk",
+      "score": 666
+    },
+    {
+      "rank": 8,
+      "memberId": "tobby",
+      "score": 585
+    },
+    {
+      "rank": 9,
+      "memberId": "kiki",
+      "score": 476
+    },
+    {
+      "rank": 10,
+      "memberId": "stephan",
+      "score": 475
+    }
+  ]
+}

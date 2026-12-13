@@ -1,0 +1,61 @@
+{
+  "id": "niedrigeHausnummer",
+  "title": "Niedrige Hausnummer",
+  "shortTitle": "Niedr. HN",
+  "category": "einzel",
+  "format": "score",
+  "description": "Kleinste Zahl gewinnt (sortiert von klein nach groß)",
+  "unit": "Punkte",
+  "results": [
+    {
+      "rank": 1,
+      "memberId": "reulo",
+      "score": "045"
+    },
+    {
+      "rank": 2,
+      "memberId": "kuenna",
+      "score": "057"
+    },
+    {
+      "rank": 3,
+      "memberId": "kiki",
+      "score": "111"
+    },
+    {
+      "rank": 4,
+      "memberId": "rene",
+      "score": "195"
+    },
+    {
+      "rank": 5,
+      "memberId": "thomas",
+      "score": "487"
+    },
+    {
+      "rank": 6,
+      "memberId": "dirk",
+      "score": "546"
+    },
+    {
+      "rank": 7,
+      "memberId": "tobby",
+      "score": "637"
+    },
+    {
+      "rank": 8,
+      "memberId": "stefan",
+      "score": "657"
+    },
+    {
+      "rank": 9,
+      "memberId": "stephan",
+      "score": "672"
+    },
+    {
+      "rank": 10,
+      "memberId": "klusen",
+      "score": "929"
+    }
+  ]
+}

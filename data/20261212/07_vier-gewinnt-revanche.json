@@ -1,0 +1,34 @@
+{
+  "id": "vierGewinntRevanche",
+  "title": "Vier gewinnt (Revanche)",
+  "shortTitle": "Revanche",
+  "category": "mannschaft",
+  "description": "Linke vs. Rechte Tischseite (5 Sieger, 5 Verlierer)",
+  "winnerSide": "R",
+  "teams": {
+    "L": {
+      "code": "L",
+      "label": "Linke Tischseite (L)",
+      "shortLabel": "Links (L)",
+      "memberIds": [
+        "stephan",
+        "tobby",
+        "rene",
+        "thomas",
+        "dirk"
+      ]
+    },
+    "R": {
+      "code": "R",
+      "label": "Rechte Tischseite (R)",
+      "shortLabel": "Rechts (R)",
+      "memberIds": [
+        "stefan",
+        "klusen",
+        "kiki",
+        "kuenna",
+        "reulo"
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "vollen",
+  "title": "10 in die Vollen",
+  "shortTitle": "Vollen",
+  "category": "einzel",
+  "format": "rounds",
+  "description": "2 Durchgänge",
+  "unit": "Holz",
+  "footnote": "*Bei Reulo war der 2. Durchgang auf der Tafel verdeckt und wurde aus dem Gesamtergebnis (45) berechnet.",
+  "results": [
+    {
+      "rank": 1,
+      "memberId": "stefan",
+      "d1": 31,
+      "d2": "33",
+      "total": 64
+    },
+    {
+      "rank": 2,
+      "memberId": "stephan",
+      "d1": 29,
+      "d2": "33",
+      "total": 62
+    },
+    {
+      "rank": 3,
+      "memberId": "kuenna",
+      "d1": 27,
+      "d2": "31",
+      "total": 58
+    },
+    {
+      "rank": 4,
+      "memberId": "tobby",
+      "d1": 25,
+      "d2": "31",
+      "total": 56
+    },
+    {
+      "rank": 4,
+      "memberId": "dirk",
+      "d1": 26,
+      "d2": "30",
+      "total": 56
+    },
+    {
+      "rank": 6,
+      "memberId": "kiki",
+      "d1": 28,
+      "d2": "27",
+      "total": 55
+    },
+    {
+      "rank": 7,
+      "memberId": "rene",
+      "d1": 29,
+      "d2": "24",
+      "total": 53
+    },
+    {
+      "rank": 8,
+      "memberId": "klusen",
+      "d1": 16,
+      "d2": "29",
+      "total": 45
+    },
+    {
+      "rank": 8,
+      "memberId": "reulo",
+      "d1": 17,
+      "d2": "(28)*",
+      "total": 45
+    },
+    {
+      "rank": 10,
+      "memberId": "thomas",
+      "d1": 10,
+      "d2": "29",
+      "total": 39
+    }
+  ]
+}
