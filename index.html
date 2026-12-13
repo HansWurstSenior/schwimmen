@@ -133,6 +133,14 @@
       cursor: pointer;
     }
 
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--bg-surface-elevated);
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+    }
+
     /* ==========================================================================
        Header & Navigation
        ========================================================================== */
@@ -187,7 +195,6 @@
       margin-top: -2px;
     }
 
-    /* Desktop Nav */
     .desktop-nav {
       display: flex;
       align-items: center;
@@ -231,12 +238,11 @@
       transform: rotate(180deg);
     }
 
-    /* Dropdown Menu */
     .dropdown-menu {
       position: absolute;
       top: calc(100% + 0.45rem);
       left: 0;
-      min-width: 240px;
+      min-width: 250px;
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
@@ -328,7 +334,6 @@
       color: var(--status-voluntary-text);
     }
 
-    /* Header Actions */
     .header-actions {
       display: flex;
       align-items: center;
@@ -357,7 +362,6 @@
       display: none;
     }
 
-    /* Mobile Drawer */
     .mobile-nav {
       display: none;
       background: var(--bg-surface);
@@ -546,7 +550,6 @@
       background: radial-gradient(circle at top right, var(--accent-soft), transparent 60%), var(--bg-surface);
     }
 
-    /* Badges */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -946,7 +949,6 @@
       color: var(--text-secondary);
     }
 
-    /* Mannschaftsspiel (Teams nebeneinander) */
     .team-match-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1326,7 +1328,6 @@
     <div class="header-inner">
       <a href="#startseite" class="brand" aria-label="Startseite Die 10 Gebote">
         <span class="brand-icon" aria-hidden="true">
-          <!-- Kegel SVG Icon -->
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="4.5" r="2.2"></circle>
             <path d="M10.2 8.2c-.3 1.5-2.2 3.6-2.2 6.8 0 2.5 1.1 5 2 6h4c.9-1 2-3.5 2-6 0-3.2-1.9-5.3-2.2-6.8"></path>
@@ -1346,28 +1347,12 @@
         </div>
 
         <div class="nav-item">
-          <a href="#kegelabend/2026-12-12" class="nav-link" data-nav="kegelabende">
+          <a href="#kegelabende" class="nav-link" data-nav="kegelabende" id="desktop-evenings-trigger">
             Kegelabende
             <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </a>
-          <div class="dropdown-menu">
-            <div class="dropdown-section-title">Termine</div>
-            <a href="#kegelabend/2026-12-12" class="dropdown-link" data-nav="kegelabend-2026-12-12">
-              <span>12.12.2026 (Alle)</span>
-              <span class="badge badge-accent">Aktuell</span>
-            </a>
-            <div class="dropdown-section-title">Kategorien (12.12.2026)</div>
-            <a href="#kegelabend/2026-12-12/gesamt" class="dropdown-link" data-nav="kegelabend-gesamt">
-              <span>🏆 Gesamtbewertung</span>
-            </a>
-            <a href="#kegelabend/2026-12-12/einzelspiele" class="dropdown-link" data-nav="kegelabend-einzelspiele">
-              <span>🎯 Einzelspiele</span>
-              <span class="badge">5</span>
-            </a>
-            <a href="#kegelabend/2026-12-12/mannschaftsspiele" class="dropdown-link" data-nav="kegelabend-mannschaftsspiele">
-              <span>🤝 Mannschaftsspiele</span>
-              <span class="badge">3</span>
-            </a>
+          <div class="dropdown-menu" id="desktop-evenings-dropdown">
+            <!-- Dynamisch befüllt aus data/index.json -->
           </div>
         </div>
 
@@ -1377,7 +1362,7 @@
             <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </a>
           <div class="dropdown-menu members-dropdown" id="desktop-members-dropdown">
-            <!-- Dynamisch befüllt -->
+            <!-- Dynamisch befüllt aus data/members.json -->
           </div>
         </div>
 
@@ -1426,25 +1411,13 @@
             <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <div class="mobile-submenu" id="mob-kegelabende">
-            <a href="#kegelabend/2026-12-12" class="mobile-sublink" data-mobile-close>
-              <span>12.12.2026 (Alle)</span>
-              <span class="badge badge-accent">Aktuell</span>
-            </a>
-            <a href="#kegelabend/2026-12-12/gesamt" class="mobile-sublink" data-mobile-close>
-              <span>🏆 Gesamtbewertung</span>
-            </a>
-            <a href="#kegelabend/2026-12-12/einzelspiele" class="mobile-sublink" data-mobile-close>
-              <span>🎯 Einzelspiele (5)</span>
-            </a>
-            <a href="#kegelabend/2026-12-12/mannschaftsspiele" class="mobile-sublink" data-mobile-close>
-              <span>🤝 Mannschaftsspiele (3)</span>
-            </a>
+            <!-- Dynamisch befüllt -->
           </div>
         </div>
 
         <div>
           <button type="button" class="mobile-accordion-btn" data-accordion="mob-mitglieder">
-            <span id="mobile-members-label">Mitglieder (15 Aktiv · 3 Ehemalige)</span>
+            <span id="mobile-members-label">Mitglieder</span>
             <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <div class="mobile-submenu" id="mob-mitglieder">
@@ -1453,257 +1426,29 @@
         </div>
 
         <a href="#satzung" class="mobile-link" data-mobile-close>Satzung</a>
-        <a href="#impressum" class="mobile-link" data-mobile-close>Impressum</a>
+        <a href="impressum.html" class="mobile-link" data-mobile-close>Impressum</a>
       </div>
     </nav>
   </header>
 
   <!-- ======================== HAUPTINHALT ======================== -->
-  <main id="app-root" aria-live="polite"></main>
+  <main id="app-root" aria-live="polite">
+    <div class="card" style="text-align:center; padding:2.5rem;">
+      <p style="color:var(--text-secondary);">🎳 Lade Kegelergebnisse aus <code>data/</code> …</p>
+    </div>
+  </main>
 
   <!-- ======================== FOOTER ======================== -->
   <footer class="site-footer">
-    <strong>Kegelclub Die 10 Gebote</strong> · Gut Holz! · <a href="#impressum" style="color:var(--accent); text-decoration:underline;">Impressum</a>
-    <small>Einfach zu pflegen: Alle Mitglieder, Ergebnisse, Satzungspunkte und Impressumsdaten können direkt im Datenbereich dieser <code>index.html</code> angepasst werden.</small>
+    <strong>Kegelclub Die 10 Gebote</strong> · Gut Holz! · <a href="impressum.html" style="color:var(--accent); text-decoration:underline;">Impressum</a>
+    <small>Datengetrieben: Mitglieder und Kegelabende werden automatisch aus den JSON-Dateien im Ordner <code>data/</code> geladen.</small>
   </footer>
 
-  <!-- ======================== DATEN & LOGIK ======================== -->
+  <!-- ======================== LOGIK & DATENLADER ======================== -->
   <script>
     /* ==========================================================================
-       1. Vereinsdaten (Hier können Mitglieder & neue Kegelabende gepflegt werden)
+       1. Statische Club-Angaben (Satzung)
        ========================================================================== */
-    const SINGLE_GAME_POINTS = {
-      1: 10,
-      2: 8,
-      3: 6,
-      4: 4,
-      5: 2
-    };
-
-    const KEGLER_DES_ABENDS_POINTS = {
-      1: 15,
-      2: 8,
-      3: 6,
-      4: 4,
-      5: 2
-    };
-
-    const IMPRESSUM_DATA = {
-      clubName: "Kegelclub Die 10 Gebote",
-      responsibleName: "[Vor- und Nachname eintragen]",
-      street: "[Straße und Hausnummer]",
-      city: "[PLZ Ort]",
-      email: "[kontakt@beispiel.de]",
-      note: "Dies ist eine rein private, nicht-kommerzielle Homepage unseres Kegelclubs „Die 10 Gebote“."
-    };
-
-    const MEMBERS = [
-      // Aktive Mitglieder (alphabetisch sortiert, 15 Personen)
-      { id: "daniel",       name: "Daniel",       status: "active", motto: "Gut Holz!", present20261212: false },
-      { id: "dirk",         name: "Dirk",         status: "active", motto: "Gut Holz!", present20261212: true },
-      { id: "florian",      name: "Florian",      status: "active", motto: "Gut Holz!", present20261212: false },
-      { id: "kiki",         name: "Kiki",         status: "active", motto: "Gut Holz!", present20261212: true },
-      { id: "klusen",       name: "Klusen",       status: "active", motto: "Gut Holz!", present20261212: true },
-      { id: "kuenna",       name: "Künna",        status: "active", motto: "Gut Holz!", present20261212: true },
-      { id: "peter-punker", name: "Peter Punker", status: "active", motto: "Gut Holz!", present20261212: false },
-      { id: "rainer",       name: "Rainer",       status: "active", motto: "Gut Holz!", present20261212: false },
-      { id: "rene",         name: "Rene",         status: "active", motto: "Gut Holz!", present20261212: true },
-      { id: "reulo",        name: "Reulo",        status: "active", motto: "Gut Holz!", present20261212: true },
-      { id: "stefan",       name: "Stefan",       status: "active", motto: "Gut Holz!", present20261212: true },
-      { id: "stephan",      name: "Stephan",      status: "active", motto: "Gut Holz!", present20261212: true },
-      { id: "telki",        name: "Telki",        status: "active", motto: "Gut Holz!", present20261212: false },
-      { id: "thomas",       name: "Thomas",       status: "active", motto: "Gut Holz!", present20261212: true },
-      { id: "tobby",        name: "Tobby",        status: "active", motto: "Gut Holz!", present20261212: true },
-
-      // Ehemalige Mitglieder (alphabetisch sortiert, 3 Personen)
-      {
-        id: "eddy",
-        name: "Eddy",
-        status: "former",
-        formerType: "expelled",
-        statusNote: "Rausgeschmissen",
-        formerReason: "Aus dem Kegelclub rausgeschmissen worden.",
-        present20261212: false
-      },
-      {
-        id: "fango",
-        name: "Fango",
-        status: "former",
-        formerType: "voluntary",
-        statusNote: "Freiwillig verlassen",
-        formerReason: "Hat den Kegelclub freiwillig verlassen.",
-        present20261212: false
-      },
-      {
-        id: "krause",
-        name: "Krause",
-        status: "former",
-        formerType: "voluntary",
-        statusNote: "Freiwillig verlassen",
-        formerReason: "Hat den Kegelclub freiwillig verlassen.",
-        present20261212: false
-      }
-    ];
-
-    const EVENING_2026_12_12 = {
-      id: "2026-12-12",
-      dateLabel: "12.12.2026",
-      absentIds: ["peter-punker", "rainer", "daniel", "florian", "telki"],
-      games: {
-        // ---- Kategorie: Einzelspiele (zählen für die Gesamtbewertung des Abends) ----
-        vollen: {
-          title: "10 in die Vollen",
-          shortTitle: "Vollen",
-          category: "einzel",
-          footnote: "*Bei Reulo war der 2. Durchgang auf der Tafel verdeckt und wurde aus dem Gesamtergebnis (45) berechnet.",
-          results: [
-            { rank: 1,  memberId: "stefan",  d1: 31, d2: "33",    total: 64 },
-            { rank: 2,  memberId: "stephan", d1: 29, d2: "33",    total: 62 },
-            { rank: 3,  memberId: "kuenna",  d1: 27, d2: "31",    total: 58 },
-            { rank: 4,  memberId: "tobby",   d1: 25, d2: "31",    total: 56 },
-            { rank: 4,  memberId: "dirk",    d1: 26, d2: "30",    total: 56 },
-            { rank: 6,  memberId: "kiki",    d1: 28, d2: "27",    total: 55 },
-            { rank: 7,  memberId: "rene",    d1: 29, d2: "24",    total: 53 },
-            { rank: 8,  memberId: "klusen",  d1: 16, d2: "29",    total: 45 },
-            { rank: 8,  memberId: "reulo",   d1: 17, d2: "(28)*", total: 45 },
-            { rank: 10, memberId: "thomas",  d1: 10, d2: "29",    total: 39 }
-          ]
-        },
-        hausnummer: {
-          title: "Hohe Hausnummer",
-          shortTitle: "Hohe HN",
-          category: "einzel",
-          results: [
-            { rank: 1,  memberId: "rene",    score: 973 },
-            { rank: 2,  memberId: "klusen",  score: 898 },
-            { rank: 3,  memberId: "stefan",  score: 866 },
-            { rank: 4,  memberId: "thomas",  score: 776 },
-            { rank: 5,  memberId: "reulo",   score: 775 },
-            { rank: 6,  memberId: "kuenna",  score: 667 },
-            { rank: 7,  memberId: "dirk",    score: 666 },
-            { rank: 8,  memberId: "tobby",   score: 585 },
-            { rank: 9,  memberId: "kiki",    score: 476 },
-            { rank: 10, memberId: "stephan", score: 475 }
-          ]
-        },
-        niedrigeHausnummer: {
-          title: "Niedrige Hausnummer",
-          shortTitle: "Niedr. HN",
-          category: "einzel",
-          results: [
-            { rank: 1,  memberId: "reulo",   score: "045" },
-            { rank: 2,  memberId: "kuenna",  score: "057" },
-            { rank: 3,  memberId: "kiki",    score: "111" },
-            { rank: 4,  memberId: "rene",    score: "195" },
-            { rank: 5,  memberId: "thomas",  score: "487" },
-            { rank: 6,  memberId: "dirk",    score: "546" },
-            { rank: 7,  memberId: "tobby",   score: "637" },
-            { rank: 8,  memberId: "stefan",  score: "657" },
-            { rank: 9,  memberId: "stephan", score: "672" },
-            { rank: 10, memberId: "klusen",  score: "929" }
-          ]
-        },
-        totenkisteHoch: {
-          title: "Totenkiste (hoch)",
-          shortTitle: "Totenkiste",
-          category: "einzel",
-          results: [
-            { rank: 1,  memberId: "thomas",  survived: true,  statusLabel: "Überlebt (Sieger)" },
-            { rank: 2,  memberId: "stefan",  survived: false, statusLabel: "Ausgeschieden" },
-            { rank: 3,  memberId: "stephan", survived: false, statusLabel: "Ausgeschieden" },
-            { rank: 4,  memberId: "dirk",    survived: false, statusLabel: "Ausgeschieden" },
-            { rank: 5,  memberId: "kuenna",  survived: false, statusLabel: "Ausgeschieden" },
-            { rank: 6,  memberId: "rene",    survived: false, statusLabel: "Ausgeschieden" },
-            { rank: 7,  memberId: "kiki",    survived: false, statusLabel: "Ausgeschieden" },
-            { rank: 8,  memberId: "klusen",  survived: false, statusLabel: "Ausgeschieden" },
-            { rank: 9,  memberId: "tobby",   survived: false, statusLabel: "Ausgeschieden" },
-            { rank: 10, memberId: "reulo",   survived: false, statusLabel: "Ausgeschieden" }
-          ]
-        },
-        keglerDesAbends: {
-          title: "Kegler des Abends (10 in die Vollen)",
-          shortTitle: "Kegler d. A.",
-          category: "einzel",
-          pointsTable: KEGLER_DES_ABENDS_POINTS,
-          pointsLabel: "15–8–6–4–2",
-          results: [
-            { rank: 1, memberId: "kiki",    score: 69 },
-            { rank: 2, memberId: "klusen",  score: 67 },
-            { rank: 3, memberId: "thomas",  score: 64 },
-            { rank: 4, memberId: "stefan",  score: 63 },
-            { rank: 4, memberId: "rene",    score: 63 },
-            { rank: 5, memberId: "kuenna",  score: 59 },
-            { rank: 6, memberId: "reulo",   score: 58 },
-            { rank: 7, memberId: "tobby",   score: 56 },
-            { rank: 8, memberId: "stephan", score: 55 },
-            { rank: 9, memberId: "dirk",    score: 53 }
-          ]
-        },
-
-        // ---- Kategorie: Mannschaftsspiele (gehen NICHT in die Gesamtbewertung ein) ----
-        schnapszahl: {
-          title: "Schnapszahl",
-          category: "mannschaft",
-          // Siegerseite ("L" = Linke Tischseite, "R" = Rechte Tischseite):
-          winnerSide: "L",
-          teams: {
-            L: {
-              code: "L",
-              label: "Linke Tischseite (L)",
-              shortLabel: "Links (L)",
-              memberIds: ["stephan", "tobby", "rene", "thomas", "dirk"]
-            },
-            R: {
-              code: "R",
-              label: "Rechte Tischseite (R)",
-              shortLabel: "Rechts (R)",
-              memberIds: ["stefan", "klusen", "kiki", "kuenna", "reulo"]
-            }
-          }
-        },
-        vierGewinnt: {
-          title: "Vier gewinnt",
-          category: "mannschaft",
-          // Siegerseite ("L" = Linke Tischseite, "R" = Rechte Tischseite):
-          winnerSide: "L",
-          teams: {
-            L: {
-              code: "L",
-              label: "Linke Tischseite (L)",
-              shortLabel: "Links (L)",
-              memberIds: ["stephan", "tobby", "rene", "thomas", "dirk"]
-            },
-            R: {
-              code: "R",
-              label: "Rechte Tischseite (R)",
-              shortLabel: "Rechts (R)",
-              memberIds: ["stefan", "klusen", "kiki", "kuenna", "reulo"]
-            }
-          }
-        },
-        vierGewinntRevanche: {
-          title: "Vier gewinnt (Revanche)",
-          category: "mannschaft",
-          // Siegerseite ("L" = Linke Tischseite, "R" = Rechte Tischseite):
-          winnerSide: "R",
-          teams: {
-            L: {
-              code: "L",
-              label: "Linke Tischseite (L)",
-              shortLabel: "Links (L)",
-              memberIds: ["stephan", "tobby", "rene", "thomas", "dirk"]
-            },
-            R: {
-              code: "R",
-              label: "Rechte Tischseite (R)",
-              shortLabel: "Rechts (R)",
-              memberIds: ["stefan", "klusen", "kiki", "kuenna", "reulo"]
-            }
-          }
-        }
-      }
-    };
-
     const TEN_COMMANDMENTS = [
       { nr: "§ 1 · 1. Gebot", title: "Du sollst regelmäßig kegeln", text: "Die Kegelabende sind heilig. Wer verhindert ist, meldet sich rechtzeitig ab – sonst freut sich die Clubkasse." },
       { nr: "§ 2 · 2. Gebot", title: "Du sollst pünktlich auf der Bahn erscheinen", text: "Akademisches Viertel gilt nicht auf der Kegelbahn. Zuspätkommer zahlen eine kleine Spende in die Kasse." },
@@ -1711,23 +1456,122 @@
       { nr: "§ 4 · 4. Gebot", title: "Du sollst das Glas nicht verdursten lassen", text: "Auf der Bahn herrscht eine klare Getränkeordnung. Wer die Runde vergisst, übernimmt automatisch die nächste." },
       { nr: "§ 5 · 5. Gebot", title: "Du sollst die Ergebnisse ehrlich anschreiben", text: "Was auf der Tafel steht, zählt. Bei verdeckten Zahlen (z. B. durch das Bier-Logo) entscheidet die Mathematik." },
       { nr: "§ 6 · 6. Gebot", title: "Du sollst die Clubkasse ehren", text: "Beiträge und Strafgelder werden gewissenhaft vom Kassenwart verwaltet und dienen gemeinsamen Kegeltouren oder Feiern." },
-      { nr: "§ 7 · 7. Gebot", title: "Du sollst den Tagessieger anerkennen", text: "In jedem Einzelspiel gibt es Punkte für die Gesamtwertung (10–8–6–4–2). Mannschaftsspiele laufen außer Konkurrenz für die Ehre." },
+      { nr: "§ 7 · 7. Gebot", title: "Du sollst den Tagessieger anerkennen", text: "In jedem Einzelspiel gibt es Punkte für die Gesamtwertung (10–8–6–4–2, Finale 15–8–6–4–2). Mannschaftsspiele laufen außer Konkurrenz für die Ehre." },
       { nr: "§ 8 · 8. Gebot", title: "Du sollst Kameradschaft pflegen", text: "Sticheleien gehören zum Kegeln wie das Holz zur Bahn, aber am Ende des Abends stoßen alle gemeinsam an." },
       { nr: "§ 9 · 9. Gebot", title: "Du sollst dich nicht rauswerfen lassen", text: "Wer dauerhaft gegen den Geist der 10 Gebote verstößt, kann per Mehrheitsbeschluss aus dem Club ausgeschlossen werden." },
       { nr: "§ 10 · 10. Gebot", title: "Gut Holz über alles", text: "Im Zweifel gilt immer das oberste Prinzip: Spaß am Spiel, faire Würfe und ein gelungener Abend unter Freunden." }
     ];
 
     /* ==========================================================================
-       2. Hilfsfunktionen & Gesamtbewertung (nur Einzelspiele!)
+       2. Globaler App-State (wird beim Start aus data/*.json befüllt)
        ========================================================================== */
-    const activeMembers = MEMBERS.filter((m) => m.status === "active");
-    const formerMembers = MEMBERS.filter((m) => m.status === "former");
+    const STATE = {
+      defaultPointsTable: { 1: 10, 2: 8, 3: 6, 4: 4, 5: 2 },
+      members: [],
+      activeMembers: [],
+      formerMembers: [],
+      evenings: [],          // Neuestes Datum zuerst
+      eveningsById: {},
+      activeEveningId: null,
+      activeCategoryTab: "alle",     // "alle" | "gesamt" | "einzelspiele" | "mannschaftsspiele"
+      activeSingleGameFilter: "alle" // "alle" | <game.id>
+    };
 
-    const getMemberById = (id) => MEMBERS.find((m) => m.id === id);
+    /* ==========================================================================
+       3. JSON-Daten laden & aufbereiten
+       ========================================================================== */
+    async function fetchJson(path) {
+      const response = await fetch(path, { cache: "no-cache" });
+      if (!response.ok) {
+        throw new Error(`Konnte ${path} nicht laden (HTTP ${response.status})`);
+      }
+      return response.json();
+    }
 
-    const getPointsForRank = (rank, gameKey = null) => {
-      const table = (gameKey && EVENING_2026_12_12.games[gameKey]?.pointsTable) || SINGLE_GAME_POINTS;
-      return table[rank] || 0;
+    async function loadAllData() {
+      const [indexData, membersData] = await Promise.all([
+        fetchJson("data/index.json"),
+        fetchJson("data/members.json")
+      ]);
+
+      if (indexData.defaultPointsTable) {
+        STATE.defaultPointsTable = indexData.defaultPointsTable;
+      }
+
+      STATE.members = membersData;
+      STATE.activeMembers = membersData.filter((m) => m.status === "active");
+      STATE.formerMembers = membersData.filter((m) => m.status === "former");
+
+      const eveningIds = [...(indexData.evenings || [])].sort().reverse();
+      const loadedEvenings = await Promise.all(
+        eveningIds.map(async (eveningId) => {
+          const abend = await fetchJson(`data/${eveningId}/abend.json`);
+          const gameFiles = abend.games || [];
+          const games = await Promise.all(
+            gameFiles.map((file) => fetchJson(`data/${eveningId}/${file}`))
+          );
+
+          const singleGames = games.filter((g) => g.category === "einzel");
+          const teamGames = games.filter((g) => g.category === "mannschaft");
+
+          // Anwesende Spieler aus Ergebnissen & Abwesenden ableiten
+          const absentSet = new Set(abend.absentIds || []);
+          const presentSet = new Set();
+          games.forEach((g) => {
+            if (g.results) {
+              g.results.forEach((r) => presentSet.add(r.memberId));
+            }
+            if (g.teams) {
+              Object.values(g.teams).forEach((t) => {
+                (t.memberIds || []).forEach((id) => presentSet.add(id));
+              });
+            }
+          });
+          if (presentSet.size === 0) {
+            STATE.activeMembers.forEach((m) => {
+              if (!absentSet.has(m.id)) presentSet.add(m.id);
+            });
+          }
+
+          const eveningObj = {
+            id: abend.id || eveningId,
+            dateLabel: abend.dateLabel || eveningId,
+            absentIds: abend.absentIds || [],
+            presentIds: Array.from(presentSet),
+            games,
+            singleGames,
+            teamGames
+          };
+
+          eveningObj.standings = computeEveningStandings(eveningObj);
+          return eveningObj;
+        })
+      );
+
+      STATE.evenings = loadedEvenings;
+      STATE.eveningsById = {};
+      loadedEvenings.forEach((ev) => {
+        STATE.eveningsById[ev.id] = ev;
+      });
+      STATE.activeEveningId = loadedEvenings[0]?.id || null;
+    }
+
+    /* ==========================================================================
+       4. Hilfsfunktionen & Gesamtbewertung
+       ========================================================================== */
+    const getMemberById = (id) => STATE.members.find((m) => m.id === id) || { id, name: id, status: "active" };
+    const getLatestEvening = () => STATE.evenings[0] || null;
+    const getEveningById = (id) => STATE.eveningsById[id] || getLatestEvening();
+
+    const getPointsForRank = (rank, game) => {
+      const table = (game && game.pointsTable) || STATE.defaultPointsTable;
+      return table[String(rank)] ?? table[rank] ?? 0;
+    };
+
+    const getPointsLabel = (game) => {
+      if (game && game.pointsLabel) return game.pointsLabel;
+      const t = (game && game.pointsTable) || STATE.defaultPointsTable;
+      return [1, 2, 3, 4, 5].map((r) => t[String(r)] ?? t[r] ?? 0).join("–");
     };
 
     const formatPointsBadge = (pts) =>
@@ -1735,24 +1579,21 @@
         ? `<span class="pts-pill">+${pts}</span>`
         : `<span class="pts-zero">0</span>`;
 
-    const SINGLE_GAME_KEYS = ["vollen", "hausnummer", "niedrigeHausnummer", "totenkisteHoch", "keglerDesAbends"];
-
-    function computeEveningStandings() {
-      const presentMembers = activeMembers.filter((m) => m.present20261212);
-
-      const rows = presentMembers.map((member) => {
+    function computeEveningStandings(evening) {
+      const rows = evening.presentIds.map((memberId) => {
+        const member = getMemberById(memberId);
         const breakdown = {};
         let totalPoints = 0;
 
-        SINGLE_GAME_KEYS.forEach((key) => {
-          const entry = EVENING_2026_12_12.games[key].results.find((r) => r.memberId === member.id);
-          const pts = entry ? getPointsForRank(entry.rank, key) : 0;
-          breakdown[key] = pts;
+        evening.singleGames.forEach((game) => {
+          const entry = (game.results || []).find((r) => r.memberId === memberId);
+          const pts = entry ? getPointsForRank(entry.rank, game) : 0;
+          breakdown[game.id] = pts;
           totalPoints += pts;
         });
 
         return {
-          memberId: member.id,
+          memberId,
           name: member.name,
           breakdown,
           totalPoints
@@ -1764,7 +1605,6 @@
         return a.name.localeCompare(b.name, "de");
       });
 
-      // Standard-Wettkampfplatzierung bei Punktgleichstand (1., 2., 2., 4., ...)
       let currentRank = 1;
       rows.forEach((row, index) => {
         if (index > 0 && row.totalPoints < rows[index - 1].totalPoints) {
@@ -1776,31 +1616,21 @@
       return rows;
     }
 
-    const EVENING_STANDINGS = computeEveningStandings();
-    const getStandingByMemberId = (id) => EVENING_STANDINGS.find((r) => r.memberId === id);
+    const getStandingByMemberId = (evening, memberId) =>
+      evening ? evening.standings.find((r) => r.memberId === memberId) : null;
 
-    const isVoluntaryFormer = (member) => member.status === "former" && member.formerType === "voluntary";
-
-    const getFormerBadgeClass = (member) => isVoluntaryFormer(member) ? "badge-voluntary" : "badge-former";
-    const getFormerCardClass = (member) => isVoluntaryFormer(member) ? "voluntary-card" : "former-card";
-    const getFormerAvatarClass = (member) => isVoluntaryFormer(member) ? "voluntary-avatar" : "former-avatar";
-    const getFormerLinkClass = (member) => isVoluntaryFormer(member) ? "voluntary-link" : "former-link";
-    const getFormerTextColor = (member) => isVoluntaryFormer(member) ? "var(--status-voluntary-text)" : "var(--status-former-text)";
-    const getFormerAlertClass = (member) => isVoluntaryFormer(member) ? "voluntary" : "danger";
-
-    const TEAM_GAME_KEYS = ["schnapszahl", "vierGewinnt", "vierGewinntRevanche"];
-
-    const getTeamGameInfo = (gameKey, memberId) => {
-      const game = EVENING_2026_12_12.games[gameKey];
-      const side = game.teams.L.memberIds.includes(memberId) ? "L"
-        : game.teams.R.memberIds.includes(memberId) ? "R"
-        : null;
+    const getTeamGameInfo = (game, memberId) => {
+      if (!game || !game.teams) return null;
+      const side = Object.keys(game.teams).find((key) =>
+        (game.teams[key].memberIds || []).includes(memberId)
+      );
       if (!side) return null;
 
       const team = game.teams[side];
       if (!game.winnerSide) {
         return {
           title: game.title,
+          shortTitle: game.shortTitle || game.title,
           side,
           teamLabel: team.label,
           shortLabel: team.shortLabel,
@@ -1812,6 +1642,7 @@
       const won = game.winnerSide === side;
       return {
         title: game.title,
+        shortTitle: game.shortTitle || game.title,
         side,
         teamLabel: team.label,
         shortLabel: team.shortLabel,
@@ -1821,11 +1652,57 @@
       };
     };
 
+    const formatGameResultSummary = (game, entry) => {
+      if (!entry) return "–";
+      if (game.format === "rounds") {
+        const unit = game.unit ? ` ${game.unit}` : "";
+        return `${entry.total}${unit} (${entry.rank}.)`;
+      }
+      if (game.format === "elimination") {
+        return `Platz ${entry.rank}${entry.survived ? " 🏆" : ""}`;
+      }
+      const val = entry.score ?? entry.total ?? "–";
+      const unit = game.unit === "Holz" ? " Holz" : "";
+      return `${val}${unit} (${entry.rank}.)`;
+    };
+
+    const getSingleGameWinnerSummary = (game) => {
+      const winner = (game.results || []).find((r) => r.rank === 1);
+      if (!winner) {
+        return { value: "⏳ Ausstehend", meta: `Punkte: ${getPointsLabel(game)}` };
+      }
+      const member = getMemberById(winner.memberId);
+      const pts = getPointsForRank(1, game);
+      if (game.format === "rounds") {
+        return {
+          value: `🥇 ${member.name}`,
+          meta: `${winner.total} ${game.unit || ""} (DG 1: ${winner.d1} · DG 2: ${winner.d2}) · +${pts} Pkt.`
+        };
+      }
+      if (game.format === "elimination") {
+        return {
+          value: `🥇 ${member.name}`,
+          meta: `Überlebt · +${pts} Pkt.`
+        };
+      }
+      const unit = game.unit ? ` ${game.unit}` : "";
+      return {
+        value: `🥇 ${member.name}`,
+        meta: `${winner.score ?? winner.total}${unit} · +${pts} Pkt.`
+      };
+    };
+
+    const isVoluntaryFormer = (member) => member.status === "former" && member.formerType === "voluntary";
+    const getFormerBadgeClass = (m) => isVoluntaryFormer(m) ? "badge-voluntary" : "badge-former";
+    const getFormerCardClass = (m) => isVoluntaryFormer(m) ? "voluntary-card" : "former-card";
+    const getFormerAvatarClass = (m) => isVoluntaryFormer(m) ? "voluntary-avatar" : "former-avatar";
+    const getFormerLinkClass = (m) => isVoluntaryFormer(m) ? "voluntary-link" : "former-link";
+    const getFormerTextColor = (m) => isVoluntaryFormer(m) ? "var(--status-voluntary-text)" : "var(--status-former-text)";
+    const getFormerAlertClass = (m) => isVoluntaryFormer(m) ? "voluntary" : "danger";
+
     const getInitials = (name) => {
       const parts = name.trim().split(/\s+/);
-      if (parts.length >= 2) {
-        return (parts[0][0] + parts[1][0]).toUpperCase();
-      }
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
       return name.slice(0, 2).toUpperCase();
     };
 
@@ -1836,36 +1713,90 @@
       return `${rank}.`;
     };
 
-    // Aktive Filter im Kegelabend-Bereich
-    let activeCategoryTab = "alle"; // "alle" | "gesamt" | "einzelspiele" | "mannschaftsspiele"
-    let activeSingleGameFilter = "alle"; // "alle" | "vollen" | "hausnummer" | "niedrigeHausnummer" | "totenkisteHoch"
-
     /* ==========================================================================
-       3. Navigation dynamisch befüllen
+       5. Navigation dynamisch befüllen
        ========================================================================== */
-    function populateMemberMenus() {
-      const desktopDropdown = document.getElementById("desktop-members-dropdown");
-      const mobileSubmenu = document.getElementById("mob-mitglieder");
+    function populateMenus() {
+      const latest = getLatestEvening();
+      const desktopEvTrigger = document.getElementById("desktop-evenings-trigger");
+      const desktopEvDropdown = document.getElementById("desktop-evenings-dropdown");
+      const mobEvSubmenu = document.getElementById("mob-kegelabende");
+
+      if (latest && desktopEvTrigger) {
+        desktopEvTrigger.setAttribute("href", `#kegelabend/${latest.id}`);
+      }
+
+      const eveningLinksDesktop = STATE.evenings.map((ev, idx) => `
+        <a href="#kegelabend/${ev.id}" class="dropdown-link" data-nav="kegelabend-${ev.id}">
+          <span>${ev.dateLabel} (Alle)</span>
+          ${idx === 0 ? `<span class="badge badge-accent">Aktuell</span>` : ""}
+        </a>
+      `).join("");
+
+      const latestCategoriesDesktop = latest ? `
+        <div class="dropdown-section-title">Kategorien (${latest.dateLabel})</div>
+        <a href="#kegelabend/${latest.id}/gesamt" class="dropdown-link" data-nav="kegelabend-${latest.id}-gesamt">
+          <span>🏆 Gesamtbewertung</span>
+        </a>
+        <a href="#kegelabend/${latest.id}/einzelspiele" class="dropdown-link" data-nav="kegelabend-${latest.id}-einzelspiele">
+          <span>🎯 Einzelspiele</span>
+          <span class="badge">${latest.singleGames.length}</span>
+        </a>
+        <a href="#kegelabend/${latest.id}/mannschaftsspiele" class="dropdown-link" data-nav="kegelabend-${latest.id}-mannschaftsspiele">
+          <span>🤝 Mannschaftsspiele</span>
+          <span class="badge">${latest.teamGames.length}</span>
+        </a>
+      ` : "";
+
+      desktopEvDropdown.innerHTML = `
+        <div class="dropdown-section-title">Termine (${STATE.evenings.length})</div>
+        ${eveningLinksDesktop}
+        ${latestCategoriesDesktop}
+      `;
+
+      mobEvSubmenu.innerHTML = `
+        ${STATE.evenings.map((ev, idx) => `
+          <a href="#kegelabend/${ev.id}" class="mobile-sublink" data-mobile-close>
+            <span>${ev.dateLabel} (Alle)</span>
+            ${idx === 0 ? `<span class="badge badge-accent">Aktuell</span>` : ""}
+          </a>
+        `).join("")}
+        ${latest ? `
+          <div class="mobile-sub-label">Kategorien (${latest.dateLabel})</div>
+          <a href="#kegelabend/${latest.id}/gesamt" class="mobile-sublink" data-mobile-close>
+            <span>🏆 Gesamtbewertung</span>
+          </a>
+          <a href="#kegelabend/${latest.id}/einzelspiele" class="mobile-sublink" data-mobile-close>
+            <span>🎯 Einzelspiele (${latest.singleGames.length})</span>
+          </a>
+          <a href="#kegelabend/${latest.id}/mannschaftsspiele" class="mobile-sublink" data-mobile-close>
+            <span>🤝 Mannschaftsspiele (${latest.teamGames.length})</span>
+          </a>
+        ` : ""}
+      `;
+
+      const desktopMembers = document.getElementById("desktop-members-dropdown");
+      const mobileMembers = document.getElementById("mob-mitglieder");
       const mobileLabel = document.getElementById("mobile-members-label");
 
       if (mobileLabel) {
-        mobileLabel.textContent = `Mitglieder (${activeMembers.length} Aktiv · ${formerMembers.length} Ehemalige)`;
+        mobileLabel.textContent = `Mitglieder (${STATE.activeMembers.length} Aktiv · ${STATE.formerMembers.length} Ehemalige)`;
       }
 
-      desktopDropdown.innerHTML = `
+      desktopMembers.innerHTML = `
         <a href="#mitglieder" class="dropdown-link overview-link" data-nav="mitglieder-overview">
           <span>Alle Mitglieder (Übersicht)</span>
           <span>→</span>
         </a>
-        <div class="dropdown-section-title">Aktive Mitglieder (${activeMembers.length})</div>
+        <div class="dropdown-section-title">Aktive Mitglieder (${STATE.activeMembers.length})</div>
         <div class="dropdown-grid">
-          ${activeMembers.map((m) => `
+          ${STATE.activeMembers.map((m) => `
             <a href="#mitglied/${m.id}" class="dropdown-link" data-nav="mitglied-${m.id}">${m.name}</a>
           `).join("")}
         </div>
-        <div class="dropdown-section-title">Ehemalige (${formerMembers.length})</div>
+        <div class="dropdown-section-title">Ehemalige (${STATE.formerMembers.length})</div>
         <div>
-          ${formerMembers.map((m) => `
+          ${STATE.formerMembers.map((m) => `
             <a href="#mitglied/${m.id}" class="dropdown-link ${getFormerLinkClass(m)}" data-nav="mitglied-${m.id}">
               <span>${m.name}</span>
               <span class="badge ${getFormerBadgeClass(m)}">${m.statusNote}</span>
@@ -1874,20 +1805,20 @@
         </div>
       `;
 
-      mobileSubmenu.innerHTML = `
+      mobileMembers.innerHTML = `
         <a href="#mitglieder" class="mobile-sublink" style="font-weight:700;" data-mobile-close>
           <span>Alle Mitglieder (Übersicht)</span>
           <span>→</span>
         </a>
-        <div class="mobile-sub-label">Aktive Mitglieder (${activeMembers.length})</div>
+        <div class="mobile-sub-label">Aktive Mitglieder (${STATE.activeMembers.length})</div>
         <div class="mobile-members-grid">
-          ${activeMembers.map((m) => `
+          ${STATE.activeMembers.map((m) => `
             <a href="#mitglied/${m.id}" class="mobile-sublink" data-mobile-close>${m.name}</a>
           `).join("")}
         </div>
-        <div class="mobile-sub-label">Ehemalige (${formerMembers.length})</div>
+        <div class="mobile-sub-label">Ehemalige (${STATE.formerMembers.length})</div>
         <div>
-          ${formerMembers.map((m) => `
+          ${STATE.formerMembers.map((m) => `
             <a href="#mitglied/${m.id}" class="mobile-sublink" data-mobile-close>
               <span>${m.name}</span>
               <span class="badge ${getFormerBadgeClass(m)}">${m.statusNote}</span>
@@ -1898,22 +1829,39 @@
     }
 
     /* ==========================================================================
-       4. Views rendern
+       6. Views rendern
        ========================================================================== */
     function renderHome() {
-      const leader = EVENING_STANDINGS[0];
-      const teamGameCards = TEAM_GAME_KEYS.map((key) => {
-        const g = EVENING_2026_12_12.games[key];
-        const winnerTeam = g.winnerSide ? g.teams[g.winnerSide] : null;
+      const latest = getLatestEvening();
+      if (!latest) {
+        return `<div class="card"><h2>Noch keine Kegelabende eingetragen</h2></div>`;
+      }
+
+      const leader = latest.standings[0];
+
+      const singleGameCards = latest.singleGames.map((game) => {
+        const summary = getSingleGameWinnerSummary(game);
+        return `
+          <a href="#kegelabend/${latest.id}/einzelspiele" class="quick-card">
+            <span class="quick-label">${game.title}</span>
+            <span class="quick-value">${summary.value}</span>
+            <span class="quick-meta">${summary.meta}</span>
+          </a>
+        `;
+      }).join("");
+
+      const teamGameCards = latest.teamGames.map((game) => {
+        const winnerTeam = game.winnerSide && game.teams ? game.teams[game.winnerSide] : null;
         const winnerNames = winnerTeam
           ? winnerTeam.memberIds.map((id) => getMemberById(id).name).join(", ")
           : "Links (L) vs. Rechts (R) · 5 gegen 5";
         return `
-              <a href="#kegelabend/2026-12-12/mannschaftsspiele" class="quick-card">
-                <span class="quick-label">${g.title} (5 vs. 5)</span>
-                <span class="quick-value">${winnerTeam ? "🏆 " + winnerTeam.shortLabel : "⏳ Läuft noch"}</span>
-                <span class="quick-meta">${winnerNames}</span>
-              </a>`;
+          <a href="#kegelabend/${latest.id}/mannschaftsspiele" class="quick-card">
+            <span class="quick-label">${game.title} (Team)</span>
+            <span class="quick-value">${winnerTeam ? "🏆 " + winnerTeam.shortLabel : "⏳ Läuft noch"}</span>
+            <span class="quick-meta">${winnerNames}</span>
+          </a>
+        `;
       }).join("");
 
       return `
@@ -1927,35 +1875,35 @@
             </p>
 
             <div class="hero-stats">
-              <span class="hero-stat-pill"><strong>${activeMembers.length}</strong> aktive Kegler</span>
-              <span class="hero-stat-pill"><strong>${formerMembers.length}</strong> Ehemalige</span>
-              <span class="hero-stat-pill">Letzter Kegelabend: <strong>${EVENING_2026_12_12.dateLabel}</strong></span>
+              <span class="hero-stat-pill"><strong>${STATE.activeMembers.length}</strong> aktive Kegler</span>
+              <span class="hero-stat-pill"><strong>${STATE.formerMembers.length}</strong> Ehemalige</span>
+              <span class="hero-stat-pill">Letzter Kegelabend: <strong>${latest.dateLabel}</strong></span>
             </div>
 
             <div class="hero-actions">
-              <a href="#kegelabend/2026-12-12/gesamt" class="btn btn-primary">🏆 Gesamtbewertung 12.12.2026 →</a>
-              <a href="#kegelabend/2026-12-12/einzelspiele" class="btn btn-secondary">🎯 Einzelspiele</a>
-              <a href="#kegelabend/2026-12-12/mannschaftsspiele" class="btn btn-secondary">🤝 Mannschaftsspiele</a>
+              <a href="#kegelabend/${latest.id}/gesamt" class="btn btn-primary">🏆 Gesamtbewertung ${latest.dateLabel} →</a>
+              <a href="#kegelabend/${latest.id}/einzelspiele" class="btn btn-secondary">🎯 Einzelspiele</a>
+              <a href="#kegelabend/${latest.id}/mannschaftsspiele" class="btn btn-secondary">🤝 Mannschaftsspiele</a>
             </div>
           </div>
 
           <!-- Block 1: Gesamtbewertung & Club -->
           <div class="quick-grid">
-            <a href="#kegelabend/2026-12-12/gesamt" class="quick-card featured">
-              <span class="quick-label">🏆 Gesamtbewertung · 12.12.2026</span>
-              <span class="quick-value">🥇 ${leader.name} (${leader.totalPoints} Pkt.)</span>
-              <span class="quick-meta">Wertung aus Einzelspielen (Finale: 15–8–6–4–2) →</span>
+            <a href="#kegelabend/${latest.id}/gesamt" class="quick-card featured">
+              <span class="quick-label">🏆 Gesamtbewertung · ${latest.dateLabel}</span>
+              <span class="quick-value">${leader ? `🥇 ${leader.name} (${leader.totalPoints} Pkt.)` : "–"}</span>
+              <span class="quick-meta">Wertung aus ${latest.singleGames.length} Einzelspielen →</span>
             </a>
 
-            <a href="#kegelabend/2026-12-12" class="quick-card">
+            <a href="#kegelabend/${latest.id}" class="quick-card">
               <span class="quick-label">Letzter Kegelabend</span>
-              <span class="quick-value">12.12.2026</span>
-              <span class="quick-meta">10 anwesend · 5 nicht anwesend · 5 Einzel · 3 Team</span>
+              <span class="quick-value">${latest.dateLabel}</span>
+              <span class="quick-meta">${latest.presentIds.length} anwesend · ${latest.absentIds.length} nicht anwesend · ${latest.singleGames.length} Einzel · ${latest.teamGames.length} Team</span>
             </a>
 
             <a href="#mitglieder" class="quick-card">
               <span class="quick-label">Mitglieder</span>
-              <span class="quick-value">${activeMembers.length} Aktiv · ${formerMembers.length} Ehemalige</span>
+              <span class="quick-value">${STATE.activeMembers.length} Aktiv · ${STATE.formerMembers.length} Ehemalige</span>
               <span class="quick-meta">Alle Profile & Einzelergebnisse ansehen →</span>
             </a>
 
@@ -1967,79 +1915,55 @@
           </div>
 
           <!-- Block 2: Kategorie Einzelspiele -->
-          <div class="home-block">
-            <div class="home-block-header">
-              <h2>🎯 Einzelspiele · 12.12.2026</h2>
-              <span class="badge badge-accent">Zählen für die Gesamtbewertung (10–8–6–4–2)</span>
+          ${latest.singleGames.length ? `
+            <div class="home-block">
+              <div class="home-block-header">
+                <h2>🎯 Einzelspiele · ${latest.dateLabel}</h2>
+                <span class="badge badge-accent">Zählen für die Gesamtbewertung</span>
+              </div>
+              <div class="quick-grid">${singleGameCards}</div>
             </div>
-            <div class="quick-grid">
-              <a href="#kegelabend/2026-12-12/einzelspiele" class="quick-card">
-                <span class="quick-label">10 in die Vollen</span>
-                <span class="quick-value">🥇 Stefan</span>
-                <span class="quick-meta">64 Holz (DG 1: 31 · DG 2: 33) · +10 Pkt.</span>
-              </a>
-
-              <a href="#kegelabend/2026-12-12/einzelspiele" class="quick-card">
-                <span class="quick-label">Hohe Hausnummer</span>
-                <span class="quick-value">🥇 Rene</span>
-                <span class="quick-meta">973 Punkte · +10 Pkt.</span>
-              </a>
-
-              <a href="#kegelabend/2026-12-12/einzelspiele" class="quick-card">
-                <span class="quick-label">Niedrige Hausnummer</span>
-                <span class="quick-value">🥇 Reulo</span>
-                <span class="quick-meta">045 Punkte · +10 Pkt.</span>
-              </a>
-
-              <a href="#kegelabend/2026-12-12/einzelspiele" class="quick-card">
-                <span class="quick-label">Totenkiste (hoch)</span>
-                <span class="quick-value">🥇 Thomas</span>
-                <span class="quick-meta">Überlebt · +10 Pkt.</span>
-              </a>
-
-              <a href="#kegelabend/2026-12-12/einzelspiele" class="quick-card">
-                <span class="quick-label">Kegler des Abends (10 in die Vollen)</span>
-                <span class="quick-value">🥇 Kiki</span>
-                <span class="quick-meta">69 Holz · +15 Pkt.</span>
-              </a>
-            </div>
-          </div>
+          ` : ""}
 
           <!-- Block 3: Kategorie Mannschaftsspiele -->
-          <div class="home-block">
-            <div class="home-block-header">
-              <h2>🤝 Mannschaftsspiele · 12.12.2026</h2>
-              <span class="badge badge-team">Ohne Einfluss auf die Gesamtbewertung</span>
+          ${latest.teamGames.length ? `
+            <div class="home-block">
+              <div class="home-block-header">
+                <h2>🤝 Mannschaftsspiele · ${latest.dateLabel}</h2>
+                <span class="badge badge-team">Ohne Einfluss auf die Gesamtbewertung</span>
+              </div>
+              <div class="quick-grid">${teamGameCards}</div>
             </div>
-            <div class="quick-grid">${teamGameCards}
-            </div>
-          </div>
+          ` : ""}
         </section>
       `;
     }
 
-    function renderOverallStandingsCard() {
+    function renderOverallStandingsCard(evening) {
+      const specialGames = evening.singleGames.filter((g) => g.pointsTable);
       return `
         <article class="card highlight-card">
           <div class="table-card-header">
             <div>
               <h2>🏆 Gesamtbewertung des Abends</h2>
-              <p class="quick-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Nur Einzelspiele fließen in die Wertung ein</p>
+              <p class="quick-meta">Kegelabend vom ${evening.dateLabel} · Nur Einzelspiele fließen in die Wertung ein</p>
             </div>
             <div class="header-badges">
-              <span class="badge badge-accent">5 Einzelspiele</span>
+              <span class="badge badge-accent">${evening.singleGames.length} Einzelspiele</span>
               <span class="badge badge-team">Mannschaftsspiele ausgeschlossen</span>
             </div>
           </div>
 
           <div class="points-legend">
-            <span>Punkteschlüssel je Einzelspiel:</span>
-            <span class="badge badge-accent">1. Platz = 10 Pkt.</span>
-            <span class="badge">2. = 8 Pkt.</span>
-            <span class="badge">3. = 6 Pkt.</span>
-            <span class="badge">4. = 4 Pkt.</span>
-            <span class="badge">5. = 2 Pkt.</span>
-            <span class="badge badge-accent">Finale (Kegler d. A.): 1. = 15 Pkt.</span>
+            <span>Standard-Punkteschlüssel:</span>
+            <span class="badge badge-accent">1. = ${STATE.defaultPointsTable["1"] ?? 10} Pkt.</span>
+            <span class="badge">2. = ${STATE.defaultPointsTable["2"] ?? 8} Pkt.</span>
+            <span class="badge">3. = ${STATE.defaultPointsTable["3"] ?? 6} Pkt.</span>
+            <span class="badge">4. = ${STATE.defaultPointsTable["4"] ?? 4} Pkt.</span>
+            <span class="badge">5. = ${STATE.defaultPointsTable["5"] ?? 2} Pkt.</span>
+            ${specialGames.map((g) => `
+              <span class="badge badge-accent">${g.shortTitle || g.title}: ${getPointsLabel(g)}</span>
+            `).join("")}
           </div>
 
           <div class="table-wrap">
@@ -2048,51 +1972,45 @@
                 <tr>
                   <th>Platz</th>
                   <th>Name</th>
-                  <th class="num">Vollen</th>
-                  <th class="num">Hohe HN</th>
-                  <th class="num">Niedr. HN</th>
-                  <th class="num">Totenkiste</th>
-                  <th class="num">Kegler d. A.</th>
+                  ${evening.singleGames.map((g) => `<th class="num">${g.shortTitle || g.title}</th>`).join("")}
                   <th class="num">Gesamtpunkte</th>
                 </tr>
               </thead>
               <tbody>
-                ${EVENING_STANDINGS.map((row) => `
+                ${evening.standings.map((row) => `
                   <tr class="${row.rank <= 3 ? "podium-row" : ""}">
                     <td class="rank-cell">${formatRank(row.rank)}</td>
                     <td>
                       <a href="#mitglied/${row.memberId}" class="member-table-link">${row.name}</a>
                     </td>
-                    <td class="num">${formatPointsBadge(row.breakdown.vollen)}</td>
-                    <td class="num">${formatPointsBadge(row.breakdown.hausnummer)}</td>
-                    <td class="num">${formatPointsBadge(row.breakdown.niedrigeHausnummer)}</td>
-                    <td class="num">${formatPointsBadge(row.breakdown.totenkisteHoch)}</td>
-                    <td class="num">${EVENING_2026_12_12.games.keglerDesAbends.results.length ? formatPointsBadge(row.breakdown.keglerDesAbends) : `<span class="pts-zero">⏳</span>`}</td>
+                    ${evening.singleGames.map((g) => `
+                      <td class="num">${(g.results && g.results.length) ? formatPointsBadge(row.breakdown[g.id] || 0) : `<span class="pts-zero">⏳</span>`}</td>
+                    `).join("")}
                     <td class="num score-highlight">${row.totalPoints} Pkt.</td>
                   </tr>
                 `).join("")}
               </tbody>
             </table>
           </div>
-          <p class="footnote">Hinweis: Bei Platzgleichstand innerhalb eines Einzelspiels (z. B. 4. Platz bei „10 in die Vollen“) erhalten beide Spieler die volle Punktzahl für diesen Rang. Mannschaftsspiele werden separat geführt und gehen nicht in diese Tabelle ein.</p>
+          <p class="footnote">Hinweis: Bei Platzgleichstand innerhalb eines Einzelspiels erhalten beide Spieler die volle Punktzahl für diesen Rang. Mannschaftsspiele werden separat geführt und gehen nicht in diese Tabelle ein.</p>
         </article>
       `;
     }
 
-    function renderVollenTable() {
-      const { title, footnote, results } = EVENING_2026_12_12.games.vollen;
-      return `
-        <article class="card">
-          <div class="table-card-header">
-            <div>
-              <h2>${title}</h2>
-              <p class="quick-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · 2 Durchgänge</p>
-            </div>
-            <div class="header-badges">
-              <span class="badge badge-accent">🎯 Einzelspiel</span>
-              <span class="badge">Punkte: 10–8–6–4–2</span>
-            </div>
+    function renderSingleGameCard(evening, game) {
+      const results = game.results || [];
+      const pointsLabel = getPointsLabel(game);
+
+      let tableHtml = "";
+      if (results.length === 0) {
+        tableHtml = `
+          <div class="alert-box" style="margin-top:0;">
+            <strong>⏳ Ergebnis noch ausstehend</strong><br />
+            <span style="color:var(--text-secondary);">Sobald die Ergebnisse in der JSON-Datei eingetragen sind, erscheinen sie hier automatisch.</span>
           </div>
+        `;
+      } else if (game.format === "rounds") {
+        tableHtml = `
           <div class="table-wrap">
             <table>
               <thead>
@@ -2108,13 +2026,11 @@
               <tbody>
                 ${results.map((r) => {
                   const member = getMemberById(r.memberId);
-                  const pts = getPointsForRank(r.rank);
+                  const pts = getPointsForRank(r.rank, game);
                   return `
                     <tr class="${r.rank <= 3 ? "podium-row" : ""}">
                       <td class="rank-cell">${formatRank(r.rank)}</td>
-                      <td>
-                        <a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a>
-                      </td>
+                      <td><a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a></td>
                       <td class="num">${r.d1}</td>
                       <td class="num">${r.d2}</td>
                       <td class="num score-highlight">${r.total}</td>
@@ -2125,117 +2041,9 @@
               </tbody>
             </table>
           </div>
-          <p class="footnote">${footnote}</p>
-        </article>
-      `;
-    }
-
-    function renderHausnummerTable() {
-      const { title, results } = EVENING_2026_12_12.games.hausnummer;
-      return `
-        <article class="card">
-          <div class="table-card-header">
-            <div>
-              <h2>${title}</h2>
-              <p class="quick-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Größte Zahl gewinnt</p>
-            </div>
-            <div class="header-badges">
-              <span class="badge badge-accent">🎯 Einzelspiel</span>
-              <span class="badge">Punkte: 10–8–6–4–2</span>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Platz</th>
-                  <th>Name</th>
-                  <th class="num">Ergebnis</th>
-                  <th class="num">Punkte</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${results.map((r) => {
-                  const member = getMemberById(r.memberId);
-                  const pts = getPointsForRank(r.rank);
-                  return `
-                    <tr class="${r.rank <= 3 ? "podium-row" : ""}">
-                      <td class="rank-cell">${formatRank(r.rank)}</td>
-                      <td>
-                        <a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a>
-                      </td>
-                      <td class="num score-highlight">${r.score}</td>
-                      <td class="num">${formatPointsBadge(pts)}</td>
-                    </tr>
-                  `;
-                }).join("")}
-              </tbody>
-            </table>
-          </div>
-        </article>
-      `;
-    }
-
-    function renderNiedrigeHausnummerTable() {
-      const { title, results } = EVENING_2026_12_12.games.niedrigeHausnummer;
-      return `
-        <article class="card">
-          <div class="table-card-header">
-            <div>
-              <h2>${title}</h2>
-              <p class="quick-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Kleinste Zahl gewinnt (sortiert von klein nach groß)</p>
-            </div>
-            <div class="header-badges">
-              <span class="badge badge-accent">🎯 Einzelspiel</span>
-              <span class="badge">Punkte: 10–8–6–4–2</span>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Platz</th>
-                  <th>Name</th>
-                  <th class="num">Ergebnis</th>
-                  <th class="num">Punkte</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${results.map((r) => {
-                  const member = getMemberById(r.memberId);
-                  const pts = getPointsForRank(r.rank);
-                  return `
-                    <tr class="${r.rank <= 3 ? "podium-row" : ""}">
-                      <td class="rank-cell">${formatRank(r.rank)}</td>
-                      <td>
-                        <a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a>
-                      </td>
-                      <td class="num score-highlight">${r.score}</td>
-                      <td class="num">${formatPointsBadge(pts)}</td>
-                    </tr>
-                  `;
-                }).join("")}
-              </tbody>
-            </table>
-          </div>
-        </article>
-      `;
-    }
-
-    function renderTotenkisteHochTable() {
-      const { title, results } = EVENING_2026_12_12.games.totenkisteHoch;
-      return `
-        <article class="card">
-          <div class="table-card-header">
-            <div>
-              <h2>${title}</h2>
-              <p class="quick-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Platzierung nach Ausscheiden (Sargkegeln)</p>
-            </div>
-            <div class="header-badges">
-              <span class="badge badge-accent">🎯 Einzelspiel</span>
-              <span class="badge">Punkte: 10–8–6–4–2</span>
-            </div>
-          </div>
+        `;
+      } else if (game.format === "elimination") {
+        tableHtml = `
           <div class="table-wrap">
             <table>
               <thead>
@@ -2249,13 +2057,11 @@
               <tbody>
                 ${results.map((r) => {
                   const member = getMemberById(r.memberId);
-                  const pts = getPointsForRank(r.rank);
+                  const pts = getPointsForRank(r.rank, game);
                   return `
                     <tr class="${r.rank <= 3 ? "podium-row" : ""}">
                       <td class="rank-cell">${formatRank(r.rank)}</td>
-                      <td>
-                        <a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a>
-                      </td>
+                      <td><a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a></td>
                       <td class="num">
                         <span class="badge ${r.survived ? "badge-active" : "badge-absent"}">
                           ${r.survived ? "🏆 " + r.statusLabel : "⚰️ " + r.statusLabel}
@@ -2268,95 +2074,89 @@
               </tbody>
             </table>
           </div>
-        </article>
-      `;
-    }
+        `;
+      } else {
+        tableHtml = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platz</th>
+                  <th>Name</th>
+                  <th class="num">Ergebnis</th>
+                  <th class="num">Punkte</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${results.map((r) => {
+                  const member = getMemberById(r.memberId);
+                  const pts = getPointsForRank(r.rank, game);
+                  return `
+                    <tr class="${r.rank <= 3 ? "podium-row" : ""}">
+                      <td class="rank-cell">${formatRank(r.rank)}</td>
+                      <td><a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a></td>
+                      <td class="num score-highlight">${r.score ?? r.total}</td>
+                      <td class="num">${formatPointsBadge(pts)}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
 
-
-    function renderKeglerDesAbendsTable() {
-      const { title, results, pointsLabel } = EVENING_2026_12_12.games.keglerDesAbends;
       return `
         <article class="card">
           <div class="table-card-header">
             <div>
-              <h2>${title}</h2>
-              <p class="quick-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Abschlussspiel (15 Punkte für den Sieger)</p>
+              <h2>${game.title}</h2>
+              <p class="quick-meta">Kegelabend vom ${evening.dateLabel}${game.description ? ` · ${game.description}` : ""}</p>
             </div>
             <div class="header-badges">
               <span class="badge badge-accent">🎯 Einzelspiel</span>
-              <span class="badge badge-accent">Punkte: ${pointsLabel}</span>
-              ${results.length === 0 ? `<span class="badge">⏳ Ergebnis folgt</span>` : ""}
+              <span class="badge ${game.pointsTable ? "badge-accent" : ""}">Punkte: ${pointsLabel}</span>
             </div>
           </div>
-          ${results.length > 0 ? `
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Platz</th>
-                    <th>Name</th>
-                    <th class="num">Ergebnis</th>
-                    <th class="num">Punkte</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${results.map((r) => {
-                    const member = getMemberById(r.memberId);
-                    const pts = getPointsForRank(r.rank, "keglerDesAbends");
-                    return `
-                      <tr class="${r.rank <= 3 ? "podium-row" : ""}">
-                        <td class="rank-cell">${formatRank(r.rank)}</td>
-                        <td>
-                          <a href="#mitglied/${member.id}" class="member-table-link">${member.name}</a>
-                        </td>
-                        <td class="num score-highlight">${r.total ?? r.score}</td>
-                        <td class="num">${formatPointsBadge(pts)}</td>
-                      </tr>
-                    `;
-                  }).join("")}
-                </tbody>
-              </table>
-            </div>
-          ` : `
-            <div class="alert-box" style="margin-top:0;">
-              <strong>⏳ Ergebnis noch ausstehend</strong><br />
-              <span style="color:var(--text-secondary);">Das Abschlussspiel „Kegler des Abends (10 in die Vollen)“ ist vorbereitet. Sobald das Ergebnis eingetragen ist, wird die Gesamtbewertung automatisch mit dem Punkteschlüssel <strong>15–8–6–4–2</strong> aktualisiert.</span>
-            </div>
-          `}
+          ${tableHtml}
+          ${game.footnote ? `<p class="footnote">${game.footnote}</p>` : ""}
         </article>
       `;
     }
 
-    function renderTeamGameTable(gameKey) {
-      const { title, winnerSide, teams } = EVENING_2026_12_12.games[gameKey];
-      const orderedSides = winnerSide === "R" ? ["R", "L"] : ["L", "R"];
+    function renderTeamGameCard(evening, game) {
+      const teamKeys = Object.keys(game.teams || {});
+      const orderedSides = game.winnerSide && teamKeys.includes(game.winnerSide)
+        ? [game.winnerSide, ...teamKeys.filter((k) => k !== game.winnerSide)]
+        : teamKeys;
 
       return `
         <article class="card">
           <div class="table-card-header">
             <div>
-              <h2>${title}</h2>
-              <p class="quick-meta">Kegelabend vom ${EVENING_2026_12_12.dateLabel} · Linke vs. Rechte Tischseite (5 Sieger, 5 Verlierer)</p>
+              <h2>${game.title}</h2>
+              <p class="quick-meta">Kegelabend vom ${evening.dateLabel}${game.description ? ` · ${game.description}` : ""}</p>
             </div>
             <div class="header-badges">
               <span class="badge badge-team">🤝 Mannschaftsspiel</span>
               <span class="badge">Ohne Gesamtpunkte</span>
-              <span class="badge ${winnerSide ? "badge-active" : "badge-accent"}">
-                ${winnerSide ? "Endstand" : "⏳ Läuft noch"}
+              <span class="badge ${game.winnerSide ? "badge-active" : "badge-accent"}">
+                ${game.winnerSide ? "Endstand" : "⏳ Läuft noch"}
               </span>
             </div>
           </div>
 
           <div class="team-match-grid">
             ${orderedSides.map((sideKey) => {
-              const team = teams[sideKey];
-              const isWinner = winnerSide === sideKey;
-              const isLoser = winnerSide && winnerSide !== sideKey;
+              const team = game.teams[sideKey];
+              const isWinner = game.winnerSide === sideKey;
+              const isLoser = game.winnerSide && game.winnerSide !== sideKey;
               const panelClass = isWinner ? "team-winner" : isLoser ? "team-loser" : "";
+              const count = (team.memberIds || []).length;
               const badgeHtml = isWinner
-                ? `<span class="badge badge-active">🏆 Sieger (5)</span>`
+                ? `<span class="badge badge-active">🏆 Sieger (${count})</span>`
                 : isLoser
-                  ? `<span class="badge badge-absent">Verlierer (5)</span>`
+                  ? `<span class="badge badge-absent">Verlierer (${count})</span>`
                   : `<span class="badge badge-accent">⏳ Im Spiel</span>`;
 
               return `
@@ -2366,7 +2166,7 @@
                     ${badgeHtml}
                   </div>
                   <ul class="team-player-list">
-                    ${team.memberIds.map((id) => {
+                    ${(team.memberIds || []).map((id) => {
                       const member = getMemberById(id);
                       return `
                         <li class="team-player-item">
@@ -2385,85 +2185,99 @@
       `;
     }
 
-    function renderKegelabend() {
-      const absentMembers = EVENING_2026_12_12.absentIds.map(getMemberById);
-      const showOverall = activeCategoryTab === "alle" || activeCategoryTab === "gesamt";
-      const showSingles = activeCategoryTab === "alle" || activeCategoryTab === "einzelspiele";
-      const showTeams = activeCategoryTab === "alle" || activeCategoryTab === "mannschaftsspiele";
+    function renderKegelabend(eveningId) {
+      const evening = getEveningById(eveningId);
+      if (!evening) {
+        return `<div class="card"><h2>Kein Kegelabend gefunden</h2></div>`;
+      }
 
-      const showSingleGame = (key) => activeSingleGameFilter === "alle" || activeSingleGameFilter === key;
+      STATE.activeEveningId = evening.id;
+      const absentMembers = evening.absentIds.map(getMemberById);
+      const showOverall = STATE.activeCategoryTab === "alle" || STATE.activeCategoryTab === "gesamt";
+      const showSingles = STATE.activeCategoryTab === "alle" || STATE.activeCategoryTab === "einzelspiele";
+      const showTeams = STATE.activeCategoryTab === "alle" || STATE.activeCategoryTab === "mannschaftsspiele";
+
+      const visibleSingleGames = evening.singleGames.filter(
+        (g) => STATE.activeSingleGameFilter === "alle" || STATE.activeSingleGameFilter === g.id
+      );
 
       return `
         <section class="view-section">
           <div class="section-header">
-            <span class="eyebrow">📅 Kegelabend · ${EVENING_2026_12_12.dateLabel}</span>
-            <h1>Ergebnisse vom ${EVENING_2026_12_12.dateLabel}</h1>
+            <span class="eyebrow">📅 Kegelabend · ${evening.dateLabel}</span>
+            <h1>Ergebnisse vom ${evening.dateLabel}</h1>
             <p class="lead">
               Unterteilt in <strong>Einzelspiele</strong> (mit Punkten für die Gesamtbewertung) und <strong>Mannschaftsspiele</strong> (ohne Einfluss auf die Gesamtbewertung).
             </p>
           </div>
 
+          ${STATE.evenings.length > 1 ? `
+            <div class="sub-tabs" style="margin-bottom:1.15rem;">
+              ${STATE.evenings.map((ev) => `
+                <a href="#kegelabend/${ev.id}" class="sub-tab-btn ${ev.id === evening.id ? "active" : ""}">
+                  📅 ${ev.dateLabel}
+                </a>
+              `).join("")}
+            </div>
+          ` : ""}
+
           <div class="attendance-banner">
             <div>
               <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
-                <span class="badge badge-active">10 anwesend</span>
-                <span class="badge badge-absent">Nicht anwesend (5)</span>
+                <span class="badge badge-active">${evening.presentIds.length} anwesend</span>
+                <span class="badge badge-absent">Nicht anwesend (${absentMembers.length})</span>
               </div>
-              <div class="absent-list">
-                <span style="font-size:0.88rem; color:var(--text-secondary); margin-right:0.2rem;">Nicht anwesend (5):</span>
-                ${absentMembers.map((m) => `
-                  <a href="#mitglied/${m.id}" class="absent-chip">${m.name}</a>
-                `).join("")}
-              </div>
+              ${absentMembers.length ? `
+                <div class="absent-list">
+                  <span style="font-size:0.88rem; color:var(--text-secondary); margin-right:0.2rem;">Nicht anwesend (${absentMembers.length}):</span>
+                  ${absentMembers.map((m) => `
+                    <a href="#mitglied/${m.id}" class="absent-chip">${m.name}</a>
+                  `).join("")}
+                </div>
+              ` : ""}
             </div>
           </div>
 
           <!-- Kategorie-Tabs -->
           <div class="tabs-bar">
             <div class="tabs" role="tablist" aria-label="Kategorien filtern">
-              <button type="button" class="tab-btn ${activeCategoryTab === "alle" ? "active" : ""}" data-cat="alle">Übersicht (Alle)</button>
-              <button type="button" class="tab-btn ${activeCategoryTab === "gesamt" ? "active" : ""}" data-cat="gesamt">🏆 Gesamtbewertung</button>
-              <button type="button" class="tab-btn ${activeCategoryTab === "einzelspiele" ? "active" : ""}" data-cat="einzelspiele">🎯 Einzelspiele (5)</button>
-              <button type="button" class="tab-btn ${activeCategoryTab === "mannschaftsspiele" ? "active" : ""}" data-cat="mannschaftsspiele">🤝 Mannschaftsspiele (3)</button>
+              <button type="button" class="tab-btn ${STATE.activeCategoryTab === "alle" ? "active" : ""}" data-cat="alle">Übersicht (Alle)</button>
+              <button type="button" class="tab-btn ${STATE.activeCategoryTab === "gesamt" ? "active" : ""}" data-cat="gesamt">🏆 Gesamtbewertung</button>
+              <button type="button" class="tab-btn ${STATE.activeCategoryTab === "einzelspiele" ? "active" : ""}" data-cat="einzelspiele">🎯 Einzelspiele (${evening.singleGames.length})</button>
+              <button type="button" class="tab-btn ${STATE.activeCategoryTab === "mannschaftsspiele" ? "active" : ""}" data-cat="mannschaftsspiele">🤝 Mannschaftsspiele (${evening.teamGames.length})</button>
             </div>
 
-            ${activeCategoryTab === "einzelspiele" ? `
+            ${STATE.activeCategoryTab === "einzelspiele" ? `
               <div class="sub-tabs" role="tablist" aria-label="Einzelspiele filtern">
-                <button type="button" class="sub-tab-btn ${activeSingleGameFilter === "alle" ? "active" : ""}" data-single="alle">Alle Einzelspiele</button>
-                <button type="button" class="sub-tab-btn ${activeSingleGameFilter === "vollen" ? "active" : ""}" data-single="vollen">10 in die Vollen</button>
-                <button type="button" class="sub-tab-btn ${activeSingleGameFilter === "hausnummer" ? "active" : ""}" data-single="hausnummer">Hohe Hausnummer</button>
-                <button type="button" class="sub-tab-btn ${activeSingleGameFilter === "niedrigeHausnummer" ? "active" : ""}" data-single="niedrigeHausnummer">Niedrige Hausnummer</button>
-                <button type="button" class="sub-tab-btn ${activeSingleGameFilter === "totenkisteHoch" ? "active" : ""}" data-single="totenkisteHoch">Totenkiste (hoch)</button>
-                <button type="button" class="sub-tab-btn ${activeSingleGameFilter === "keglerDesAbends" ? "active" : ""}" data-single="keglerDesAbends">Kegler des Abends</button>
+                <button type="button" class="sub-tab-btn ${STATE.activeSingleGameFilter === "alle" ? "active" : ""}" data-single="alle">Alle Einzelspiele</button>
+                ${evening.singleGames.map((g) => `
+                  <button type="button" class="sub-tab-btn ${STATE.activeSingleGameFilter === g.id ? "active" : ""}" data-single="${g.id}">${g.shortTitle || g.title}</button>
+                `).join("")}
               </div>
             ` : ""}
           </div>
 
           <div class="results-stack">
-            ${showOverall ? renderOverallStandingsCard() : ""}
+            ${showOverall ? renderOverallStandingsCard(evening) : ""}
 
-            ${showSingles ? `
-              ${activeCategoryTab === "alle" ? `
+            ${showSingles && evening.singleGames.length ? `
+              ${STATE.activeCategoryTab === "alle" ? `
                 <div class="category-divider">
                   <h2>🎯 Einzelspiele</h2>
-                  <span class="badge badge-accent">Zählen für die Gesamtbewertung (10–8–6–4–2)</span>
+                  <span class="badge badge-accent">Zählen für die Gesamtbewertung</span>
                 </div>
               ` : ""}
-              ${showSingleGame("vollen") ? renderVollenTable() : ""}
-              ${showSingleGame("hausnummer") ? renderHausnummerTable() : ""}
-              ${showSingleGame("niedrigeHausnummer") ? renderNiedrigeHausnummerTable() : ""}
-              ${showSingleGame("totenkisteHoch") ? renderTotenkisteHochTable() : ""}
-              ${showSingleGame("keglerDesAbends") ? renderKeglerDesAbendsTable() : ""}
+              ${visibleSingleGames.map((g) => renderSingleGameCard(evening, g)).join("")}
             ` : ""}
 
-            ${showTeams ? `
-              ${activeCategoryTab === "alle" ? `
+            ${showTeams && evening.teamGames.length ? `
+              ${STATE.activeCategoryTab === "alle" ? `
                 <div class="category-divider">
                   <h2>🤝 Mannschaftsspiele</h2>
                   <span class="badge badge-team">Ohne Einfluss auf die Gesamtbewertung</span>
                 </div>
               ` : ""}
-              ${TEAM_GAME_KEYS.map((key) => renderTeamGameTable(key)).join("")}
+              ${evening.teamGames.map((g) => renderTeamGameCard(evening, g)).join("")}
             ` : ""}
           </div>
         </section>
@@ -2471,6 +2285,8 @@
     }
 
     function renderMembersOverview() {
+      const latest = getLatestEvening();
+
       return `
         <section class="view-section">
           <div class="section-header">
@@ -2482,21 +2298,20 @@
           </div>
 
           <div class="group-heading">
-            <h2>Aktive Mitglieder (${activeMembers.length})</h2>
+            <h2>Aktive Mitglieder (${STATE.activeMembers.length})</h2>
             <span class="badge badge-active">Aktiv</span>
           </div>
 
           <div class="members-cards-grid">
-            ${activeMembers.map((m) => {
-              const standing = getStandingByMemberId(m.id);
-              const v = EVENING_2026_12_12.games.vollen.results.find((r) => r.memberId === m.id);
-              const h = EVENING_2026_12_12.games.hausnummer.results.find((r) => r.memberId === m.id);
-              const nh = EVENING_2026_12_12.games.niedrigeHausnummer.results.find((r) => r.memberId === m.id);
-              const tk = EVENING_2026_12_12.games.totenkisteHoch.results.find((r) => r.memberId === m.id);
-              const kda = EVENING_2026_12_12.games.keglerDesAbends.results.find((r) => r.memberId === m.id);
-              const teamGames = TEAM_GAME_KEYS.map((key) => getTeamGameInfo(key, m.id)).filter(Boolean);
+            ${STATE.activeMembers.map((m) => {
+              const present = latest && latest.presentIds.includes(m.id);
+              const standing = latest ? getStandingByMemberId(latest, m.id) : null;
+              const teamGames = latest
+                ? latest.teamGames.map((g) => getTeamGameInfo(g, m.id)).filter(Boolean)
+                : [];
               const teamWins = teamGames.filter((tg) => tg.outcome === "win").length;
               const teamSideLabel = teamGames[0] ? teamGames[0].shortLabel : "";
+
               return `
                 <a href="#mitglied/${m.id}" class="member-card">
                   <div class="member-card-top">
@@ -2506,41 +2321,33 @@
                       <span class="badge badge-active" style="margin-top:0.2rem;">Aktiv</span>
                     </div>
                   </div>
-                  ${m.present20261212 ? `
+                  ${present && standing ? `
                     <div class="mini-stats">
                       <div class="mini-stat-top-highlight">
-                        <span style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">Gesamt 12.12.</span>
+                        <span style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">Gesamt ${latest.dateLabel.slice(0, 6)}</span>
                         <span style="font-size:0.86rem; font-weight:800; color:var(--accent);">${formatRank(standing.rank)} · ${standing.totalPoints} Pkt.</span>
                       </div>
-                      <div>
-                        <span class="mini-stat-label">10 in die Vollen</span>
-                        <span class="mini-stat-val">${v.total} Holz (${v.rank}.)</span>
-                      </div>
-                      <div>
-                        <span class="mini-stat-label">Hohe Hausnummer</span>
-                        <span class="mini-stat-val">${h.score} (${h.rank}.)</span>
-                      </div>
-                      <div>
-                        <span class="mini-stat-label">Niedr. Hausnummer</span>
-                        <span class="mini-stat-val">${nh.score} (${nh.rank}.)</span>
-                      </div>
-                      <div>
-                        <span class="mini-stat-label">Totenkiste (hoch)</span>
-                        <span class="mini-stat-val">Platz ${tk.rank}${tk.survived ? " 🏆" : ""}</span>
-                      </div>
-                      <div class="mini-stat-full">
-                        <span class="mini-stat-label">Kegler des Abends (10 i. d. Vollen)</span>
-                        <span class="mini-stat-val">${kda.score} Holz (${kda.rank}. · +${getPointsForRank(kda.rank, "keglerDesAbends")} Pkt.)</span>
-                      </div>
-                      <div class="mini-stat-full">
-                        <span class="mini-stat-label">Teamspiele (ohne Pkt.) · ${teamSideLabel} (${teamWins}/${teamGames.length} Siege)</span>
-                        <span class="mini-stat-val">${teamGames.map((tg) => `${tg.title.replace("Vier gewinnt (Revanche)", "Revanche")}: ${tg.outcome === "win" ? "🏆" : "✗"}`).join(" · ")}</span>
-                      </div>
+                      ${latest.singleGames.map((g, idx) => {
+                        const entry = (g.results || []).find((r) => r.memberId === m.id);
+                        const isLastOdd = idx === latest.singleGames.length - 1 && latest.singleGames.length % 2 === 1;
+                        return `
+                          <div class="${isLastOdd ? "mini-stat-full" : ""}">
+                            <span class="mini-stat-label">${g.shortTitle || g.title}</span>
+                            <span class="mini-stat-val">${formatGameResultSummary(g, entry)}</span>
+                          </div>
+                        `;
+                      }).join("")}
+                      ${teamGames.length ? `
+                        <div class="mini-stat-full">
+                          <span class="mini-stat-label">Teamspiele (ohne Pkt.) · ${teamSideLabel} (${teamWins}/${teamGames.length} Siege)</span>
+                          <span class="mini-stat-val">${teamGames.map((tg) => `${tg.shortTitle}: ${tg.outcome === "win" ? "🏆" : tg.outcome === "loss" ? "✗" : "⏳"}`).join(" · ")}</span>
+                        </div>
+                      ` : ""}
                     </div>
                   ` : `
                     <div class="mini-stats" style="grid-template-columns:1fr;">
                       <div>
-                        <span class="mini-stat-label">Kegelabend 12.12.2026</span>
+                        <span class="mini-stat-label">Kegelabend ${latest ? latest.dateLabel : ""}</span>
                         <span class="mini-stat-val" style="color:var(--text-secondary);">Nicht anwesend</span>
                       </div>
                     </div>
@@ -2551,12 +2358,12 @@
           </div>
 
           <div class="group-heading">
-            <h2>Ehemalige Mitglieder (${formerMembers.length})</h2>
+            <h2>Ehemalige Mitglieder (${STATE.formerMembers.length})</h2>
             <span class="badge badge-voluntary">Ehemalig</span>
           </div>
 
           <div class="members-cards-grid">
-            ${formerMembers.map((m) => `
+            ${STATE.formerMembers.map((m) => `
               <a href="#mitglied/${m.id}" class="member-card ${getFormerCardClass(m)}">
                 <div class="member-card-top">
                   <div class="avatar ${getFormerAvatarClass(m)}">${getInitials(m.name)}</div>
@@ -2578,26 +2385,125 @@
       `;
     }
 
+    function renderMemberEveningResults(evening, member) {
+      const present = evening.presentIds.includes(member.id);
+      if (!present) {
+        return `
+          <div class="alert-box">
+            <span class="badge badge-absent" style="margin-bottom:0.6rem;">Nicht anwesend</span>
+            <p style="color:var(--text-secondary);">
+              <strong>${member.name}</strong> war am Kegelabend vom <strong>${evening.dateLabel}</strong> nicht anwesend. Daher sind für diesen Termin keine Spielergebnisse eingetragen.
+            </p>
+          </div>
+        `;
+      }
+
+      const standing = getStandingByMemberId(evening, member.id);
+      const teamResults = evening.teamGames.map((g) => getTeamGameInfo(g, member.id)).filter(Boolean);
+
+      return `
+        <div class="result-box overall-box">
+          <div class="result-box-header">
+            <h3>🏆 Gesamtbewertung · ${evening.dateLabel}</h3>
+            <span class="badge badge-accent">Nur Einzelspiele</span>
+          </div>
+          <div class="result-box-grid">
+            <div class="result-metric">
+              <span>Gesamtplatz</span>
+              <strong class="accent">${formatRank(standing.rank)}</strong>
+            </div>
+            <div class="result-metric">
+              <span>Gesamtpunkte</span>
+              <strong class="accent">${standing.totalPoints} Pkt.</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-category-title">
+          <span>🎯 Einzelspiele</span>
+          <span class="badge badge-accent">${evening.singleGames.length} Spiele</span>
+        </div>
+
+        ${evening.singleGames.map((game) => {
+          const entry = (game.results || []).find((r) => r.memberId === member.id);
+          if (!entry) return "";
+          const pts = getPointsForRank(entry.rank, game);
+
+          let metricsHtml = "";
+          if (game.format === "rounds") {
+            metricsHtml = `
+              <div class="result-metric"><span>Platzierung</span><strong class="accent">${formatRank(entry.rank)}</strong></div>
+              <div class="result-metric"><span>Durchgang 1</span><strong>${entry.d1}</strong></div>
+              <div class="result-metric"><span>Durchgang 2</span><strong>${entry.d2}</strong></div>
+              <div class="result-metric"><span>Gesamt</span><strong class="accent">${entry.total}</strong></div>
+            `;
+          } else if (game.format === "elimination") {
+            metricsHtml = `
+              <div class="result-metric"><span>Platzierung</span><strong class="accent">${formatRank(entry.rank)}</strong></div>
+              <div class="result-metric"><span>Status</span><strong>${entry.survived ? "🏆 Überlebt" : "⚰️ Ausgeschieden"}</strong></div>
+            `;
+          } else {
+            const unit = game.unit === "Holz" ? " Holz" : "";
+            metricsHtml = `
+              <div class="result-metric"><span>Platzierung</span><strong class="accent">${formatRank(entry.rank)}</strong></div>
+              <div class="result-metric"><span>Ergebnis</span><strong class="accent">${entry.score ?? entry.total}${unit}</strong></div>
+            `;
+          }
+
+          return `
+            <div class="result-box">
+              <div class="result-box-header">
+                <h3>${game.title}</h3>
+                ${formatPointsBadge(pts)}
+              </div>
+              <div class="result-box-grid">${metricsHtml}</div>
+              ${game.footnote && String(entry.d2 || "").includes("*") ? `<p class="footnote">${game.footnote}</p>` : ""}
+            </div>
+          `;
+        }).join("")}
+
+        ${teamResults.length ? `
+          <div class="profile-category-title">
+            <span>🤝 Mannschaftsspiele</span>
+            <span class="badge badge-team">Ohne Gesamtpunkte</span>
+          </div>
+          ${teamResults.map((tg) => `
+            <div class="result-box">
+              <div class="result-box-header">
+                <h3>${tg.title}</h3>
+                <span class="badge badge-team">Teamspiel</span>
+              </div>
+              <div class="result-box-grid">
+                <div class="result-metric">
+                  <span>Mannschaft</span>
+                  <strong class="accent">${tg.teamLabel}</strong>
+                </div>
+                <div class="result-metric">
+                  <span>Ergebnis</span>
+                  <strong>${tg.outcomeLabel}</strong>
+                </div>
+              </div>
+            </div>
+          `).join("")}
+        ` : ""}
+      `;
+    }
+
     function renderMemberProfile(memberId) {
-      const member = getMemberById(memberId);
+      const member = STATE.members.find((m) => m.id === memberId);
       if (!member) {
         return renderMembersOverview();
       }
 
       const isFormer = member.status === "former";
-      const standing = getStandingByMemberId(member.id);
-      const v = EVENING_2026_12_12.games.vollen.results.find((r) => r.memberId === member.id);
-      const h = EVENING_2026_12_12.games.hausnummer.results.find((r) => r.memberId === member.id);
-      const nh = EVENING_2026_12_12.games.niedrigeHausnummer.results.find((r) => r.memberId === member.id);
-      const tk = EVENING_2026_12_12.games.totenkisteHoch.results.find((r) => r.memberId === member.id);
-      const kda = EVENING_2026_12_12.games.keglerDesAbends.results.find((r) => r.memberId === member.id);
-      const teamResults = TEAM_GAME_KEYS.map((key) => getTeamGameInfo(key, member.id)).filter(Boolean);
+      const latest = getLatestEvening();
+      const latestStanding = latest ? getStandingByMemberId(latest, member.id) : null;
 
       return `
         <section class="view-section">
           <div class="profile-toolbar">
             <a href="#mitglieder" class="btn btn-secondary">← Alle Mitglieder</a>
-            <a href="#kegelabend/2026-12-12/gesamt" class="btn btn-secondary">🏆 Gesamtbewertung 12.12.2026 →</a>
+            ${latest ? `<a href="#kegelabend/${latest.id}/gesamt" class="btn btn-secondary">🏆 Gesamtbewertung ${latest.dateLabel} →</a>` : ""}
           </div>
 
           <div class="profile-grid">
@@ -2625,16 +2531,18 @@
                 ${!isFormer ? `
                   <div class="meta-row">
                     <span class="meta-key">Kegel-Motto</span>
-                    <span class="meta-val">„${member.motto}“</span>
+                    <span class="meta-val">„${member.motto || "Gut Holz!"}“</span>
                   </div>
-                  <div class="meta-row">
-                    <span class="meta-key">Anwesenheit 12.12.2026</span>
-                    <span class="meta-val">${member.present20261212 ? "Anwesend" : "Nicht anwesend"}</span>
-                  </div>
-                  ${standing ? `
+                  ${latest ? `
                     <div class="meta-row">
-                      <span class="meta-key">Gesamtbewertung 12.12.</span>
-                      <span class="meta-val" style="color:var(--accent);">${formatRank(standing.rank)} (${standing.totalPoints} Pkt.)</span>
+                      <span class="meta-key">Letzter Kegelabend (${latest.dateLabel})</span>
+                      <span class="meta-val">${latest.presentIds.includes(member.id) ? "Anwesend" : "Nicht anwesend"}</span>
+                    </div>
+                  ` : ""}
+                  ${latestStanding ? `
+                    <div class="meta-row">
+                      <span class="meta-key">Gesamtbewertung ${latest.dateLabel.slice(0, 6)}</span>
+                      <span class="meta-val" style="color:var(--accent);">${formatRank(latestStanding.rank)} (${latestStanding.totalPoints} Pkt.)</span>
                     </div>
                   ` : ""}
                 ` : `
@@ -2647,165 +2555,24 @@
             </div>
 
             <!-- Ergebnisse / Status -->
-            <div class="card">
-              <div class="table-card-header" style="margin-bottom:0.25rem;">
-                <h2>${isFormer ? "Club-Historie" : "Ergebnisse am 12.12.2026"}</h2>
-                ${!isFormer ? `<a href="#kegelabend/2026-12-12" class="badge">Zur Gesamttabelle →</a>` : ""}
-              </div>
-
+            <div class="results-stack">
               ${isFormer ? `
-                <div class="alert-box ${getFormerAlertClass(member)}">
-                  <strong>Ehemaliges Mitglied:</strong><br />
-                  ${member.formerReason} Es liegen keine aktiven Ergebnisse vor.
-                </div>
-              ` : member.present20261212 ? `
-                <div class="result-box overall-box">
-                  <div class="result-box-header">
-                    <h3>🏆 Gesamtbewertung des Abends</h3>
-                    <span class="badge badge-accent">Nur Einzelspiele</span>
-                  </div>
-                  <div class="result-box-grid">
-                    <div class="result-metric">
-                      <span>Gesamtplatz</span>
-                      <strong class="accent">${formatRank(standing.rank)}</strong>
-                    </div>
-                    <div class="result-metric">
-                      <span>Gesamtpunkte</span>
-                      <strong class="accent">${standing.totalPoints} Pkt.</strong>
-                    </div>
+                <div class="card">
+                  <h2>Club-Historie</h2>
+                  <div class="alert-box ${getFormerAlertClass(member)}">
+                    <strong>Ehemaliges Mitglied:</strong><br />
+                    ${member.formerReason} Es liegen keine aktiven Ergebnisse vor.
                   </div>
                 </div>
-
-                <div class="profile-category-title">
-                  <span>🎯 Einzelspiele</span>
-                  <span class="badge badge-accent">10–8–6–4–2 Punkte</span>
+              ` : STATE.evenings.map((ev) => `
+                <div class="card">
+                  <div class="table-card-header" style="margin-bottom:0.25rem;">
+                    <h2>Ergebnisse am ${ev.dateLabel}</h2>
+                    <a href="#kegelabend/${ev.id}" class="badge">Zur Gesamttabelle →</a>
+                  </div>
+                  ${renderMemberEveningResults(ev, member)}
                 </div>
-
-                <div class="result-box">
-                  <div class="result-box-header">
-                    <h3>10 in die Vollen</h3>
-                    ${formatPointsBadge(getPointsForRank(v.rank))}
-                  </div>
-                  <div class="result-box-grid">
-                    <div class="result-metric">
-                      <span>Platzierung</span>
-                      <strong class="accent">${formatRank(v.rank)}</strong>
-                    </div>
-                    <div class="result-metric">
-                      <span>Durchgang 1</span>
-                      <strong>${v.d1}</strong>
-                    </div>
-                    <div class="result-metric">
-                      <span>Durchgang 2</span>
-                      <strong>${v.d2}</strong>
-                    </div>
-                    <div class="result-metric">
-                      <span>Gesamt</span>
-                      <strong class="accent">${v.total}</strong>
-                    </div>
-                  </div>
-                  ${member.id === "reulo" ? `<p class="footnote">${EVENING_2026_12_12.games.vollen.footnote}</p>` : ""}
-                </div>
-
-                <div class="result-box">
-                  <div class="result-box-header">
-                    <h3>Hohe Hausnummer</h3>
-                    ${formatPointsBadge(getPointsForRank(h.rank))}
-                  </div>
-                  <div class="result-box-grid">
-                    <div class="result-metric">
-                      <span>Platzierung</span>
-                      <strong class="accent">${formatRank(h.rank)}</strong>
-                    </div>
-                    <div class="result-metric">
-                      <span>Ergebnis</span>
-                      <strong class="accent">${h.score}</strong>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="result-box">
-                  <div class="result-box-header">
-                    <h3>Niedrige Hausnummer</h3>
-                    ${formatPointsBadge(getPointsForRank(nh.rank))}
-                  </div>
-                  <div class="result-box-grid">
-                    <div class="result-metric">
-                      <span>Platzierung</span>
-                      <strong class="accent">${formatRank(nh.rank)}</strong>
-                    </div>
-                    <div class="result-metric">
-                      <span>Ergebnis</span>
-                      <strong class="accent">${nh.score}</strong>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="result-box">
-                  <div class="result-box-header">
-                    <h3>Totenkiste (hoch)</h3>
-                    ${formatPointsBadge(getPointsForRank(tk.rank))}
-                  </div>
-                  <div class="result-box-grid">
-                    <div class="result-metric">
-                      <span>Platzierung</span>
-                      <strong class="accent">${formatRank(tk.rank)}</strong>
-                    </div>
-                    <div class="result-metric">
-                      <span>Status</span>
-                      <strong>${tk.survived ? "🏆 Überlebt" : "⚰️ Ausgeschieden"}</strong>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="result-box">
-                  <div class="result-box-header">
-                    <h3>Kegler des Abends (10 in die Vollen)</h3>
-                    ${formatPointsBadge(getPointsForRank(kda.rank, "keglerDesAbends"))}
-                  </div>
-                  <div class="result-box-grid">
-                    <div class="result-metric">
-                      <span>Platzierung</span>
-                      <strong class="accent">${formatRank(kda.rank)}</strong>
-                    </div>
-                    <div class="result-metric">
-                      <span>Ergebnis</span>
-                      <strong class="accent">${kda.score} Holz</strong>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="profile-category-title">
-                  <span>🤝 Mannschaftsspiele</span>
-                  <span class="badge badge-team">Ohne Gesamtpunkte</span>
-                </div>
-
-                ${teamResults.map((tg) => `
-                <div class="result-box">
-                  <div class="result-box-header">
-                    <h3>${tg.title}</h3>
-                    <span class="badge badge-team">Teamspiel</span>
-                  </div>
-                  <div class="result-box-grid">
-                    <div class="result-metric">
-                      <span>Mannschaft</span>
-                      <strong class="accent">${tg.teamLabel}</strong>
-                    </div>
-                    <div class="result-metric">
-                      <span>Ergebnis</span>
-                      <strong>${tg.outcomeLabel}</strong>
-                    </div>
-                  </div>
-                </div>
-                `).join("")}
-              ` : `
-                <div class="alert-box">
-                  <span class="badge badge-absent" style="margin-bottom:0.6rem;">Nicht anwesend</span>
-                  <p style="color:var(--text-secondary);">
-                    <strong>${member.name}</strong> war am Kegelabend vom <strong>12.12.2026</strong> nicht anwesend. Daher sind für diesen Termin keine Spielergebnisse eingetragen.
-                  </p>
-                </div>
-              `}
+              `).join("")}
             </div>
           </div>
         </section>
@@ -2840,64 +2607,28 @@
       `;
     }
 
-
-    function renderImpressum() {
+    function renderLoadError(error) {
       return `
         <section class="view-section">
-          <div class="section-header">
-            <span class="eyebrow">ℹ️ Rechtliches</span>
-            <h1>Impressum</h1>
-            <p class="lead">
-              Angaben für die private Club-Homepage von <strong>${IMPRESSUM_DATA.clubName}</strong>.
+          <div class="card">
+            <h2>⚠️ Daten konnten nicht geladen werden</h2>
+            <p class="lead" style="margin-top:0.65rem;">
+              Die JSON-Dateien im Ordner <code>data/</code> konnten vom Browser nicht geladen werden.
             </p>
-          </div>
-
-          <div class="notice-box">
-            <strong>Hinweis:</strong> ${IMPRESSUM_DATA.note} Die Platzhalter können direkt im Objekt <code>IMPRESSUM_DATA</code> in der <code>index.html</code> ausgefüllt werden.
-          </div>
-
-          <div class="profile-grid">
-            <article class="card">
-              <h2>Verantwortlich für den Inhalt</h2>
-              <div class="profile-meta-list">
-                <div class="meta-row">
-                  <span class="meta-key">Kegelclub</span>
-                  <span class="meta-val">${IMPRESSUM_DATA.clubName}</span>
-                </div>
-                <div class="meta-row">
-                  <span class="meta-key">Ansprechpartner</span>
-                  <span class="meta-val">${IMPRESSUM_DATA.responsibleName}</span>
-                </div>
-                <div class="meta-row">
-                  <span class="meta-key">Anschrift</span>
-                  <span class="meta-val">${IMPRESSUM_DATA.street}, ${IMPRESSUM_DATA.city}</span>
-                </div>
-                <div class="meta-row">
-                  <span class="meta-key">E-Mail</span>
-                  <span class="meta-val">${IMPRESSUM_DATA.email}</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="card">
-              <h2>Hinweise & Datenschutz</h2>
-              <p style="color:var(--text-secondary); margin-top:0.75rem; font-size:0.94rem;">
-                Diese Website ist eine rein private, nicht-kommerzielle Informationsseite für die Mitglieder des Kegelclubs <strong>${IMPRESSUM_DATA.clubName}</strong>.
-              </p>
-              <p style="color:var(--text-secondary); margin-top:0.75rem; font-size:0.94rem;">
-                <strong>Datenschutz:</strong> Diese Seite verwendet keine Tracking-Cookies, keine externen Analysedienste und überträgt keine personenbezogenen Daten an Dritte. Lediglich die gewählte Darstellungsoption (Hell-/Dunkel-Modus) wird lokal im Browser (<code>localStorage</code>) gespeichert.
-              </p>
-              <p style="color:var(--text-secondary); margin-top:0.75rem; font-size:0.94rem;">
-                <strong>Haftung für Inhalte:</strong> Alle Spielergebnisse und Clubdaten werden nach bestem Wissen gepflegt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte wird jedoch keine Gewähr übernommen.
-              </p>
-            </article>
+            <div class="alert-box danger" style="margin-top:1rem;">
+              <strong>Fehlermeldung:</strong> ${error.message}
+            </div>
+            <div class="alert-box" style="margin-top:1rem;">
+              <strong>Hinweis zum lokalen Testen:</strong><br />
+              Auf <strong>GitHub Pages</strong> funktioniert das Laden automatisch. Wenn du die <code>index.html</code> lokal per Doppelklick (<code>file://</code>) öffnest, blockiert der Browser das Nachladen lokaler JSON-Dateien. Starte zum lokalen Testen einfach einen kleinen Webserver im Projektordner, z. B. mit <code>python -m http.server</code>, und öffne <code>http://localhost:8000</code>.
+            </div>
           </div>
         </section>
       `;
     }
 
     /* ==========================================================================
-       5. Routing (Hash-basiertes Single-Page-Routing)
+       7. Routing (Hash-basiertes Single-Page-Routing)
        ========================================================================== */
     function updateActiveNav(route) {
       document.querySelectorAll("[data-nav]").forEach((el) => el.classList.remove("active"));
@@ -2906,14 +2637,13 @@
         document.querySelector('[data-nav="startseite"]')?.classList.add("active");
       } else if (route.startsWith("kegelabend")) {
         document.querySelector('[data-nav="kegelabende"]')?.classList.add("active");
-        if (route.endsWith("/gesamt")) {
-          document.querySelector('[data-nav="kegelabend-gesamt"]')?.classList.add("active");
-        } else if (route.endsWith("/einzelspiele")) {
-          document.querySelector('[data-nav="kegelabend-einzelspiele"]')?.classList.add("active");
-        } else if (route.endsWith("/mannschaftsspiele")) {
-          document.querySelector('[data-nav="kegelabend-mannschaftsspiele"]')?.classList.add("active");
+        const parts = route.split("/");
+        const evId = parts[1] || STATE.activeEveningId;
+        const sub = parts[2];
+        if (sub) {
+          document.querySelector(`[data-nav="kegelabend-${evId}-${sub}"]`)?.classList.add("active");
         } else {
-          document.querySelector('[data-nav="kegelabend-2026-12-12"]')?.classList.add("active");
+          document.querySelector(`[data-nav="kegelabend-${evId}"]`)?.classList.add("active");
         }
       } else if (route === "mitglieder" || route.startsWith("mitglied/")) {
         document.querySelector('[data-nav="mitglieder"]')?.classList.add("active");
@@ -2934,14 +2664,19 @@
 
       if (rawHash === "startseite") {
         root.innerHTML = renderHome();
-      } else if (rawHash === "kegelabende" || rawHash.startsWith("kegelabend/2026-12-12")) {
-        const sub = rawHash.split("/")[2];
-        if (sub === "gesamt" || sub === "einzelspiele" || sub === "mannschaftsspiele") {
-          activeCategoryTab = sub;
-        } else if (!sub) {
-          activeCategoryTab = "alle";
+      } else if (rawHash === "kegelabende" || rawHash.startsWith("kegelabend/")) {
+        const parts = rawHash.split("/");
+        const requestedId = parts[1] || STATE.activeEveningId;
+        const sub = parts[2];
+        if (requestedId !== STATE.activeEveningId) {
+          STATE.activeSingleGameFilter = "alle";
         }
-        root.innerHTML = renderKegelabend();
+        if (sub === "gesamt" || sub === "einzelspiele" || sub === "mannschaftsspiele") {
+          STATE.activeCategoryTab = sub;
+        } else if (!sub) {
+          STATE.activeCategoryTab = "alle";
+        }
+        root.innerHTML = renderKegelabend(requestedId);
       } else if (rawHash === "mitglieder") {
         root.innerHTML = renderMembersOverview();
       } else if (rawHash.startsWith("mitglied/")) {
@@ -2949,8 +2684,6 @@
         root.innerHTML = renderMemberProfile(memberId);
       } else if (rawHash === "satzung") {
         root.innerHTML = renderSatzung();
-      } else if (rawHash === "impressum") {
-        root.innerHTML = renderImpressum();
       } else {
         root.innerHTML = renderHome();
       }
@@ -2960,7 +2693,7 @@
     }
 
     /* ==========================================================================
-       6. Theme-Toggle, Mobile-Menü & Kategorie-/Spiel-Filter
+       8. Theme-Toggle, Mobile-Menü & Filter-Events
        ========================================================================== */
     function initTheme() {
       const html = document.documentElement;
@@ -3019,32 +2752,39 @@
       const catBtn = e.target.closest("[data-cat]");
       if (catBtn) {
         const cat = catBtn.getAttribute("data-cat");
-        activeCategoryTab = cat;
+        STATE.activeCategoryTab = cat;
         if (cat !== "einzelspiele") {
-          activeSingleGameFilter = "alle";
+          STATE.activeSingleGameFilter = "alle";
         }
-        const targetHash = cat === "alle" ? "#kegelabend/2026-12-12" : `#kegelabend/2026-12-12/${cat}`;
+        const evId = STATE.activeEveningId || getLatestEvening()?.id;
+        const targetHash = cat === "alle" ? `#kegelabend/${evId}` : `#kegelabend/${evId}/${cat}`;
         if (window.location.hash !== targetHash) {
           history.replaceState(null, "", targetHash);
         }
         updateActiveNav(targetHash.replace(/^#/, ""));
-        document.getElementById("app-root").innerHTML = renderKegelabend();
+        document.getElementById("app-root").innerHTML = renderKegelabend(evId);
         return;
       }
 
       const singleBtn = e.target.closest("[data-single]");
       if (singleBtn) {
-        activeSingleGameFilter = singleBtn.getAttribute("data-single");
-        document.getElementById("app-root").innerHTML = renderKegelabend();
+        STATE.activeSingleGameFilter = singleBtn.getAttribute("data-single");
+        document.getElementById("app-root").innerHTML = renderKegelabend(STATE.activeEveningId);
       }
     });
 
     window.addEventListener("hashchange", renderRoute);
-    window.addEventListener("DOMContentLoaded", () => {
-      populateMemberMenus();
+    window.addEventListener("DOMContentLoaded", async () => {
       initTheme();
       initMobileMenu();
-      renderRoute();
+      try {
+        await loadAllData();
+        populateMenus();
+        renderRoute();
+      } catch (err) {
+        console.error(err);
+        document.getElementById("app-root").innerHTML = renderLoadError(err);
+      }
     });
   </script>
 </body>
